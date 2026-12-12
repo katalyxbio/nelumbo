@@ -12,12 +12,13 @@ import { Input } from "@/registry/nelumbo/ui/input"
 /**
  * Nelumbo PCR
  *
- * A thermal cycler program in the chart family's language: each step a pill
- * bar rising to its temperature on a tonal track, colored by what it does,
- * joined to the next by its ramp; a cycled stage on a tile with its count on
- * a pill. One step is always in focus: the big readout over the drawing says
- * its temperature and time, its bar takes the full color, and the arrow keys
- * move it. With `onProgramChange` it is the editor: the step in focus is
+ * A thermal cycler program drawn the way cyclers show it, in the chart
+ * family's language: each step a thick round plateau at its temperature,
+ * colored by what it does, joined by ramps, over an area fading down in its
+ * color; its temperature on a tonal pill above, its time and name below; a
+ * cycled stage on a tile with its count on a pill. One step is always in
+ * focus: the big readout over the drawing says its temperature and time, a
+ * line and a ring mark it, its pill turns inverse, and the arrow keys move it. With `onProgramChange` it is the editor: the step in focus is
  * edited in the fields under the drawing (temperature, time, name, the
  * stage's cycles, and chips for a hold, a plate read, a touchdown or a
  * gradient), its ring drags up and down, Up and Down nudge it, Delete
@@ -393,10 +394,9 @@ const COLORS: Record<PcrStepKind, { c: string; text: string; dot: string; name: 
   hold: { c: "var(--cyan)", text: "text-cyan", dot: "bg-cyan", name: "Hold" },
   other: { c: "var(--purple)", text: "text-purple", dot: "bg-purple", name: "Other" },
 }
-// the chart family's tones: a track behind each bar, a tint for bars out of focus, the full color in focus
+// a tonal pill in a step's color
 const track = (c: string, on: boolean) => `color-mix(in oklab, ${c} ${on ? 22 : 11}%, transparent)`
-const tint = (c: string) => `color-mix(in oklab, ${c} var(--pcr-rest, 52%), var(--pcr-mix, white))`
-const SURFACE = "[--pcr-rest:52%] [--pcr-mix:white] dark:[--pcr-rest:72%] dark:[--pcr-mix:black]"
+const SURFACE = ""
 
 function useWidth() {
   const ref = React.useRef<HTMLDivElement>(null)
@@ -499,9 +499,8 @@ function DraftInput({
 }
 
 // geometry of the program view, px
-const COL_MIN = 64
-const COL_MAX = 132
-const BAR_MAX = 52
+const COL_MIN = 92
+const COL_MAX = 180
 const AXIS = 40
 const HEAD = 44
 const XLABELS = 46
@@ -537,7 +536,7 @@ function describe(program: PcrProgram) {
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
-function ProgramView({ program, onProgramChange, height = 260, readout = true, summary = true, ramp, className, "aria-label": ariaLabel, ...props }: Omit<PcrProfileProps, "variant">) {
+function ProgramView({ program, onProgramChange, height = 300, readout = true, summary = true, ramp, className, "aria-label": ariaLabel, ...props }: Omit<PcrProfileProps, "variant">) {
   const [ref, width] = useWidth()
   const editable = !!onProgramChange
   const change = React.useRef(onProgramChange)
@@ -546,6 +545,7 @@ function ProgramView({ program, onProgramChange, height = 260, readout = true, s
   latest.current = program
   const set = (p: PcrProgram) => change.current?.(p)
 
+  const uid = "pcr" + React.useId().replace(/:/g, "")
   const flat = program.stages.flatMap((st, si) => st.steps.map((s, k) => ({ s, si, k })))
   const n = flat.length
   const [focusRaw, setFocus] = React.useState(0)
@@ -555,7 +555,8 @@ function ProgramView({ program, onProgramChange, height = 260, readout = true, s
   // columns, a gap between stages, the scale on the right
   const gaps = Math.max(0, program.stages.length - 1) * STAGE_GAP
   const cw = clamp(n ? (width - gaps - 8) / n : COL_MAX, COL_MIN, COL_MAX)
-  const bw = Math.min(BAR_MAX, cw - 14)
+  // each column: the ramp into the step, then its plateau
+  const rampW = Math.min(36, cw * 0.28)
   const xs: number[] = []
   {
     let x = 4
@@ -570,12 +571,12 @@ function ProgramView({ program, onProgramChange, height = 260, readout = true, s
   const plotRight = (xs.length ? xs[xs.length - 1] + cw : 4) + 4
   const contentW = Math.max(width, plotRight)
   const H = height
-  const plotTop = HEAD + 6
-  const plotBottom = H - XLABELS
+  const plotTop = HEAD + 40
+  const plotBottom = H - XLABELS - 6
   const yOf = (t: number) => plotBottom - ((clamp(t, T_MIN, T_MAX) - T_MIN) / (T_MAX - T_MIN)) * (plotBottom - plotTop)
   const tOf = (y: number) => T_MIN + ((plotBottom - y) / (plotBottom - plotTop)) * (T_MAX - T_MIN)
-  const cxOf = (i: number) => xs[i] + cw / 2
-  const barTop = (s: PcrStep) => Math.min(yOf(s.gradient ? s.gradient[1] : s.temperature), plotBottom - bw)
+  const px0 = (i: number) => xs[i] + rampW
+  const px1 = (i: number) => xs[i] + cw - 6
   const stageSpan = (si: number) => {
     const idx = flat.map((f, i) => (f.si === si ? i : -1)).filter((i) => i >= 0)
     return idx.length ? { x: xs[idx[0]], w: xs[idx[idx.length - 1]] + cw - xs[idx[0]] } : null
@@ -683,7 +684,7 @@ function ProgramView({ program, onProgramChange, height = 260, readout = true, s
                   if (!p || p.i < 0) return
                   setFocus(p.i)
                   // in an editor, pressing near the top of the bar in focus picks it up
-                  if (editable && p.i === focus && Math.abs(p.y - barTop(flat[p.i].s)) < 22) {
+                  if (editable && p.i === focus && Math.abs(p.y - yOf(flat[p.i].s.temperature)) < 22) {
                     e.currentTarget.setPointerCapture(e.pointerId)
                     setDrag(true)
                   }
@@ -698,92 +699,83 @@ function ProgramView({ program, onProgramChange, height = 260, readout = true, s
                   if (!sp || st.cycles <= 1) return null
                   return <rect key={si} x={sp.x - 2} y={0} width={sp.w + 4} height={H} rx={24} className="fill-surface-container-high/80 dark:fill-surface-container-high" />
                 })}
-                {/* hand-over connectors: from the cap of one bar to the cap of the next, the ramp between them */}
-                {flat.slice(1).map((f, j) => {
-                  const a = flat[j]
-                  const ya = barTop(a.s) + bw / 2
-                  const yb = barTop(f.s) + bw / 2
+                <defs>
+                  {(Object.keys(COLORS) as PcrStepKind[]).map((k) => (
+                    <linearGradient key={k} id={`${uid}-${k}`} x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0" stopColor={COLORS[k].c} stopOpacity={0.3} />
+                      <stop offset="1" stopColor={COLORS[k].c} stopOpacity={0.04} />
+                    </linearGradient>
+                  ))}
+                </defs>
+                {/* each step: the area under its ramp and plateau, in its color fading down */}
+                {flat.map((f, i) => {
+                  const kind = stepKind(program, f.si, f.k)
+                  const x0 = i ? px1(i - 1) : xs[i]
+                  const y0 = yOf(i ? flat[i - 1].s.temperature : AMBIENT)
+                  const y = yOf(f.s.temperature)
                   return (
-                    <line
-                      key={`r${j}`}
-                      x1={cxOf(j) + bw / 2 + 3}
-                      y1={ya}
-                      x2={cxOf(j + 1) - bw / 2 - 3}
-                      y2={yb}
-                      strokeWidth={2}
-                      strokeLinecap="round"
-                      strokeDasharray={a.si !== f.si ? "0 5" : undefined}
-                      className="stroke-foreground/20"
+                    <path
+                      key={`a${i}`}
+                      d={`M${x0} ${y0}L${px0(i)} ${y}L${px1(i)} ${y}L${px1(i)} ${plotBottom}L${x0} ${plotBottom}Z`}
+                      fill={`url(#${uid}-${kind})`}
+                      className={cn("transition-opacity duration-200", i === focus ? "opacity-100" : "opacity-70")}
                     />
                   )
                 })}
+                {/* the baseline */}
+                <line x1={xs[0] ?? 0} x2={plotRight - 6} y1={plotBottom} y2={plotBottom} strokeWidth={1} className="stroke-outline-variant" />
+                {/* the ramps, one line from room temperature on */}
+                {flat.map((f, i) => (
+                  <line
+                    key={`r${i}`}
+                    x1={i ? px1(i - 1) : xs[i]}
+                    y1={yOf(i ? flat[i - 1].s.temperature : AMBIENT)}
+                    x2={px0(i)}
+                    y2={yOf(f.s.temperature)}
+                    strokeWidth={3}
+                    strokeLinecap="round"
+                    strokeDasharray={i ? undefined : "0.1 6"}
+                    className="stroke-foreground/35"
+                  />
+                ))}
+                {/* the focus line, behind the plateaus */}
+                {cur && (
+                  <line x1={(px0(focus) + px1(focus)) / 2} x2={(px0(focus) + px1(focus)) / 2} y1={yOf(cur.s.temperature)} y2={plotBottom} strokeWidth={2} strokeLinecap="round" className="stroke-foreground" />
+                )}
                 {flat.map((f, i) => {
                   const { s, si, k } = f
                   const kind = COLORS[stepKind(program, si, k)]
                   const on = i === focus
-                  const cx = cxOf(i)
-                  const top = barTop(s)
-                  const ty = yOf(s.temperature)
+                  const y = yOf(s.temperature)
                   return (
                     <g key={i} className="cursor-pointer">
                       <rect x={xs[i]} y={0} width={cw} height={H} fill="transparent" />
-                      <rect x={cx - bw / 2} y={plotTop} width={bw} height={plotBottom - plotTop} rx={bw / 2} style={{ fill: track(kind.c, on) }} className="transition-[fill] duration-200" />
                       {s.gradient && (
-                        <rect x={cx - bw / 2} y={yOf(s.gradient[1])} width={bw} height={yOf(s.gradient[0]) - yOf(s.gradient[1]) + bw / 2} rx={bw / 2} style={{ fill: track(kind.c, true) }} />
+                        <rect x={px0(i)} y={yOf(s.gradient[1])} width={px1(i) - px0(i)} height={yOf(s.gradient[0]) - yOf(s.gradient[1])} rx={6} style={{ fill: track(kind.c, true) }} />
                       )}
-                      <rect
-                        x={cx - bw / 2}
-                        y={s.gradient ? yOf(s.gradient[0]) : top}
-                        width={bw}
-                        height={plotBottom - (s.gradient ? yOf(s.gradient[0]) : top)}
-                        rx={bw / 2}
-                        style={{ fill: on ? kind.c : tint(kind.c) }}
-                        className="transition-[fill] duration-200"
+                      <line
+                        x1={px0(i)}
+                        x2={px1(i)}
+                        y1={y}
+                        y2={y}
+                        strokeWidth={on ? 8 : 6}
+                        strokeLinecap="round"
+                        style={{ stroke: kind.c }}
+                        className="transition-[stroke-width] duration-200 ease-(--ease-spring)"
                       />
-                      <text
-                        x={cx}
-                        y={(s.gradient ? Math.min(yOf(s.gradient[0]), plotBottom - bw) : top) + bw / 2}
-                        dy="0.35em"
-                        textAnchor="middle"
-                        className={cn("text-[0.75rem] font-[620] tabular-nums transition-[fill] duration-200", on ? "fill-background" : "fill-foreground")}
-                      >
-                        {s.gradient ? `${fmtT(s.gradient[0])}°` : `${fmtT(s.temperature)}°`}
-                      </text>
-                      {s.gradient && (
-                        <text x={cx} y={yOf(s.gradient[1]) + bw / 2} dy="0.35em" textAnchor="middle" className="fill-foreground text-[0.75rem] font-[620] tabular-nums">
-                          {`${fmtT(s.gradient[1])}°`}
-                        </text>
-                      )}
-                      {s.touchdown ? (
-                        <g style={{ color: kind.c }}>
-                          <path
-                            d={`M${cx - 4} ${top - 10}l4 4l4 -4`}
-                            transform={s.touchdown > 0 ? `rotate(180 ${cx} ${top - 8})` : undefined}
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth={2}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                          <path
-                            d={`M${cx - 4} ${top - 16}l4 4l4 -4`}
-                            transform={s.touchdown > 0 ? `rotate(180 ${cx} ${top - 14})` : undefined}
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth={2}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            opacity={0.5}
-                          />
-                        </g>
-                      ) : null}
-                      {/* the focus ring at the temperature; in an editor it drags */}
-                      {on && editable && !s.gradient && (
-                        <circle cx={cx} cy={ty} r={drag ? 8 : 7} strokeWidth={2.5} className="cursor-ns-resize fill-background stroke-foreground transition-[r] duration-150" />
-                      )}
                     </g>
                   )
                 })}
+                {/* the ring on the step in focus; in an editor it drags */}
+                {cur && (
+                  <circle
+                    cx={(px0(focus) + px1(focus)) / 2}
+                    cy={yOf(cur.s.temperature)}
+                    r={drag ? 8 : 7}
+                    strokeWidth={2.5}
+                    className={cn("fill-background stroke-foreground transition-[r] duration-150", editable && "cursor-ns-resize")}
+                  />
+                )}
               </svg>
 
               {program.stages.map((st, si) => {
@@ -802,18 +794,35 @@ function ProgramView({ program, onProgramChange, height = 260, readout = true, s
                 )
               })}
 
-              {/* under each bar: its time, then its name */}
+              {/* over each plateau its temperature on a pill, under it its time, at the foot its name */}
               {flat.map((f, i) => {
+                const { s } = f
                 const on = i === focus
+                const kind = COLORS[stepKind(program, f.si, f.k)]
+                const mid = (px0(i) + px1(i)) / 2
+                const top = yOf(s.gradient ? s.gradient[1] : s.temperature)
                 const name = stepName(program, f.si, f.k)
                 return (
-                  <div key={i} aria-hidden className="pointer-events-none absolute grid justify-items-center gap-0.5 text-center" style={{ left: xs[i] + 2, width: cw - 4, top: plotBottom + 8 }}>
-                    <span className={cn("flex items-center gap-1 type-label-md tabular-nums transition-colors", on ? "font-semibold text-foreground" : "text-muted-foreground")}>
-                      {f.s.hold ? "∞" : formatTime(f.s.seconds)}
-                      {f.s.read && <Icon name="photo_camera" size={13} />}
+                  <React.Fragment key={i}>
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "pointer-events-none absolute flex h-[22px] -translate-x-1/2 items-center gap-1 rounded-full px-2.5 text-[0.75rem] font-[620] whitespace-nowrap tabular-nums transition-colors duration-200",
+                        on ? "bg-inverse-surface text-inverse-foreground" : "text-foreground"
+                      )}
+                      style={{ left: mid, top: top - 34, ...(on ? {} : { background: track(kind.c, true) }) }}
+                    >
+                      {s.touchdown ? <Icon name={s.touchdown < 0 ? "south_east" : "north_east"} size={12} /> : null}
+                      {fmtTemp(s)}
                     </span>
-                    <span className={cn("max-w-full truncate type-label-sm transition-colors", on ? "text-foreground" : "text-muted-foreground")}>{name}</span>
-                  </div>
+                    <span aria-hidden className="pointer-events-none absolute grid justify-items-center gap-0.5 text-center" style={{ left: xs[i] + 2, width: cw - 4, top: H - XLABELS + 4 }}>
+                      <span className={cn("flex items-center gap-1 type-label-md tabular-nums transition-colors", on ? "font-semibold text-foreground" : "text-muted-foreground")}>
+                        {s.hold ? "∞" : formatTime(s.seconds)}
+                        {s.read && <Icon name="photo_camera" size={13} />}
+                      </span>
+                      <span className={cn("max-w-full truncate type-label-sm transition-colors", on ? "text-foreground" : "text-muted-foreground")}>{name}</span>
+                    </span>
+                  </React.Fragment>
                 )
               })}
               {!n && <p className="absolute inset-0 grid place-items-center type-body-md text-muted-foreground">No steps yet</p>}
@@ -1142,11 +1151,11 @@ function RunView({ program, height = 220, readout = true, summary = true, ramp, 
                 {step >= 60 ? `${Math.round(t / 60)} min` : formatTime(t)}
               </text>
             ))}
-            <path d={d} fill="none" strokeWidth={1.5} strokeLinejoin="round" className="stroke-foreground/25" />
+            <path d={d} fill="none" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" className="stroke-foreground/35" />
             {plateaus.map(({ s, i }) => {
               if (s.hold) return null
               const c = COLORS[stepKind(program, s.stage, s.step)].c
-              return <line key={i} x1={xOf(s.t0)} x2={xOf(s.t1)} y1={yOf(s.to)} y2={yOf(s.to)} strokeWidth={3} strokeLinecap="round" style={{ stroke: c }} />
+              return <line key={i} x1={xOf(s.t0)} x2={xOf(s.t1)} y1={yOf(s.to)} y2={yOf(s.to)} strokeWidth={4} strokeLinecap="round" style={{ stroke: c }} />
             })}
             {held && lastStep && (
               <g style={{ color: COLORS.hold.c }}>

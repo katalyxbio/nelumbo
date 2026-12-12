@@ -22,8 +22,8 @@ export default function PcrPage() {
   return (
     <>
       <PageHeader eyebrow="Component 89" title="PCR">
-        A thermal cycler program as a chart: each step a pill rising to its temperature, cycled stages on a tile with
-        their count, one step in focus with its readout. The same chart is the editor, and the run can be unrolled
+        A thermal cycler program, drawn the way cyclers show it: each step a plateau at its temperature, joined by
+        ramps, cycled stages on a tile with their count, one step in focus with its readout. The same chart is the editor, and the run can be unrolled
         against the clock.
       </PageHeader>
 
@@ -33,7 +33,7 @@ export default function PcrPage() {
 
       <Section
         title="A program"
-        description="Each step is a pill bar on a tonal track, colored by what it does, read from its temperature and place unless given: denaturation, annealing, extension and the hold. A line joins each bar to the next, the ramp between them, dotted across stages. One step is always in focus, in full color with the readout above: click a bar, or focus the chart and use the arrow keys. The line under it counts the cycles and times the run, ramps included; PcrLegend is the key."
+        description="Each step is a plateau colored by what it does, read from its temperature and place unless given: denaturation, annealing, extension and the hold. Ramps join them, the first one dotted from room temperature, and the area under each fades down in its color. One step is always in focus: the readout above says it, a line and a ring mark it, its temperature pill turns inverse. Click a step, or focus the chart and use the arrow keys. The line under it counts the cycles and times the run, ramps included; PcrLegend is the key."
       >
         <Preview className="grid gap-6">
           <PcrProfile program={PCR_PROGRAMS.q5} />
@@ -61,7 +61,7 @@ export default function PcrPage() {
 
       <Section
         title="Touchdowns, gradients and plate reads"
-        description="touchdown changes a step by so many degrees a cycle (chevrons over its bar); gradient spreads it across the block, low to high, to find an annealing temperature (the bar reaches the low end, its track fills to the high); read marks the step after which a qPCR instrument reads the plate (a camera by its time). readout={false} leaves the chart alone."
+        description="touchdown changes a step by so many degrees a cycle (an arrow in its pill); gradient spreads it across the block, low to high, to find an annealing temperature (a tonal band from low to high); read marks the step after which a qPCR instrument reads the plate (a camera by its time). readout={false} leaves the chart alone."
       >
         <Preview className="grid gap-10">
           <PcrProfile program={PCR_PROGRAMS.touchdown} readout={false} />
