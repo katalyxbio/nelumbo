@@ -58,6 +58,10 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/chromosome-ideogram-dark.webp"><img src="docs/components/chromosome-ideogram-light.webp" alt="Chromosome Ideogram and karyotype" width="100%"></picture><br><sub>Chromosome Ideogram and karyotype</sub></td>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/construct-map-dark.webp"><img src="docs/components/construct-map-light.webp" alt="Construct Map" width="100%"></picture><br><sub>Construct Map</sub></td>
 </tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/pcr-dark.webp"><img src="docs/components/pcr-light.webp" alt="PCR: a Q5 program, to read or edit in place" width="100%"></picture><br><sub>PCR: a Q5 program, to read or edit in place</sub></td>
+<td width="50%"></td>
+</tr>
 </table>
 
 ### Interface
