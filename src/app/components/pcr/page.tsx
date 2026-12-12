@@ -1,9 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { PcrProfile, PCR_PROGRAMS, pcrSummary, type PcrProgram } from "@/registry/nelumbo/ui/pcr"
+import { PcrLegend, PcrProfile, PCR_PROGRAMS, pcrSummary, type PcrProgram } from "@/registry/nelumbo/ui/pcr"
 import { SegmentedButton, SegmentedButtonItem } from "@/registry/nelumbo/ui/segmented-button"
 import { Button } from "@/registry/nelumbo/ui/button"
+import { ChipGroup, FilterChip } from "@/registry/nelumbo/ui/chip"
 import { Code, PageHeader, Preview, PropsTable, Section } from "@/components/docs/primitives"
 
 type PresetId = keyof typeof PCR_PROGRAMS
@@ -21,9 +22,9 @@ export default function PcrPage() {
   return (
     <>
       <PageHeader eyebrow="Component 89" title="PCR">
-        A thermal cycler program, drawn the way cyclers show it: each step a plateau at its temperature, joined by ramps,
-        cycled stages on a tile with their count. The same drawing is the editor, and the run can be unrolled against the
-        clock.
+        A thermal cycler program as a chart: each step a pill rising to its temperature, cycled stages on a tile with
+        their count, one step in focus with its readout. The same chart is the editor, and the run can be unrolled
+        against the clock.
       </PageHeader>
 
       <Section title="Install">
@@ -32,16 +33,17 @@ export default function PcrPage() {
 
       <Section
         title="A program"
-        description="Each step is colored by what it does, read from its temperature and place unless given: denaturation, annealing, extension and the hold. The first ramp, dashed, climbs from room temperature. The line under it counts the cycles and times the run, ramps included."
+        description="Each step is a pill bar on a tonal track, colored by what it does, read from its temperature and place unless given: denaturation, annealing, extension and the hold. A line joins each bar to the next, the ramp between them, dotted across stages. One step is always in focus, in full color with the readout above: click a bar, or focus the chart and use the arrow keys. The line under it counts the cycles and times the run, ramps included; PcrLegend is the key."
       >
-        <Preview className="block">
+        <Preview className="grid gap-6">
           <PcrProfile program={PCR_PROGRAMS.q5} />
+          <PcrLegend program={PCR_PROGRAMS.q5} />
         </Preview>
       </Section>
 
       <Section
         title="Editing"
-        description="With onProgramChange the drawing becomes the editor. Temperatures, times, names and cycle counts are fields where they are shown: type 62.5, 1:30, 2 min or ∞, and Up and Down nudge them (Shift for more). Drag a plateau to change its temperature, snapping to 0.5 °C, or 0.1 with Alt. The + on a stage adds a step, the × under a step removes it, and the last column adds a stage before the hold. A repeat count on a stage run once makes it a cycle."
+        description="With onProgramChange the chart becomes the editor. The step in focus is edited under it: temperature, time, name and its stage's cycles (type 62.5, 1:30, 2 min or ∞; Up and Down nudge, Shift for more), and chips for a hold, a plate read, a touchdown or a gradient. On the chart, drag the ring to change the temperature (0.5 °C steps, 0.1 with Alt), Up and Down nudge it, Delete removes the step. Add a step after the one in focus, or a stage after its stage; more than one cycle makes a stage a cycle."
       >
         <Preview className="block">
           <EditorDemo />
@@ -50,7 +52,7 @@ export default function PcrPage() {
 
       <Section
         title="The run"
-        description='variant="run" unrolls the program against the clock: every cycle and every ramp at the block&apos;s rate, the hold trailing off at the end. Hover, or focus it and use the arrow keys (Page Up and Page Down for a cycle at a time), for the temperature at any moment. A touchdown shows here as the anneal stepping down a degree a cycle.'
+        description='variant="run" unrolls the program against the clock: every cycle and every ramp at the block&apos;s rate, the hold trailing off at the end. At rest the readout says how long the run takes; hover, or focus it and use the arrow keys (Page Up and Page Down for a cycle at a time), and it follows the temperature, with a line and a ring on the moment. A touchdown shows here as the anneal stepping down a degree a cycle.'
       >
         <Preview className="block">
           <PcrProfile program={PCR_PROGRAMS.touchdown} variant="run" />
@@ -59,12 +61,12 @@ export default function PcrPage() {
 
       <Section
         title="Touchdowns, gradients and plate reads"
-        description="touchdown changes a step by so many degrees a cycle; gradient spreads it across the block, low to high, to find an annealing temperature; read marks the step after which a qPCR instrument reads the plate. Steps can carry a name of their own, as the lysis of a colony PCR does."
+        description="touchdown changes a step by so many degrees a cycle (chevrons over its bar); gradient spreads it across the block, low to high, to find an annealing temperature (the bar reaches the low end, its track fills to the high); read marks the step after which a qPCR instrument reads the plate (a camera by its time). readout={false} leaves the chart alone."
       >
         <Preview className="grid gap-10">
-          <PcrProfile program={PCR_PROGRAMS.touchdown} height={280} />
-          <PcrProfile program={PCR_PROGRAMS.gradient} height={280} />
-          <PcrProfile program={PCR_PROGRAMS.qpcr} height={280} />
+          <PcrProfile program={PCR_PROGRAMS.touchdown} readout={false} />
+          <PcrProfile program={PCR_PROGRAMS.gradient} readout={false} />
+          <PcrProfile program={PCR_PROGRAMS.qpcr} readout={false} />
         </Preview>
       </Section>
 
@@ -101,7 +103,8 @@ const custom: PcrProgram = {
             ["program", "PcrProgram", "", "stages, each with cycles and steps; name, lid (°C), ramp (°C/s), volume (µL)."],
             ["onProgramChange", "(program) => void", "", "Makes the drawing an editor. Every change comes back as a new program."],
             ["variant", '"program" | "run"', '"program"', "A column per step, or the whole run against time."],
-            ["height", "number", "300, run 240", "The drawing's height in px. Columns widen to fill the width, and scroll past it."],
+            ["height", "number", "260, run 220", "The chart's height in px. Columns widen to fill the width, and scroll past it."],
+            ["readout", "boolean", "true", "The big number over the chart: the step in focus, or the run's length."],
             ["summary", "boolean", "true", "The line under the drawing: cycles, how long, the hold, the lid."],
             ["ramp", "number", "program.ramp, else 3", "The block's ramp rate in °C a second, for the run and the times."],
           ]}
@@ -139,14 +142,14 @@ function EditorDemo() {
   const changed = program !== PCR_PROGRAMS[preset]
   return (
     <div className="grid gap-6">
-      <div className="flex flex-wrap items-center gap-3">
-        <SegmentedButton type="single" size="sm" value={preset} onValueChange={(v) => v && load(v as PresetId)} aria-label="Start from">
+      <div className="flex items-center gap-3">
+        <ChipGroup scroll aria-label="Start from" className="min-w-0 flex-1">
           {PRESETS.map(([id, name]) => (
-            <SegmentedButtonItem key={id} value={id}>
+            <FilterChip key={id} selected={preset === id} onSelectedChange={() => load(id)}>
               {name}
-            </SegmentedButtonItem>
+            </FilterChip>
           ))}
-        </SegmentedButton>
+        </ChipGroup>
         <Button variant="ghost" size="sm" disabled={!changed} onClick={() => load(preset)}>
           Reset
         </Button>
