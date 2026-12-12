@@ -2259,12 +2259,15 @@
       "name": "pcr",
       "type": "registry:ui",
       "title": "PCR",
-      "description": "A thermal cycler program drawn the way cyclers show it: each step a plateau at its temperature joined by ramps, colored by what it does (denaturation, annealing, extension, hold, read from temperature and place), temperature above and time below, cycled stages on a tile with their count, touchdowns, gradients and plate reads. With onProgramChange it is the editor: temperatures, times, names and cycle counts are fields in place that take what people type (62.5, 1:30, 2 min, ∞) and nudge with the arrow keys, plateaus drag, steps and stages are added and removed where they are. variant=\"run\" unrolls the run against the clock at the block's ramp rate, with a hover and keyboard readout. pcrTrace, pcrDuration, pcrSummary, parseTime, editing helpers and programs from the polymerases' protocols (Taq, Q5, two-step, touchdown, gradient, colony, qPCR).",
+      "description": "A thermal cycler program in the chart family's language: each step a pill bar rising to its temperature on a tonal track, colored by what it does (denaturation, annealing, extension, hold, read from temperature and place), joined to the next by its ramp, cycled stages on a tile with their count, touchdowns, gradients and plate reads. One step is always in focus, with a big readout; arrow keys move it. With onProgramChange it is the editor: the step in focus is edited in fields under the chart (temperature, time, name, cycles; they take 62.5, 1:30, 2 min, ∞ and nudge with the arrow keys) and chips (hold, plate read, touchdown, gradient), its ring drags, steps and stages are added and removed. variant=\"run\" unrolls the run against the clock at the block's ramp rate, with a readout that follows the pointer. PcrLegend, pcrTrace, pcrDuration, pcrSummary, parseTime, editing helpers and programs from the polymerases' protocols (Taq, Q5, two-step, touchdown, gradient, colony, qPCR).",
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "@nelumbo/button",
+        "@nelumbo/chip",
         "@nelumbo/icon",
-        "@nelumbo/icon-button"
+        "@nelumbo/icon-button",
+        "@nelumbo/input"
       ],
       "files": [
         {
