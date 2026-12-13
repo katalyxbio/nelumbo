@@ -218,7 +218,11 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/spike-raster-dark.webp"><img src="docs/components/spike-raster-light.webp" alt="Spike Raster: firing as the current grows" width="100%"></picture><br><sub>Spike Raster: firing as the current grows</sub></td>
-<td width="50%"></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/line-profile-dark.webp"><img src="docs/components/line-profile-light.webp" alt="Line Profile: across three cells" width="100%"></picture><br><sub>Line Profile: across three cells</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/colocalization-plot-dark.webp"><img src="docs/components/colocalization-plot-light.webp" alt="Colocalization Plot: two channels of kidney tissue" width="100%"></picture><br><sub>Colocalization Plot: two channels of kidney tissue</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/frap-recovery-dark.webp"><img src="docs/components/frap-recovery-light.webp" alt="FRAP Recovery: a pioneer factor held on chromatin" width="100%"></picture><br><sub>FRAP Recovery: a pioneer factor held on chromatin</sub></td>
 </tr>
 </table>
 
@@ -472,6 +476,9 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Sweep Plot (new, electrophysiology: patch-clamp sweeps with a hue ramp, the command beneath)
 - I–V Curve (new, electrophysiology: steady state and peak against current, input resistance and resting potential)
 - Spike Raster (new, electrophysiology: spikes per sweep, rate bars, rheobase and a PSTH)
+- Line Profile (new, microscopy: intensity per channel along a line, with the image and its line beside it)
+- Colocalization Plot (new, microscopy: two channels' pixels, Costes thresholds, Pearson and Manders tM1/tM2)
+- FRAP Recovery (new, microscopy: mean ± SEM recovery, exponential fit, half time and mobile fraction)
 
 ## License
 
