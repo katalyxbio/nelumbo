@@ -37,9 +37,7 @@ export default function PLDDTPlotPage() {
       </Section>
 
       <Section title="From a predicted PDB" description="AlphaFold, ColabFold, ESMFold, Boltz and OpenFold write pLDDT into the B-factor column.">
-        <Code>{`import { PLDDTPlot, plddtFromBFactors } from "@/components/ui/plddt-plot"
-
-<PLDDTPlot values={plddtFromBFactors(pdbText)} />`}</Code>
+        <Code>{`<PLDDTPlot values={plddtFromBFactors(pdbText)} />`}</Code>
       </Section>
 
       <Section title="Props">

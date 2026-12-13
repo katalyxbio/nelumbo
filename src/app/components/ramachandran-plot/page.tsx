@@ -37,9 +37,7 @@ export default function RamachandranPlotPage() {
       </Section>
 
       <Section title="From a backbone" description="phiPsi reads the angles off N, CA and C positions, as a model returns them; a break in the chain is left out.">
-        <Code>{`import { phiPsi, RamachandranPlot } from "@/components/ui/ramachandran-plot"
-
-const residues = phiPsi(backbone) // [{ n: [x, y, z], ca, c, residue: "G", number: 12, chain: "A" }, …]
+        <Code>{`const residues = phiPsi(backbone) // [{ n: [x, y, z], ca, c, residue: "G", number: 12, chain: "A" }, …]
 <RamachandranPlot residues={residues} />`}</Code>
       </Section>
 
