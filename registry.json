@@ -2657,6 +2657,70 @@
       ]
     },
     {
+      "name": "pae-plot",
+      "type": "registry:ui",
+      "title": "PAE Plot",
+      "description": "A structure prediction's predicted aligned error as a matrix on a canvas, confident in the plot's color, parted into rounded blocks per pair of chains with the chains named, domains outlined, and each pair's interaction PAE in chips; cells named under the pointer or keyboard. paeInteraction, paeBlock.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/pae-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "plddt-plot",
+      "type": "registry:ui",
+      "title": "pLDDT Plot",
+      "description": "Per-residue confidence of a structure prediction along the chain: a smooth line in AlphaFold's bands, a strip of each residue's band, secondary structure as helices and arrows, chains parted, other checks in grey, and chips with the mean and each band's share. plddtBand, plddtFromBFactors.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/plddt-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ramachandran-plot",
+      "type": "registry:ui",
+      "title": "Ramachandran Plot",
+      "description": "Backbone dihedrals against favoured and allowed regions built from 260 high-resolution structures, per kind of residue (general, glycine, proline, pre-proline): outliers in red and named, glycines and prolines in their own shapes, and chips counting each class. phiPsi, dihedral, ramaKind, ramaClass.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/ramachandran-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "design-plot",
+      "type": "registry:ui",
+      "title": "Design Plot",
+      "description": "Designed proteins against two cutoffs, CA RMSD against pLDDT by default: the pass region as a rounded block, each check its own color and shape, fails pale, the best designs named, and every check of a design lit and joined under the pointer or keyboard. designPasses.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/design-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
