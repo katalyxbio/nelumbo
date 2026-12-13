@@ -154,6 +154,14 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/interface-map-dark.webp"><img src="docs/components/interface-map-light.webp" alt="Interface Map: trastuzumab on HER2" width="100%"></picture><br><sub>Interface Map: trastuzumab on HER2</sub></td>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/surface-track-dark.webp"><img src="docs/components/surface-track-light.webp" alt="Surface Track: area buried by HER2" width="100%"></picture><br><sub>Surface Track: area buried by HER2</sub></td>
 </tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/rarefaction-plot-dark.webp"><img src="docs/components/rarefaction-plot-light.webp" alt="Rarefaction Plot: Global Patterns" width="100%"></picture><br><sub>Rarefaction Plot: Global Patterns</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/diversity-plot-dark.webp"><img src="docs/components/diversity-plot-light.webp" alt="Diversity Plot: Shannon index" width="100%"></picture><br><sub>Diversity Plot: Shannon index</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/pcoa-plot-dark.webp"><img src="docs/components/pcoa-plot-light.webp" alt="PCoA Plot: Bray–Curtis" width="100%"></picture><br><sub>PCoA Plot: Bray–Curtis</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/lineage-sunburst-dark.webp"><img src="docs/components/lineage-sunburst-light.webp" alt="Lineage Sunburst: Global Patterns" width="100%"></picture><br><sub>Lineage Sunburst: Global Patterns</sub></td>
+</tr>
 </table>
 
 ### Interface
@@ -375,6 +383,10 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Antibody Map (new, antibodies: CDRs, paratope contacts, sequence liabilities)
 - Interface Map (new, binders: residue contacts between a binder and its target)
 - Surface Track (new, binders: buried area per residue against CDRs or domains)
+- Rarefaction Plot (new, microbiome: taxa seen against reads sampled per sample)
+- Diversity Plot (new, microbiome: a diversity score per sample across groups, with Kruskal–Wallis)
+- PCoA Plot (new, microbiome: samples on two axes with a blob per group and a PERMANOVA chip)
+- Lineage Sunburst (new, microbiome: a taxonomy as rings of rounded arcs)
 
 ## License
 
