@@ -3,7 +3,7 @@
 import * as React from "react"
 import { PathwayPlot, type PathwayFocus } from "@/registry/nelumbo/ui/pathway-plot"
 import { Code, PageHeader, Preview, PropsTable, Section } from "@/components/docs/primitives"
-import { CHANGED, MEASURED, PATHWAYS } from "./data"
+import { PATHWAYS } from "./data"
 
 export default function PathwayPlotPage() {
   const [focus, setFocus] = React.useState<PathwayFocus>(null)
@@ -19,7 +19,7 @@ export default function PathwayPlotPage() {
 
       <Section
         title="Diabetes in urine"
-        description={`Real: MetaboLights MTBLS1, urine NMR of 48 people with type 2 diabetes and 84 controls. Each named metabolite was tested (Mann–Whitney U), and the ${CHANGED} of ${MEASURED} at p < 0.05 were tested for over-representation in KEGG's human metabolic pathways. Only nicotinate and nicotinamide metabolism passes, from its urinary breakdown products. Point at a row; focus the plot and use the arrows.`}
+        description="Real: MetaboLights MTBLS1, urine NMR of 48 people with type 2 diabetes and 84 controls. Each named metabolite was tested (Mann–Whitney U), and the 14 of 24 at p < 0.05 were tested for over-representation in KEGG's human metabolic pathways. Only nicotinate and nicotinamide metabolism passes, from its urinary breakdown products. Point at a row; focus the plot and use the arrows."
       >
         <Preview className="block">
           <PathwayPlot pathways={PATHWAYS} selectable onActiveChange={setFocus} />
