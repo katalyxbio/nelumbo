@@ -2817,6 +2817,70 @@
       ]
     },
     {
+      "name": "rarefaction-plot",
+      "type": "registry:ui",
+      "title": "Rarefaction Plot",
+      "description": "Taxa seen against reads sampled, a smooth curve per sample: expected richness at every depth, colored by group, with a dotted rarefaction depth and a pill reading each curve there and at its end; legend chips light a group.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/rarefaction-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "diversity-plot",
+      "type": "registry:ui",
+      "title": "Diversity Plot",
+      "description": "A diversity score per sample across groups: a rounded pill spanning each group, its median bar and a dot per sample, the axis on the right, and a Kruskal–Wallis chip with Mann–Whitney pairs that stand out.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/diversity-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pcoa-plot",
+      "type": "registry:ui",
+      "title": "PCoA Plot",
+      "description": "An ordination of samples on two chosen axes with a rounded blob around each group, group pills, axis captions with the variation explained, and a PERMANOVA-style test chip; points named under the pointer or keyboard.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/pcoa-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "lineage-sunburst",
+      "type": "registry:ui",
+      "title": "Lineage Sunburst",
+      "description": "A taxonomy as rings of rounded pill arcs, a hue per phylum and lighter tints outward; the path from the root lights under the pointer, the centre names the lineage and its share, arrows walk the tree.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/lineage-sunburst.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
