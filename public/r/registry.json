@@ -2321,6 +2321,38 @@
       ]
     },
     {
+      "name": "frequency-spectrum",
+      "type": "registry:ui",
+      "title": "Frequency Spectrum",
+      "description": "The site frequency spectrum: pill bars per allele-count class and series (share of sites or counts), every class up to a limit and log-scale bins past it (singletons, doubletons, 3–5, 6–10, …), folded or unfolded, the neutral constant-size expectation as a line of dots, Tajima's D for each series in the legend, a value axis on the right without grid, and hover and keyboard focus on a class. siteFrequencySpectrum, tajimasD.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/frequency-spectrum.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-number-plot",
+      "type": "registry:ui",
+      "title": "Copy Number Plot",
+      "description": "Copy number along the genome or one chromosome: log2 ratio bins above and SNP B-allele frequencies below as pale canvas points, segments as rounded bars coloured by call (gain, amplification, loss, deletion, copy-neutral LOH with its BAF stretch tinted), mirrored BAF bars, alternating chromosome bands, value axes on the right, and the segment under the pointer ringed and named with its copy number for a given purity and ploidy. copyNumber, callSegment, GRCH38_LENGTHS.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/copy-number-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",

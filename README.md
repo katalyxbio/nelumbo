@@ -92,6 +92,10 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/haplotype-grid-dark.webp"><img src="docs/components/haplotype-grid-light.webp" alt="Haplotype Grid: distinct haplotypes of a block" width="100%"></picture><br><sub>Haplotype Grid: distinct haplotypes of a block</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/frequency-spectrum-dark.webp"><img src="docs/components/frequency-spectrum-light.webp" alt="Frequency Spectrum: rare variants by kind" width="100%"></picture><br><sub>Frequency Spectrum: rare variants by kind</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/copy-number-plot-dark.webp"><img src="docs/components/copy-number-plot-light.webp" alt="Copy Number Plot: a tumour genome" width="100%"></picture><br><sub>Copy Number Plot: a tumour genome</sub></td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -284,6 +288,8 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - LD Heatmap (new, biology: Haploview's triangle of pairwise r² or D′, variants tied to their positions, haplotype blocks outlined, ldFromHaplotypes)
 - Pedigree (new, biology: a family in the standard symbols, several traits as slices, carriers, deaths and the proband, laid out from the parents, parseFam for PLINK .fam)
 - Haplotype Grid (new, biology: a block's haplotypes as rounded tiles, identical ones merged with their frequency, or every haplotype with runs as bars, uniqueHaplotypes)
+- Frequency Spectrum (new, biology: the site frequency spectrum by series, binned on a log scale, against the neutral expectation, with Tajima's D)
+- Copy Number Plot (new, biology: log2 ratio and B-allele frequency along the genome, segments coloured by call, copy-neutral LOH, copy number for a purity)
 
 ## License
 
