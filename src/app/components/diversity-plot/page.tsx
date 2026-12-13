@@ -37,10 +37,8 @@ export default function DiversityPlotPage() {
       </Section>
 
       <Section title="Usage">
-        <Code>{`<DiversityPlot values={shannon} groups={types} ids={samples} label="Shannon index" />
-
-const { H, df, p } = kruskalWallis([[1, 2, 3], [4, 5, 6]])`}</Code>
-        <p className="mt-2 text-sm text-muted-foreground">With only a few samples per group the tests have little power (the smallest Mann–Whitney p-value for 3 against 3 is 0.1); read them as a guide.</p>
+        <Code>{`<DiversityPlot values={shannon} groups={types} ids={samples} label="Shannon index" />`}</Code>
+        <p className="mt-2 text-sm text-muted-foreground">With only a few samples per group the tests have little power (the smallest Mann–Whitney p-value for 3 against 3 is 0.1); read them as a guide. kruskalWallis(groups) returns H, df and p.</p>
       </Section>
 
       <Section title="Props">
