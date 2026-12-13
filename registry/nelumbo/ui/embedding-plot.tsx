@@ -449,14 +449,22 @@ function EmbeddingPlot({
                 key={c.group}
                 aria-hidden
                 className={cn(
-                  "pointer-events-none absolute flex h-5 items-center justify-center rounded-full border-[1.5px] text-[0.6875rem] font-semibold whitespace-nowrap transition-opacity",
-                  here
-                    ? "border-transparent bg-foreground text-background"
-                    : "bg-[color-mix(in_oklab,var(--background)_45%,transparent)] text-foreground backdrop-blur-[6px] backdrop-saturate-150"
+                  "pointer-events-none absolute flex h-5 items-center justify-center overflow-hidden rounded-full border-[1.5px] text-[0.6875rem] font-semibold whitespace-nowrap",
+                  here ? "border-transparent bg-foreground text-background" : on ? "text-foreground" : "text-muted-foreground"
                 )}
-                style={{ left: x - w / 2, top: y - 10, width: w, opacity: on ? 1 : 0.35, borderColor: here ? undefined : colorOf(c.group) }}
+                style={{
+                  left: x - w / 2,
+                  top: y - 10,
+                  width: w,
+                  // dimmed by color, not opacity: opacity would cut the blur off from the points behind
+                  borderColor: here ? undefined : on ? colorOf(c.group) : `color-mix(in oklab, ${colorOf(c.group)} 35%, transparent)`,
+                }}
               >
-                {c.group}
+                {!here && (
+                  // the blur samples well past the pill and is clipped to it, so it is as strong at the edges as in the middle
+                  <span className="absolute -inset-4 bg-[color-mix(in_oklab,var(--background)_45%,transparent)] backdrop-blur-[6px] backdrop-saturate-150" />
+                )}
+                <span className="relative">{c.group}</span>
               </span>
             )
           })}
