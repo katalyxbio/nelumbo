@@ -2080,6 +2080,23 @@
       ]
     },
     {
+      "name": "sashimi-plot",
+      "type": "registry:ui",
+      "title": "Sashimi Plot",
+      "description": "RNA-seq reads over a gene, as sashimi plots show splicing: each sample's coverage as an area fading down in its color, splice junctions as arcs from exon end to exon start, as thick as their reads, with counts on tonal pills, taking turns above the coverage and below the baseline (the same side in every track), samples of one condition in one color on a shared or own depth scale, the gene model underneath on the same scale, compressed introns, a read-count filter and keyboard focus on junctions with the share of reads from the donor and the exons joined and skipped. coverageFromDepths, mergeSashimiSamples, junctionExons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@nelumbo/gene-model"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/sashimi-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",

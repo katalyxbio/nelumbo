@@ -122,6 +122,55 @@ export function numberExons(t: GeneModelTranscript): GeneModelExon[] {
   })
 }
 
+/**
+ * Where a genomic position falls along a drawing, 0 at the region's start and
+ * 1 past its end. Scaled keeps genomic distances; compressed shrinks every
+ * stretch outside the exons to at most `intronShare` (default 3.5%) of their
+ * total length, so exons get the room. Gene Model and Sashimi Plot share it, so a plot laid over a
+ * model lines up base for base.
+ */
+export function genomicScale(
+  exons: { start: number; end: number }[],
+  region: { start: number; end: number },
+  introns: "scaled" | "compressed" = "scaled",
+  intronShare = 0.035
+) {
+  const { start: lo, end: hi } = region
+  const merged: [number, number][] = []
+  for (const [s, e] of exons.map((x) => [x.start, x.end] as [number, number]).sort((a, b) => a[0] - b[0])) {
+    const last = merged[merged.length - 1]
+    if (last && s <= last[1] + 1) last[1] = Math.max(last[1], e)
+    else merged.push([s, e])
+  }
+  const exonic = merged.reduce((n, [s, e]) => n + e - s + 1, 0)
+  const cap = Math.max(exonic * intronShare, 1)
+  // breakpoints [bp, display length so far]
+  const pts: [number, number][] = [[lo, 0]]
+  let at = lo
+  let d = 0
+  const add = (to: number, isIntron: boolean) => {
+    if (to <= at) return
+    const len = to - at
+    d += introns === "compressed" && isIntron ? Math.min(len, cap) : len
+    pts.push([to, d])
+    at = to
+  }
+  for (const [s, e] of merged) {
+    add(Math.max(lo, Math.min(hi + 1, s)), true)
+    add(Math.max(lo, Math.min(hi + 1, e + 1)), false)
+  }
+  add(hi + 1, true)
+  const total = d || 1
+  return (bp: number) => {
+    let i = 1
+    while (i < pts.length - 1 && pts[i][0] < bp) i++
+    const [b0, d0] = pts[i - 1]
+    const [b1, d1] = pts[i]
+    const dv = b1 === b0 ? d0 : d0 + ((bp - b0) / (b1 - b0)) * (d1 - d0)
+    return Math.max(0, Math.min(total, dv)) / total
+  }
+}
+
 /** A coordinate as genome browsers print it: "7,670,000"; whole megabases as "8 Mb" when the step is that coarse. */
 export function formatGenomic(bp: number, step = 1) {
   if (step >= 1e6) return `${bp / 1e6} Mb`
@@ -152,6 +201,8 @@ type GeneModelProps = Omit<React.ComponentProps<"div">, "children"> & {
   region?: { start: number; end: number }
   /** "scaled" (default) keeps genomic distances; "compressed" shrinks introns so exons get the room. */
   introns?: "scaled" | "compressed"
+  /** With compressed introns, the most an intron takes, as a share of all exons' length. Default 0.035. */
+  intronShare?: number
   /** "genome" (default) as a genome browser shows it; "transcript" turns minus-strand genes so 5' is on the left. */
   orientation?: "genome" | "transcript"
   color?: GeneModelColor
@@ -179,6 +230,7 @@ function GeneModel({
   transcripts,
   region,
   introns = "scaled",
+  intronShare = 0.035,
   orientation = "genome",
   color = "blue",
   size = "default",
@@ -216,45 +268,16 @@ function GeneModel({
   const colorOf = (t: GeneModelTranscript): GeneModelColor | "neutral" => (!multi || t.canonical ? color : "neutral")
 
   // ---- horizontal scale: piecewise, so compressed introns shrink and exons keep their length
-  const scale = React.useMemo(() => {
-    const merged: [number, number][] = []
-    for (const [s, e] of transcripts.flatMap((t) => t.exons.map((x) => [x.start, x.end] as [number, number])).sort((a, b) => a[0] - b[0])) {
-      const last = merged[merged.length - 1]
-      if (last && s <= last[1] + 1) last[1] = Math.max(last[1], e)
-      else merged.push([s, e])
-    }
-    const exonic = merged.reduce((n, [s, e]) => n + e - s + 1, 0)
-    const cap = Math.max(exonic * 0.035, 1)
-    // breakpoints [bp, display length so far]
-    const pts: [number, number][] = [[lo, 0]]
-    let at = lo
-    let d = 0
-    const add = (to: number, isIntron: boolean) => {
-      if (to <= at) return
-      const len = to - at
-      d += introns === "compressed" && isIntron ? Math.min(len, cap) : len
-      pts.push([to, d])
-      at = to
-    }
-    for (const [s, e] of merged) {
-      add(Math.max(lo, Math.min(hi + 1, s)), true)
-      add(Math.max(lo, Math.min(hi + 1, e + 1)), false)
-    }
-    add(hi + 1, true)
-    return { pts, total: d || 1 }
-  }, [transcripts, introns, lo, hi])
+  const scale = React.useMemo(
+    () => genomicScale(transcripts.flatMap((t) => t.exons), { start: lo, end: hi }, introns, intronShare),
+    [transcripts, introns, intronShare, lo, hi]
+  )
 
   const pad = 8
   const inner = Math.max(width - pad * 2, 1)
   const x = React.useCallback(
     (bp: number) => {
-      const { pts, total } = scale
-      let i = 1
-      while (i < pts.length - 1 && pts[i][0] < bp) i++
-      const [b0, d0] = pts[i - 1]
-      const [b1, d1] = pts[i]
-      const dv = b1 === b0 ? d0 : d0 + ((bp - b0) / (b1 - b0)) * (d1 - d0)
-      const px = (Math.max(0, Math.min(total, dv)) / total) * inner
+      const px = scale(bp) * inner
       return pad + (flip ? inner - px : px)
     },
     [scale, inner, flip]
