@@ -65,7 +65,7 @@ type InterfaceMapProps = Omit<React.ComponentProps<"div">, "children"> & {
 }
 
 const LEFT = 92
-const TOP = 34
+const TOP = 46
 const GAP = 8
 
 function InterfaceMap({
@@ -245,11 +245,10 @@ function InterfaceMap({
                 key={c.id}
                 x={ox + (j + 0.5) * cw}
                 y={TOP - 8}
-                textAnchor="middle"
+                textAnchor="start"
                 transform={`rotate(-90 ${ox + (j + 0.5) * cw} ${TOP - 8})`}
                 dy="0.35em"
                 className="fill-muted-foreground font-mono text-[0.625rem] font-[600]"
-                textLength={undefined}
               >
                 {cw >= 11 ? c.label : ""}
               </text>
