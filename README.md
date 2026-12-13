@@ -182,10 +182,12 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/plate-heatmap-dark.webp"><img src="docs/components/plate-heatmap-light.webp" alt="Plate Heatmap: killing assay" width="100%"></picture><br><sub>Plate Heatmap: killing assay</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/growth-curves-dark.webp"><img src="docs/components/growth-curves-light.webp" alt="Growth Curves: a growthcurver plate" width="100%"></picture><br><sub>Growth Curves: a growthcurver plate</sub></td>
 </tr>
-<tr><td><b>Growth Curves</b><br><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/growth-curves-dark.webp"><img src="docs/components/growth-curves-light.webp" alt="Growth Curves" width="420"></picture></td></tr>
-<tr><td><b>Amplification Plot</b><br><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/amplification-plot-dark.webp"><img src="docs/components/amplification-plot-light.webp" alt="Amplification Plot" width="420"></picture></td></tr>
-<tr><td><b>Melt Curve</b><br><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/melt-curve-dark.webp"><img src="docs/components/melt-curve-light.webp" alt="Melt Curve" width="420"></picture></td></tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/amplification-plot-dark.webp"><img src="docs/components/amplification-plot-light.webp" alt="Amplification Plot: a qPCR dilution series" width="100%"></picture><br><sub>Amplification Plot: a qPCR dilution series</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/melt-curve-dark.webp"><img src="docs/components/melt-curve-light.webp" alt="Melt Curve: one product, three dyes" width="100%"></picture><br><sub>Melt Curve: one product, three dyes</sub></td>
+</tr>
 </table>
 
 ### Interface
