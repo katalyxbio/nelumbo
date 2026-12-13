@@ -88,6 +88,10 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/ld-heatmap-dark.webp"><img src="docs/components/ld-heatmap-light.webp" alt="LD Heatmap: three haplotype blocks" width="100%"></picture><br><sub>LD Heatmap: three haplotype blocks</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/pedigree-dark.webp"><img src="docs/components/pedigree-light.webp" alt="Pedigree: two traits over three generations" width="100%"></picture><br><sub>Pedigree: two traits over three generations</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/haplotype-grid-dark.webp"><img src="docs/components/haplotype-grid-light.webp" alt="Haplotype Grid: distinct haplotypes of a block" width="100%"></picture><br><sub>Haplotype Grid: distinct haplotypes of a block</sub></td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -278,6 +282,8 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - QQ Plot (new, biology: observed against expected p-values thinned to what can be seen, the 95% band of the expected order statistics, the genomic inflation factor beside each series, and several series on one plot)
 - Regional Plot (new, biology: one locus as LocusZoom draws it, variants coloured by LD with the lead, recombination rate behind, genes in lanes underneath)
 - LD Heatmap (new, biology: Haploview's triangle of pairwise r² or D′, variants tied to their positions, haplotype blocks outlined, ldFromHaplotypes)
+- Pedigree (new, biology: a family in the standard symbols, several traits as slices, carriers, deaths and the proband, laid out from the parents, parseFam for PLINK .fam)
+- Haplotype Grid (new, biology: a block's haplotypes as rounded tiles, identical ones merged with their frequency, or every haplotype with runs as bars, uniqueHaplotypes)
 
 ## License
 
