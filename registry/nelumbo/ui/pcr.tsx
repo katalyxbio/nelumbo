@@ -761,15 +761,6 @@ function ProgramView({ program, onProgramChange, height = 300, readout = true, s
                 </g>
                 {/* the baseline */}
                 <line x1={xs[0] ?? 0} x2={plotRight - 6} y1={plotBottom} y2={plotBottom} strokeWidth={1} className="stroke-outline-variant" />
-                {/* one neutral line from room temperature through every ramp and plateau; the colored plateaus are drawn shorter, so it shows at each joint */}
-                <path
-                  d={outline}
-                  fill="none"
-                  strokeWidth={3}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="stroke-foreground/35"
-                />
                 {/* the focus line, behind the plateaus */}
                 {cur && (
                   <line x1={(px0(focus) + px1(focus)) / 2} x2={(px0(focus) + px1(focus)) / 2} y1={yOf(cur.s.temperature)} y2={plotBottom} strokeWidth={2} strokeLinecap="round" className="stroke-foreground" />
@@ -798,6 +789,24 @@ function ProgramView({ program, onProgramChange, height = 300, readout = true, s
                     </g>
                   )
                 })}
+                {/* one solid grey line from room temperature through every ramp, bend and plateau, on top of the colored plateaus except where they run, so it meets them at each joint */}
+                <mask id={`${uid}-line`} maskUnits="userSpaceOnUse" x={0} y={0} width={contentW} height={H}>
+                  <rect x={0} y={0} width={contentW} height={H} fill="white" />
+                  {flat.map((f, i) => {
+                    const inset = Math.min(JOINT, (px1(i) - px0(i)) * 0.22)
+                    const y = yOf(f.s.temperature)
+                    return <line key={i} x1={px0(i) + inset} x2={px1(i) - inset} y1={y} y2={y} stroke="black" strokeWidth={10} strokeLinecap="round" />
+                  })}
+                </mask>
+                <path
+                  d={outline}
+                  fill="none"
+                  strokeWidth={3}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  mask={`url(#${uid}-line)`}
+                  style={{ stroke: "color-mix(in oklab, var(--foreground) 42%, var(--background))" }}
+                />
                 {/* the ring on the step in focus; in an editor it drags */}
                 {cur && (
                   <circle
