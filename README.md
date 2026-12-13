@@ -72,6 +72,10 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/dot-plot-dark.webp"><img src="docs/components/dot-plot-light.webp" alt="Dot Plot: marker genes across blood cell types" width="100%"></picture><br><sub>Dot Plot: marker genes across blood cell types</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/ma-plot-dark.webp"><img src="docs/components/ma-plot-light.webp" alt="MA Plot: hypoxia against normoxia, 12,000 genes" width="100%"></picture><br><sub>MA Plot: hypoxia against normoxia, 12,000 genes</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/gsea-plot-dark.webp"><img src="docs/components/gsea-plot-light.webp" alt="GSEA Plot: the hypoxia hallmark along a ranked list" width="100%"></picture><br><sub>GSEA Plot: the hypoxia hallmark along a ranked list</sub></td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -254,6 +258,8 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Embedding Plot (new, biology: UMAP, t-SNE or PCA on a canvas, colored by cluster with frosted labels that never overlap, or by a gene's expression with the highest on top)
 - Violin Plot (new, biology: distributions by group as smooth violins with the middle half and median inside, or boxes with whiskers to 1.5 × IQR, replicates as jittered points, two conditions side by side or as the halves of one violin, brackets with p-values from an exact Mann–Whitney test, and focus on a group)
 - Dot Plot (new, biology: marker genes across cell types, each dot sized by the share of cells expressing and colored by mean expression, scaled per gene or shared, rows on pale tracks, gene sets named over the columns, and focus on a dot)
+- MA Plot (new, biology: a differential expression result on a canvas, fold change against mean expression on a log axis, significant genes up and down in color with the most significant on top and named in pills that never overlap, thresholds, genes past the axis as edge triangles, and focus on a gene)
+- GSEA Plot (new, biology: a gene set enrichment as three panels over one ranked list, the running score with its peak named, the set's genes as a barcode with the leading edge in color, the ranking metric beneath, a focus line through all three, and enrichmentScore to compute it)
 
 ## License
 
