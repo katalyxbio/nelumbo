@@ -2129,6 +2129,22 @@
       ]
     },
     {
+      "name": "violin-plot",
+      "type": "registry:ui",
+      "title": "Violin Plot",
+      "description": "A value's distribution in each group, the way expression is compared across cell types or conditions: smooth Gaussian-density violins with the middle half as a slim pill and the median as a dot, or rounded boxes with whiskers to 1.5 × IQR and outliers, or both; replicates jittered inside the shape; two series per group side by side or as the halves of one split violin; comparison brackets with p-value labels stacked so none overlap; dotted value rules; names that wrap or tilt to fit; pointing at a group lights it and names its median, and keyboard focus walks the groups. summarize, kde, mannWhitney (exact for small samples), formatP.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/violin-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",

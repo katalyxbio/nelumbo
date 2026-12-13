@@ -68,7 +68,7 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/embedding-plot-dark.webp"><img src="docs/components/embedding-plot-light.webp" alt="Embedding Plot: a UMAP of blood cells by cell type" width="100%"></picture><br><sub>Embedding Plot: a UMAP of blood cells by cell type</sub></td>
-<td width="50%"></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/violin-plot-dark.webp"><img src="docs/components/violin-plot-light.webp" alt="Violin Plot: NKG7 across blood cell types" width="100%"></picture><br><sub>Violin Plot: NKG7 across blood cell types</sub></td>
 </tr>
 </table>
 
@@ -245,6 +245,10 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Chromatogram (new, biology: HPLC, FPLC and GC runs opened from their files (AIA .cdf, Agilent ChemStation .ch, ÄKTA UNICORN .res and curve exports, Shimadzu LabSolutions, CSV), peaks found and integrated or taken from the file, conductivity and gradient on their own scales, fractions, drag to zoom, and a peak table)
 - Chromosome Ideogram (new, biology: banded chromosomes from UCSC cytobands with markers and a zoom region over a gene model, and a whole-genome karyotype to pick from)
 - Phylo Tree (new, biology: trees from Newick, rectangular or circular, phylogram or cladogram, with rounded elbows, shaded clades that fold, support values or dots, a scale bar or a time axis, keyboard focus through the nodes, and helpers to parse and write Newick, reroot on an outgroup and build a tree by neighbor joining)
+- Sashimi Plot (new, biology: RNA-seq coverage per sample as smooth tracks over a gene model, splice junctions as arcs sized by their read counts, compressed introns, and focus on a junction across samples)
+- Heatmap (new, biology: expression as rounded tiles, rows z-scored, clustered with dendrograms, split into clusters, with sample annotations and a legend)
+- Embedding Plot (new, biology: UMAP, t-SNE or PCA on a canvas, colored by cluster with frosted labels that never overlap, or by a gene's expression with the highest on top)
+- Violin Plot (new, biology: distributions by group as smooth violins with the middle half and median inside, or boxes with whiskers to 1.5 × IQR, replicates as jittered points, two conditions side by side or as the halves of one violin, brackets with p-values from an exact Mann–Whitney test, and focus on a group)
 
 ## License
 
