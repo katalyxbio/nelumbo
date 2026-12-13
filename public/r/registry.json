@@ -2977,6 +2977,55 @@
       ]
     },
     {
+      "name": "dose-response-plot",
+      "type": "registry:ui",
+      "title": "Dose-Response Plot",
+      "description": "Responses against dose on a log axis with a four-parameter log-logistic fitted to each series (drc's LL.4, Levenberg–Marquardt): dots, a 3px curve, an ED50 drop line and pill, zero dose past an axis break, and chips with each series' ED50 and slope. fitLogLogistic, logLogistic.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/dose-response-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "standard-curve",
+      "type": "registry:ui",
+      "title": "Standard Curve",
+      "description": "An assay calibration and the samples read off it: standards and a four-parameter curve on a log axis, the readable range as a pale band, each sample carried to its concentration with dotted guides, out-of-range samples hollow, and recovery chips for samples with a known value. readConcentration.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@nelumbo/dose-response-plot"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/standard-curve.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "plate-heatmap",
+      "type": "registry:ui",
+      "title": "Plate Heatmap",
+      "description": "A microplate with a reading in every well: round wells on a surface-to-hue ramp, values written where they fit, lettered rows and numbered columns, layout layers as chips that light their wells, and the well under the pointer or keyboard named with its layout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/plate-heatmap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
