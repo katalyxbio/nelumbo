@@ -2225,6 +2225,38 @@
       ]
     },
     {
+      "name": "manhattan-plot",
+      "type": "registry:ui",
+      "title": "Manhattan Plot",
+      "description": "A genome-wide association study along the genome: every variant's −log10 p on a canvas so a million stay smooth, chromosomes in two tones of one hue on alternating pale bands sized to GRCh38 (or your lengths), the genome-wide line solid and named and the suggestive line dotted, variants past the line in full color and past the axis as triangles; each locus past the line named once at its lead variant in a pill placed so none overlap; pointing rings and names a variant, and keyboard focus walks the loci. leadVariants, formatP, GRCH38.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/manhattan-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "qq-plot",
+      "type": "registry:ui",
+      "title": "QQ Plot",
+      "description": "Observed against expected −log10 p-values, the check beside every Manhattan plot: millions of tests thinned to what can be seen, the 95% band of the expected order statistics (Beta quantiles) around the diagonal, the genomic inflation factor λ beside each series, several series on one plot (before and after a correction), and the nearest point ringed and named under the pointer. genomicInflation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/qq-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
