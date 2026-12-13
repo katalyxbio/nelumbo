@@ -206,7 +206,11 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/saxs-plot-dark.webp"><img src="docs/components/saxs-plot-light.webp" alt="SAXS Plot: folded and unfolded" width="100%"></picture><br><sub>SAXS Plot: folded and unfolded</sub></td>
-<td width="50%"></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/admixture-plot-dark.webp"><img src="docs/components/admixture-plot-light.webp" alt="Admixture Plot: nine populations" width="100%"></picture><br><sub>Admixture Plot: nine populations</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/fst-scan-dark.webp"><img src="docs/components/fst-scan-light.webp" alt="Fst Scan: the lactase region" width="100%"></picture><br><sub>Fst Scan: the lactase region</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/kinship-matrix-dark.webp"><img src="docs/components/kinship-matrix-light.webp" alt="Kinship Matrix: six linked families" width="100%"></picture><br><sub>Kinship Matrix: six linked families</sub></td>
 </tr>
 </table>
 
@@ -454,6 +458,9 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - CD Spectrum (new, biophysics: far-UV spectra with reference bands and secondary-structure bars)
 - Thermal Shift (new, biophysics: DSF melts, derivative and Tm by the derivative peak)
 - SAXS Plot (new, biophysics: log, Guinier and dimensionless Kratky views, automatic Rg)
+- Admixture Plot (new, population genetics: ancestry bars per individual, several K matched row to row)
+- Fst Scan (new, population genetics: windowed Fst between populations with top-tail windows and genes)
+- Kinship Matrix (new, population genetics: pairwise kinship by degree, parent-offspring vs siblings from IBS0)
 
 ## License
 

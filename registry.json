@@ -3218,6 +3218,54 @@
       ]
     },
     {
+      "name": "admixture-plot",
+      "type": "registry:ui",
+      "title": "Admixture Plot",
+      "description": "Ancestry proportions from ADMIXTURE or STRUCTURE as stacked bars per individual, grouped by population, with several K matched row to row.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/admixture-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fst-scan",
+      "type": "registry:ui",
+      "title": "Fst Scan",
+      "description": "Windowed Fst between populations along a chromosome, with top-tail windows marked and genes in lanes under the axis.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/fst-scan.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kinship-matrix",
+      "type": "registry:ui",
+      "title": "Kinship Matrix",
+      "description": "Pairwise kinship coefficients coloured by degree of relationship, telling parent and child from siblings with IBS0.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/kinship-matrix.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
