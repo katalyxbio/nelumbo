@@ -223,8 +223,8 @@ type HeatmapProps = Omit<React.ComponentProps<"div">, "children"> & {
 
 const GAP = 2
 const SPLIT = 8
-const DENDRO_ROW = 56
-const DENDRO_COL = 40
+const DENDRO_ROW = 76
+const DENDRO_COL = 48
 const ANN_H = 12
 
 function elbow(x1: number, y1: number, xm: number, x2: number, y2: number, vertical: boolean) {
@@ -369,14 +369,28 @@ function Heatmap({
   }, [rowOrder, rowClusters, cellHeight, top])
 
   // ---- dendrograms
+  // Joins are placed by height, but never closer than a step to the joins below them: correlation
+  // distances bunch up near the leaves, and drawn to scale those joins collapse onto one another.
   const dendro = (tree: HeatmapTree, pos: number[], cell: number, depth: number, base: number, vertical: boolean) => {
     const paths: string[] = []
+    const levels = (t: HeatmapTree): number => (t.index != null ? 0 : 1 + Math.max(levels(t.left!), levels(t.right!)))
+    const span = depth - 6
+    const step = Math.min(7, span / Math.max(1, levels(tree)))
     const H = tree.height || 1
+    // first pass: heights in px from the leaves, pushed up where they would crowd their children
+    const drawn = new Map<HeatmapTree, number>()
+    const lift = (t: HeatmapTree): number => {
+      if (t.index != null) return 0
+      const v = Math.max((t.height / H) * span, lift(t.left!) + step, lift(t.right!) + step)
+      drawn.set(t, v)
+      return v
+    }
+    const top = lift(tree) || 1
     const place = (t: HeatmapTree): [number, number] => {
       if (t.index != null) return [pos[t.index] + (cell - GAP) / 2, base]
       const [a, ha] = place(t.left!)
       const [b, hb] = place(t.right!)
-      const h = base - (t.height / H) * (depth - 6)
+      const h = base - (drawn.get(t)! / top) * span
       paths.push(elbow(ha, a, h, hb, b, vertical))
       return [(a + b) / 2, h]
     }
