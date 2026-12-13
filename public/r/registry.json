@@ -3362,6 +3362,56 @@
       ]
     },
     {
+      "name": "image-viewer",
+      "type": "registry:ui",
+      "title": "Image Viewer",
+      "description": "A multichannel fluorescence image from raw values with per-channel contrast, scale bar, zoom and pan.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@nelumbo/icon",
+        "@nelumbo/slider"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/image-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "intensity-histogram",
+      "type": "registry:ui",
+      "title": "Intensity Histogram",
+      "description": "Per-channel pixel histograms with draggable display-range handles and clipped shares.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/intensity-histogram.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmentation-overlay",
+      "type": "registry:ui",
+      "title": "Segmentation Overlay",
+      "description": "Object outlines over an image linked to a plot of per-object measurements.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/segmentation-overlay.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
