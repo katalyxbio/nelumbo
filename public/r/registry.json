@@ -3026,6 +3026,54 @@
       ]
     },
     {
+      "name": "growth-curves",
+      "type": "registry:ui",
+      "title": "Growth Curves",
+      "description": "Microbial growth curves per well with a logistic fit, doubling time and midpoint.",
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/growth-curves.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "amplification-plot",
+      "type": "registry:ui",
+      "title": "Amplification Plot",
+      "description": "qPCR amplification curves with a threshold, Cq per well and the dilution series' efficiency.",
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/amplification-plot.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
+      "name": "melt-curve",
+      "type": "registry:ui",
+      "title": "Melt Curve",
+      "description": "qPCR melt curves: fluorescence and −dF/dT with a Tm pill on each peak.",
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/melt-curve.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",

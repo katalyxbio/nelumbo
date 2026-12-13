@@ -183,6 +183,9 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/plate-heatmap-dark.webp"><img src="docs/components/plate-heatmap-light.webp" alt="Plate Heatmap: killing assay" width="100%"></picture><br><sub>Plate Heatmap: killing assay</sub></td>
 </tr>
+<tr><td><b>Growth Curves</b><br><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/growth-curves-dark.webp"><img src="docs/components/growth-curves-light.webp" alt="Growth Curves" width="420"></picture></td></tr>
+<tr><td><b>Amplification Plot</b><br><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/amplification-plot-dark.webp"><img src="docs/components/amplification-plot-light.webp" alt="Amplification Plot" width="420"></picture></td></tr>
+<tr><td><b>Melt Curve</b><br><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/melt-curve-dark.webp"><img src="docs/components/melt-curve-light.webp" alt="Melt Curve" width="420"></picture></td></tr>
 </table>
 
 ### Interface
@@ -417,6 +420,9 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Dose-Response Plot (new, assays: four-parameter log-logistic fits with ED50)
 - Standard Curve (new, assays: calibration with samples read off it and recovery)
 - Plate Heatmap (new, assays: a microplate's readings with its layout)
+- Growth Curves (new, assays: growth per well with a logistic fit and doubling time)
+- Amplification Plot (new, qPCR: curves, threshold, Cq and efficiency)
+- Melt Curve (new, qPCR: −dF/dT peaks with Tm)
 
 ## License
 
