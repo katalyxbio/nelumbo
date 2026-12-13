@@ -194,6 +194,11 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/feature-map-dark.webp"><img src="docs/components/feature-map-light.webp" alt="Feature Map: an Arabidopsis mutant" width="100%"></picture><br><sub>Feature Map: an Arabidopsis mutant</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/sensorgram-dark.webp"><img src="docs/components/sensorgram-light.webp" alt="Sensorgram: a designed antibody by SPR" width="100%"></picture><br><sub>Sensorgram: a designed antibody by SPR</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/enzyme-kinetics-dark.webp"><img src="docs/components/enzyme-kinetics-light.webp" alt="Enzyme Kinetics: puromycin" width="100%"></picture><br><sub>Enzyme Kinetics: puromycin</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/itc-plot-dark.webp"><img src="docs/components/itc-plot-light.webp" alt="ITC Plot: a repressor on its operator" width="100%"></picture><br><sub>ITC Plot: a repressor on its operator</sub></td>
 </tr>
 </table>
 
@@ -435,6 +440,9 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Pathway Plot (new, metabolomics: pathway enrichment bubbles)
 - Metabolite Strip (new, metabolomics: groups compared, every sample a dot)
 - Feature Map (new, metabolomics: LC-MS features by retention time and m/z)
+- Sensorgram (new, binding: SPR/BLI curves with a global 1:1 fit, ka, kd and KD)
+- Enzyme Kinetics (new, binding: Michaelis–Menten fit with Vmax and Km, or Lineweaver–Burk)
+- ITC Plot (new, binding: thermogram and integrated heats with a one-site fit)
 
 ## License
 

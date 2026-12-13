@@ -3122,6 +3122,54 @@
       ]
     },
     {
+      "name": "sensorgram",
+      "type": "registry:ui",
+      "title": "Sensorgram",
+      "description": "SPR or BLI binding curves, one per concentration, on a pale association band with a global 1:1 fit and its ka, kd and KD.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/sensorgram.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "enzyme-kinetics",
+      "type": "registry:ui",
+      "title": "Enzyme Kinetics",
+      "description": "Initial velocity against substrate with a Michaelis–Menten fit, Vmax and Km marked, switchable to a Lineweaver–Burk double reciprocal.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/enzyme-kinetics.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "itc-plot",
+      "type": "registry:ui",
+      "title": "ITC Plot",
+      "description": "An isothermal titration: the raw thermogram with its baselines above, integrated heats against molar ratio below with a one-site fit for n, KD and ΔH.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/itc-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
