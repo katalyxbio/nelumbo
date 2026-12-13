@@ -104,6 +104,10 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/forest-plot-dark.webp"><img src="docs/components/forest-plot-light.webp" alt="Forest Plot: a meta-analysis" width="100%"></picture><br><sub>Forest Plot: a meta-analysis</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/genome-tracks-dark.webp"><img src="docs/components/genome-tracks-light.webp" alt="Genome Tracks: signal, peaks and methylation at MYC" width="100%"></picture><br><sub>Genome Tracks: signal, peaks and methylation at MYC</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/contact-map-dark.webp"><img src="docs/components/contact-map-light.webp" alt="Contact Map: Hi-C with domains and loops" width="100%"></picture><br><sub>Contact Map: Hi-C with domains and loops</sub></td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -302,6 +306,8 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Read Pileup (new, biology: aligned reads stacked over the reference, coverage split by base at variants, mismatches, deletions, insertions and clips, parseSam)
 - Survival Plot (new, clinical: Kaplan–Meier curves with confidence bands, censoring, medians, log-rank test and a risk table)
 - Forest Plot (new, clinical: effect sizes and intervals, pooled diamonds, subgroups, fixed and random-effects pooling)
+- Genome Tracks (new, epigenomics: signal, peaks, methylation and genes on one axis)
+- Contact Map (new, epigenomics: Hi-C as a square or triangle, log or observed/expected, domains and loops)
 
 ## License
 

@@ -132,6 +132,8 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { href: "/components/read-pileup", label: "Read Pileup", isNew: true },
       { href: "/components/survival-plot", label: "Survival Plot", isNew: true },
       { href: "/components/forest-plot", label: "Forest Plot", isNew: true },
+      { href: "/components/genome-tracks", label: "Genome Tracks", isNew: true },
+      { href: "/components/contact-map", label: "Contact Map", isNew: true },
       { href: "/components/protein-domains", label: "Protein Domains", isNew: true },
       { href: "/components/plasmid-map", label: "Plasmid Map", isNew: true },
       { href: "/components/sequence-alignment", label: "Sequence Alignment", isNew: true },
