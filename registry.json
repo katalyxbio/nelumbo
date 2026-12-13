@@ -2721,6 +2721,54 @@
       ]
     },
     {
+      "name": "distance-map",
+      "type": "registry:ui",
+      "title": "Distance Map",
+      "description": "A protein fold as alpha-carbon distances on a canvas in a rounded square, a second structure below the diagonal with each half named, or the two's difference; chips with contacts, the share kept and the largest difference; pairs named under the pointer or keyboard. distanceMatrix, contactsKept.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/distance-map.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "design-profile",
+      "type": "registry:ui",
+      "title": "Design Profile",
+      "description": "A sequence design model's probabilities, twenty amino acids by position in rounded bands by kind, the native residue dotted in its cell, native and top-choice letters (or change ticks) above, kept positions dimmed, scrolling across; columns named under the pointer or keyboard. profileFrom, topChoice.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/design-profile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "recovery-plot",
+      "type": "registry:ui",
+      "title": "Recovery Plot",
+      "description": "Native sequence recovery by position across designs: rounded bars colored by burial, a smooth running mean, kept positions dotted, and chips with recovery overall and per burial class; positions named with what the designs put there. recoveryByPosition, burialFromCA.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/recovery-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",

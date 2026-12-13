@@ -82,6 +82,7 @@ export const USED_ICONS: IconName[] = [
   "difference",
   "directions",
   "directions_car",
+  "distance",
   "do_not_disturb_on",
   "domain",
   "download",
