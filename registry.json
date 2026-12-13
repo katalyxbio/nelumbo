@@ -3266,6 +3266,54 @@
       ]
     },
     {
+      "name": "sweep-plot",
+      "type": "registry:ui",
+      "title": "Sweep Plot",
+      "description": "Patch-clamp sweeps overlaid with a hue ramp by step, the command beneath and the step shaded.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/sweep-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "iv-curve",
+      "type": "registry:ui",
+      "title": "I–V Curve",
+      "description": "Steady-state and peak potential against injected current, with input resistance and resting potential from a fitted line.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/iv-curve.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spike-raster",
+      "type": "registry:ui",
+      "title": "Spike Raster",
+      "description": "Spike times per sweep with firing-rate bars beside each row, rheobase marked and a PSTH beneath.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/spike-raster.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
