@@ -2113,6 +2113,22 @@
       ]
     },
     {
+      "name": "embedding-plot",
+      "type": "registry:ui",
+      "title": "Embedding Plot",
+      "description": "Cells or samples in two dimensions (UMAP, t-SNE, PCA): tens of thousands of points on a canvas in a shuffled order, colored by group with pills at each group's centre that never overlap and legend chips with counts that hide and show groups, or by a gene's expression on a ramp with the highest drawn on top; axes as named arrows, with the variance each explains for a PCA; pointing at a cell lights its group, and keyboard focus walks the groups. groupCentroids.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/embedding-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
