@@ -142,6 +142,14 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/ramachandran-plot-dark.webp"><img src="docs/components/ramachandran-plot-light.webp" alt="Ramachandran Plot: p53's core domain" width="100%"></picture><br><sub>Ramachandran Plot: p53's core domain</sub></td>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/design-plot-dark.webp"><img src="docs/components/design-plot-light.webp" alt="Design Plot: two checks of 40 designs" width="100%"></picture><br><sub>Design Plot: two checks of 40 designs</sub></td>
 </tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/distance-map-dark.webp"><img src="docs/components/distance-map-light.webp" alt="Distance Map: two copies of p53's core domain" width="100%"></picture><br><sub>Distance Map: two copies of p53's core domain</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/design-profile-dark.webp"><img src="docs/components/design-profile-light.webp" alt="Design Profile: ProteinMPNN on p53" width="100%"></picture><br><sub>Design Profile: ProteinMPNN on p53</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/recovery-plot-dark.webp"><img src="docs/components/recovery-plot-light.webp" alt="Recovery Plot: 40 designs of p53" width="100%"></picture><br><sub>Recovery Plot: 40 designs of p53</sub></td>
+<td width="50%"></td>
+</tr>
 </table>
 
 ### Interface
@@ -357,6 +365,9 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - pLDDT Plot (new, protein design: per-residue confidence in AlphaFold's bands, secondary structure, compared checks)
 - Ramachandran Plot (new, structural biology: φ/ψ against regions from high-resolution structures, outliers named)
 - Design Plot (new, protein design: designs against pass cutoffs, checks compared per design)
+- Distance Map (new, protein design: alpha-carbon distances, two structures or their difference, contacts kept)
+- Design Profile (new, protein design: ProteinMPNN probabilities by position against the native)
+- Recovery Plot (new, protein design: native recovery by position and burial)
 
 ## License
 
