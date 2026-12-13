@@ -311,11 +311,16 @@ function SashimiPlot({
   const baseOf = (si: number) => rowTop(si) + NAME_H + ABOVE + trackHeight
   const plotH = rulerH + samples.length * rowH - GAP
 
-  const depthAt = (si: number, bp: number) => {
+  // the coverage's top just inside an exon edge: the arc starts above it, so it never cuts through the curve
+  const edgeDepth = (si: number, px: number, inward: -1 | 1) => {
     const col = columns[si]
     if (!col) return 0
-    const c = Math.max(0, Math.min(col.length - 1, Math.floor(x(bp) - pad)))
-    return col[c]
+    let v = 0
+    for (let i = 0; i <= 8; i++) {
+      const c = Math.floor(px - pad) + i * inward + (inward < 0 ? -1 : 0)
+      if (c >= 0 && c < col.length && col[c] > v) v = col[c]
+    }
+    return v
   }
 
   // ---- arcs, as cubic curves whose middle reaches the apex
@@ -339,8 +344,8 @@ function SashimiPlot({
           y1 = y2 = base + 1
           apex = base + Math.min(BELOW - (counts ? PILL_H / 2 + 2 : 6), 14 + span * 0.12)
         } else {
-          y1 = base - (Math.min(m, depthAt(si, j.start - 1)) / m) * H
-          y2 = base - (Math.min(m, depthAt(si, j.end + 1)) / m) * H
+          y1 = base - (Math.min(m, edgeDepth(si, x1, -1)) / m) * H - 3
+          y2 = base - (Math.min(m, edgeDepth(si, x2, 1)) / m) * H - 3
           apex = Math.max(top + (counts ? PILL_H / 2 + 1 : 4), Math.min(y1, y2) - Math.min(ABOVE, 16 + span * 0.14))
         }
         const c = (apex - (y1 + y2) / 8) / 0.75
