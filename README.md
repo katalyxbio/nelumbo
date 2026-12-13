@@ -134,6 +134,14 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/fish-plot-dark.webp"><img src="docs/components/fish-plot-light.webp" alt="Fish Plot: leukaemia from diagnosis to relapse" width="100%"></picture><br><sub>Fish Plot: leukaemia from diagnosis to relapse</sub></td>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/synteny-plot-dark.webp"><img src="docs/components/synteny-plot-light.webp" alt="Synteny Plot: two genomes' shared blocks" width="100%"></picture><br><sub>Synteny Plot: two genomes' shared blocks</sub></td>
 </tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/pae-plot-dark.webp"><img src="docs/components/pae-plot-light.webp" alt="PAE Plot: calmodulin's two lobes" width="100%"></picture><br><sub>PAE Plot: calmodulin's two lobes</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/plddt-plot-dark.webp"><img src="docs/components/plddt-plot-light.webp" alt="pLDDT Plot: calmodulin along its chain" width="100%"></picture><br><sub>pLDDT Plot: calmodulin along its chain</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/ramachandran-plot-dark.webp"><img src="docs/components/ramachandran-plot-light.webp" alt="Ramachandran Plot: p53's core domain" width="100%"></picture><br><sub>Ramachandran Plot: p53's core domain</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/design-plot-dark.webp"><img src="docs/components/design-plot-light.webp" alt="Design Plot: two checks of 40 designs" width="100%"></picture><br><sub>Design Plot: two checks of 40 designs</sub></td>
+</tr>
 </table>
 
 ### Interface
@@ -345,6 +353,10 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Gene Body Coverage (new, RNA-seq QC: 5′ to 3′ coverage lines and strips, 3′ bias)
 - Fish Plot (new, cancer evolution: nested clone bands over time)
 - Synteny Plot (new, comparative genomics: ribbons or dot plot of shared blocks, inversions)
+- PAE Plot (new, protein design: predicted aligned error by chain pair, interaction PAE)
+- pLDDT Plot (new, protein design: per-residue confidence in AlphaFold's bands, secondary structure, compared checks)
+- Ramachandran Plot (new, structural biology: φ/ψ against regions from high-resolution structures, outliers named)
+- Design Plot (new, protein design: designs against pass cutoffs, checks compared per design)
 
 ## License
 
