@@ -2449,6 +2449,38 @@
       ]
     },
     {
+      "name": "mass-spectrum",
+      "type": "registry:ui",
+      "title": "Mass Spectrum",
+      "description": "A peptide's fragment (MS/MS) spectrum: rounded sticks, b and y ions in colour and the rest pale, the strongest matches named in stacked pills, the peptide across the top with its fragment ladder, relative intensity on the right, and an optional mirrored library spectrum; peaks named under the pointer or keyboard. fragmentIons, annotate, peptideMass, precursorMz.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/mass-spectrum.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "peptide-coverage",
+      "type": "registry:ui",
+      "title": "Peptide Coverage",
+      "description": "A protein's sequence in rows of tens with the peptides found as rounded bars beneath it, pale to full colour by intensity, uncovered residues faint, modified residues dotted, and the share covered above; peptides lit under the pointer or keyboard. digest, coverage.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/peptide-coverage.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",

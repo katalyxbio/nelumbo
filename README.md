@@ -108,6 +108,10 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/contact-map-dark.webp"><img src="docs/components/contact-map-light.webp" alt="Contact Map: Hi-C with domains and loops" width="100%"></picture><br><sub>Contact Map: Hi-C with domains and loops</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/mass-spectrum-dark.webp"><img src="docs/components/mass-spectrum-light.webp" alt="Mass Spectrum: an annotated MS/MS spectrum" width="100%"></picture><br><sub>Mass Spectrum: an annotated MS/MS spectrum</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/peptide-coverage-dark.webp"><img src="docs/components/peptide-coverage-light.webp" alt="Peptide Coverage: GFP after trypsin" width="100%"></picture><br><sub>Peptide Coverage: GFP after trypsin</sub></td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -308,6 +312,8 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Forest Plot (new, clinical: effect sizes and intervals, pooled diamonds, subgroups, fixed and random-effects pooling)
 - Genome Tracks (new, epigenomics: signal, peaks, methylation and genes on one axis)
 - Contact Map (new, epigenomics: Hi-C as a square or triangle, log or observed/expected, domains and loops)
+- Mass Spectrum (new, proteomics: annotated b/y fragments, peptide ladder, mirrored library spectra)
+- Peptide Coverage (new, proteomics: peptides under the sequence, intensity, modifications, digest helper)
 
 ## License
 
