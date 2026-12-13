@@ -116,7 +116,23 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/spatial-plot-dark.webp"><img src="docs/components/spatial-plot-light.webp" alt="Spatial Plot: cortical layers on a spot array" width="100%"></picture><br><sub>Spatial Plot: cortical layers on a spot array</sub></td>
-<td width="50%"></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/volcano-plot-dark.webp"><img src="docs/components/volcano-plot-light.webp" alt="Volcano Plot: hypoxia against normoxia" width="100%"></picture><br><sub>Volcano Plot: hypoxia against normoxia</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/oncoprint-dark.webp"><img src="docs/components/oncoprint-light.webp" alt="Oncoprint: a colorectal cohort" width="100%"></picture><br><sub>Oncoprint: a colorectal cohort</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/lollipop-plot-dark.webp"><img src="docs/components/lollipop-plot-light.webp" alt="Lollipop Plot: TP53 hotspots" width="100%"></picture><br><sub>Lollipop Plot: TP53 hotspots</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/signature-plot-dark.webp"><img src="docs/components/signature-plot-light.webp" alt="Signature Plot: a tobacco-like spectrum" width="100%"></picture><br><sub>Signature Plot: a tobacco-like spectrum</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/trajectory-plot-dark.webp"><img src="docs/components/trajectory-plot-light.webp" alt="Trajectory Plot: blood-cell lineages" width="100%"></picture><br><sub>Trajectory Plot: blood-cell lineages</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/composition-plot-dark.webp"><img src="docs/components/composition-plot-light.webp" alt="Composition Plot: immune cells by condition" width="100%"></picture><br><sub>Composition Plot: immune cells by condition</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/gene-body-coverage-dark.webp"><img src="docs/components/gene-body-coverage-light.webp" alt="Gene Body Coverage: intact and degraded RNA" width="100%"></picture><br><sub>Gene Body Coverage: intact and degraded RNA</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/fish-plot-dark.webp"><img src="docs/components/fish-plot-light.webp" alt="Fish Plot: leukaemia from diagnosis to relapse" width="100%"></picture><br><sub>Fish Plot: leukaemia from diagnosis to relapse</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/synteny-plot-dark.webp"><img src="docs/components/synteny-plot-light.webp" alt="Synteny Plot: two genomes' shared blocks" width="100%"></picture><br><sub>Synteny Plot: two genomes' shared blocks</sub></td>
 </tr>
 </table>
 
@@ -320,6 +336,15 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Peptide Coverage (new, proteomics: peptides under the sequence, intensity, modifications, digest helper)
 - Flow Plot (new, cytometry: density-coloured events, arcsinh axes, polygon, rectangle and quadrant gates)
 - Spatial Plot (new, spatial: spots on tissue by domain or expression, tissue image, scale bar)
+- Volcano Plot (new, transcriptomics: fold change against −log10 p, thresholds, named genes)
+- Oncoprint (new, cancer genomics: alterations by gene and sample, exclusivity sort, clinical tracks)
+- Lollipop Plot (new, cancer genomics: mutations along a protein over its domains, hotspots, mirrored cohorts)
+- Signature Plot (new, cancer genomics: SBS96 spectra, comparison with cosine similarity)
+- Trajectory Plot (new, single cell: lineages over an embedding, pseudotime trends per lineage)
+- Composition Plot (new, single cell: cell-type shares per sample by condition)
+- Gene Body Coverage (new, RNA-seq QC: 5′ to 3′ coverage lines and strips, 3′ bias)
+- Fish Plot (new, cancer evolution: nested clone bands over time)
+- Synteny Plot (new, comparative genomics: ribbons or dot plot of shared blocks, inversions)
 
 ## License
 
