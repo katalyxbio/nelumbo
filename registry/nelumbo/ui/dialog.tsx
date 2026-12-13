@@ -116,8 +116,6 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="dialog-header"
       className={cn(
         "flex flex-col gap-2 text-left",
-        // leave room for the close button
-        "in-data-close-button:pr-10",
         "has-data-dialog-icon:items-center has-data-dialog-icon:px-10 has-data-dialog-icon:text-center",
         className
       )}
@@ -132,7 +130,23 @@ function DialogIcon({ name, className, ...props }: Omit<React.ComponentProps<typ
 }
 
 function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
-  return <DialogPrimitive.Title data-slot="dialog-title" className={cn("type-headline-sm text-balance", className)} {...props} />
+  return (
+    <DialogPrimitive.Title
+      data-slot="dialog-title"
+      className={cn(
+        "type-headline-sm text-balance",
+        // Room for the close button goes on the title, the line beside it,
+        // not on the header: padding a whole header on the right pushes
+        // anything centered in it (a logo, an icon, a centered title) left
+        // of the dialog's middle. A centered title is padded on both sides;
+        // a header with a DialogIcon pads itself.
+        "[[data-close-button]_[data-slot=dialog-header]:not(:has([data-dialog-icon]))_&]:pr-10",
+        "[[data-close-button]_[data-slot=dialog-header].text-center:not(:has([data-dialog-icon]))_&]:pl-10",
+        className
+      )}
+      {...props}
+    />
+  )
 }
 
 function DialogDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {
