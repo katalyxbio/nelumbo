@@ -154,7 +154,8 @@ function LDHeatmap({ variants, values, metric = "r²", blocks = [], color = "red
   const f = focusOf(selected ?? (focused ? cursor : null))
   const label = ariaLabel ?? `LD heatmap of ${n} variants over ${fmtBp(p1 - p0)}${blocks.length ? `, ${blocks.length} blocks: ${blocks.map(([s, e]) => `${variants[s]?.id} to ${variants[e]?.id}`).join("; ")}` : ""}`
   const lit = (i: number) => active != null && (active[0] === i || active[1] === i)
-  const h = w / 2 - 0.9
+  // a diamond is a rounded square turned 45°, a little gap around it
+  const s = (w / 2 - 1) * Math.SQRT2
 
   return (
     <div data-slot="ld-heatmap" className={cn("grid w-full gap-4", className)} {...props}>
@@ -222,12 +223,16 @@ function LDHeatmap({ variants, values, metric = "r²", blocks = [], color = "red
                 const here = active != null && i === active[0] && j === active[1]
                 return (
                   <g key={`${i}-${j}`}>
-                    <path
-                      d={`M${x},${y - h}L${x + h},${y}L${x},${y + h}L${x - h},${y}Z`}
+                    <rect
+                      x={x - s / 2}
+                      y={y - s / 2}
+                      width={s}
+                      height={s}
+                      rx={s * 0.22}
+                      transform={`rotate(45 ${x} ${y})`}
                       fill={ramp(v)}
                       stroke={here ? "var(--foreground)" : onLine ? "color-mix(in oklab, var(--foreground) 40%, transparent)" : "none"}
                       strokeWidth={here ? 2 : 1.25}
-                      strokeLinejoin="round"
                     />
                     {numbers && w >= 22 && v < 0.995 && (
                       <text x={x} y={y} dy="0.35em" textAnchor="middle" className={cn("pointer-events-none text-[0.625rem] tabular-nums", v > 0.6 ? "fill-background" : "fill-muted-foreground")}>
