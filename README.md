@@ -70,6 +70,10 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/embedding-plot-dark.webp"><img src="docs/components/embedding-plot-light.webp" alt="Embedding Plot: a UMAP of blood cells by cell type" width="100%"></picture><br><sub>Embedding Plot: a UMAP of blood cells by cell type</sub></td>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/violin-plot-dark.webp"><img src="docs/components/violin-plot-light.webp" alt="Violin Plot: NKG7 across blood cell types" width="100%"></picture><br><sub>Violin Plot: NKG7 across blood cell types</sub></td>
 </tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/dot-plot-dark.webp"><img src="docs/components/dot-plot-light.webp" alt="Dot Plot: marker genes across blood cell types" width="100%"></picture><br><sub>Dot Plot: marker genes across blood cell types</sub></td>
+<td width="50%"></td>
+</tr>
 </table>
 
 ### Interface
@@ -249,6 +253,7 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Heatmap (new, biology: expression as rounded tiles, rows z-scored, clustered with dendrograms, split into clusters, with sample annotations and a legend)
 - Embedding Plot (new, biology: UMAP, t-SNE or PCA on a canvas, colored by cluster with frosted labels that never overlap, or by a gene's expression with the highest on top)
 - Violin Plot (new, biology: distributions by group as smooth violins with the middle half and median inside, or boxes with whiskers to 1.5 × IQR, replicates as jittered points, two conditions side by side or as the halves of one violin, brackets with p-values from an exact Mann–Whitney test, and focus on a group)
+- Dot Plot (new, biology: marker genes across cell types, each dot sized by the share of cells expressing and colored by mean expression, scaled per gene or shared, rows on pale tracks, gene sets named over the columns, and focus on a dot)
 
 ## License
 
