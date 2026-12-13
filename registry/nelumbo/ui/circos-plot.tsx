@@ -103,6 +103,30 @@ function CircosPlot({ links = [], tracks = [], lengths = GRCH38, kinds, size = 5
     return `M${x0.toFixed(2)},${y0.toFixed(2)}A${r},${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1.toFixed(2)},${y1.toFixed(2)}`
   }
 
+  // an annular sector with rounded corners: the pale band behind a track, one per chromosome
+  const sector = (b0: number, b1: number, rIn: number, rOut: number) => {
+    // a little more room between neighbours than the chromosomes' own gap, so the corners show
+    const inset = Math.min(1.5 / rIn, (b1 - b0) / 4)
+    const a0 = b0 + inset
+    const a1 = b1 - inset
+    const rc = Math.max(0, Math.min(6, (rOut - rIn) / 2, ((a1 - a0) * rIn) / 2 - 0.5))
+    const dO = rc / rOut
+    const dI = rc / rIn
+    const f = (a: number, r: number) => pt(a, r).map((v) => v.toFixed(2)).join(",")
+    const large = a1 - a0 > Math.PI ? 1 : 0
+    return [
+      `M${f(a0 + dO, rOut)}`,
+      `A${rOut},${rOut} 0 ${large} 1 ${f(a1 - dO, rOut)}`,
+      `Q${f(a1, rOut)} ${f(a1, rOut - rc)}`,
+      `L${f(a1, rIn + rc)}`,
+      `Q${f(a1, rIn)} ${f(a1 - dI, rIn)}`,
+      `A${rIn},${rIn} 0 ${large} 0 ${f(a0 + dI, rIn)}`,
+      `Q${f(a0, rIn)} ${f(a0, rIn + rc)}`,
+      `L${f(a0, rOut - rc)}`,
+      `Q${f(a0, rOut)} ${f(a0 + dO, rOut)}Z`,
+    ].join("")
+  }
+
   // rings: the ideogram, then each track inward
   const trackW = Math.max(18, D * 0.07)
   const rings = tracks.map((_, k) => {
@@ -294,7 +318,7 @@ function CircosPlot({ links = [], tracks = [], lengths = GRCH38, kinds, size = 5
                   {chrs.map((ch) => {
                     const a0 = starts.get(ch)!
                     const a1 = a0 + (lengths[ch] / total) * span
-                    return <path key={ch} d={arc(a0, a1, (outer + inner) / 2)} fill="none" stroke="var(--surface-container)" strokeWidth={outer - inner + 4} />
+                    return <path key={ch} d={sector(a0, a1, inner - 2, outer + 2)} fill="var(--surface-container)" />
                   })}
                   {signed && chrs.map((ch) => <path key={`z${ch}`} d={arc(starts.get(ch)!, starts.get(ch)! + (lengths[ch] / total) * span, base)} fill="none" stroke="var(--outline-variant)" strokeWidth={1} />)}
                   {pos.length > 0 && <path d={pos.join("")} stroke={`var(--${color})`} strokeWidth={1.3} strokeLinecap="round" />}
