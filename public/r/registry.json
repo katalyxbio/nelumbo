@@ -2481,6 +2481,38 @@
       ]
     },
     {
+      "name": "flow-plot",
+      "type": "registry:ui",
+      "title": "Flow Plot",
+      "description": "A two-channel cytometry plot: every event a dot coloured by local density in one hue, fluorescence on an arcsinh scale and scatter linear, rounded rectangle and polygon gates and quadrant gates named with the share inside; gates light their events under the pointer or keyboard. asinhScale, gateEvents.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/flow-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spatial-plot",
+      "type": "registry:ui",
+      "title": "Spatial Plot",
+      "description": "Spots or cells at their place in a tissue section, coloured by group from the family's hues or by a value on a pale-to-full ramp, over an optional faded tissue image, with tonal group pills and a scale bar; a spot or group lit under the pointer or keyboard.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/spatial-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",

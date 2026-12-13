@@ -62,6 +62,7 @@ export const USED_ICONS: IconName[] = [
   "colors",
   "comment",
   "compress",
+  "contacts",
   "content_copy",
   "content_cut",
   "content_paste",

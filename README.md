@@ -112,6 +112,10 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/peptide-coverage-dark.webp"><img src="docs/components/peptide-coverage-light.webp" alt="Peptide Coverage: GFP after trypsin" width="100%"></picture><br><sub>Peptide Coverage: GFP after trypsin</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/flow-plot-dark.webp"><img src="docs/components/flow-plot-light.webp" alt="Flow Plot: scatter gates on white blood cells" width="100%"></picture><br><sub>Flow Plot: scatter gates on white blood cells</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/spatial-plot-dark.webp"><img src="docs/components/spatial-plot-light.webp" alt="Spatial Plot: cortical layers on a spot array" width="100%"></picture><br><sub>Spatial Plot: cortical layers on a spot array</sub></td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -314,6 +318,8 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Contact Map (new, epigenomics: Hi-C as a square or triangle, log or observed/expected, domains and loops)
 - Mass Spectrum (new, proteomics: annotated b/y fragments, peptide ladder, mirrored library spectra)
 - Peptide Coverage (new, proteomics: peptides under the sequence, intensity, modifications, digest helper)
+- Flow Plot (new, cytometry: density-coloured events, arcsinh axes, polygon, rectangle and quadrant gates)
+- Spatial Plot (new, spatial: spots on tissue by domain or expression, tissue image, scale bar)
 
 ## License
 
