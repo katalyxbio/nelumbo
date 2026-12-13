@@ -188,6 +188,13 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/amplification-plot-dark.webp"><img src="docs/components/amplification-plot-light.webp" alt="Amplification Plot: a qPCR dilution series" width="100%"></picture><br><sub>Amplification Plot: a qPCR dilution series</sub></td>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/melt-curve-dark.webp"><img src="docs/components/melt-curve-light.webp" alt="Melt Curve: one product, three dyes" width="100%"></picture><br><sub>Melt Curve: one product, three dyes</sub></td>
 </tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/pathway-plot-dark.webp"><img src="docs/components/pathway-plot-light.webp" alt="Pathway Plot: diabetes in urine" width="100%"></picture><br><sub>Pathway Plot: diabetes in urine</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/metabolite-strip-dark.webp"><img src="docs/components/metabolite-strip-light.webp" alt="Metabolite Strip: diabetes in urine" width="100%"></picture><br><sub>Metabolite Strip: diabetes in urine</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/feature-map-dark.webp"><img src="docs/components/feature-map-light.webp" alt="Feature Map: an Arabidopsis mutant" width="100%"></picture><br><sub>Feature Map: an Arabidopsis mutant</sub></td>
+</tr>
 </table>
 
 ### Interface
@@ -425,6 +432,9 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Growth Curves (new, assays: growth per well with a logistic fit and doubling time)
 - Amplification Plot (new, qPCR: curves, threshold, Cq and efficiency)
 - Melt Curve (new, qPCR: −dF/dT peaks with Tm)
+- Pathway Plot (new, metabolomics: pathway enrichment bubbles)
+- Metabolite Strip (new, metabolomics: groups compared, every sample a dot)
+- Feature Map (new, metabolomics: LC-MS features by retention time and m/z)
 
 ## License
 

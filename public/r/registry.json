@@ -3074,6 +3074,54 @@
       ]
     },
     {
+      "name": "pathway-plot",
+      "type": "registry:ui",
+      "title": "Pathway Plot",
+      "description": "A pathway enrichment as a bubble per pathway: placed by −log10 p, sized by metabolites measured, solid when it passes, with the number that changed.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/pathway-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "metabolite-strip",
+      "type": "registry:ui",
+      "title": "Metabolite Strip",
+      "description": "Metabolites compared between groups, a panel each: every sample a swarmed dot and each group's median as a bar, on the panel's own clipped scale.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/metabolite-strip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "feature-map",
+      "type": "registry:ui",
+      "title": "Feature Map",
+      "description": "An untargeted LC-MS run on a canvas: retention time against m/z, a dot per feature sized by intensity and coloured by fold change, named features ringed and labelled.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/feature-map.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
