@@ -602,6 +602,11 @@ function ProgramView({ program, onProgramChange, height = 300, readout = true, s
   const tOf = (y: number) => T_MIN + ((plotBottom - y) / (plotBottom - plotTop)) * (T_MAX - T_MIN)
   const px0 = (i: number) => xs[i] + rampW
   const px1 = (i: number) => xs[i] + cw - 6
+  // the line: room temperature, then every plateau's ends, the bends rounded
+  const outlinePts: [number, number][] = [[xs[0] ?? 0, yOf(AMBIENT)], ...flat.flatMap((f, i): [number, number][] => [[px0(i), yOf(f.s.temperature)], [px1(i), yOf(f.s.temperature)]])]
+  const outline = roundedPath(outlinePts, BEND)
+  const outlineStart = outlinePts[0][0]
+  const outlineEnd = outlinePts[outlinePts.length - 1][0]
   const stageSpan = (si: number) => {
     const idx = flat.map((f, i) => (f.si === si ? i : -1)).filter((i) => i >= 0)
     return idx.length ? { x: xs[idx[0]], w: xs[idx[idx.length - 1]] + cw - xs[idx[0]] } : null
@@ -732,26 +737,33 @@ function ProgramView({ program, onProgramChange, height = 300, readout = true, s
                     </linearGradient>
                   ))}
                 </defs>
-                {/* each step: the area under its ramp and plateau, in its color fading down */}
-                {flat.map((f, i) => {
-                  const kind = stepKind(program, f.si, f.k)
-                  const x0 = i ? px1(i - 1) : xs[i]
-                  const y0 = yOf(i ? flat[i - 1].s.temperature : AMBIENT)
-                  const y = yOf(f.s.temperature)
-                  return (
-                    <path
-                      key={`a${i}`}
-                      d={`M${x0} ${y0}L${px0(i)} ${y}L${px1(i)} ${y}L${px1(i)} ${plotBottom}L${x0} ${plotBottom}Z`}
-                      fill={`url(#${uid}-${kind})`}
-                      className={cn("transition-opacity duration-200", i === focus ? "opacity-100" : "opacity-70")}
-                    />
-                  )
-                })}
+                {/* each step: the area under its ramp and plateau, in its color fading down, cut to the line's own rounded outline */}
+                <clipPath id={`${uid}-clip`}>
+                  <path d={`${outline}L${outlineEnd} ${plotBottom}L${outlineStart} ${plotBottom}Z`} />
+                </clipPath>
+                <g clipPath={`url(#${uid}-clip)`}>
+                  {flat.map((f, i) => {
+                    const kind = stepKind(program, f.si, f.k)
+                    const x0 = i ? px1(i - 1) : xs[i]
+                    const top = Math.min(yOf(f.s.temperature), yOf(i ? flat[i - 1].s.temperature : AMBIENT)) - 4
+                    return (
+                      <rect
+                        key={`a${i}`}
+                        x={x0}
+                        y={top}
+                        width={px1(i) - x0}
+                        height={plotBottom - top}
+                        fill={`url(#${uid}-${kind})`}
+                        className={cn("transition-opacity duration-200", i === focus ? "opacity-100" : "opacity-70")}
+                      />
+                    )
+                  })}
+                </g>
                 {/* the baseline */}
                 <line x1={xs[0] ?? 0} x2={plotRight - 6} y1={plotBottom} y2={plotBottom} strokeWidth={1} className="stroke-outline-variant" />
                 {/* one neutral line from room temperature through every ramp and plateau; the colored plateaus are drawn shorter, so it shows at each joint */}
                 <path
-                  d={roundedPath([[xs[0] ?? 0, yOf(AMBIENT)], ...flat.flatMap((f, i): [number, number][] => [[px0(i), yOf(f.s.temperature)], [px1(i), yOf(f.s.temperature)]])], BEND)}
+                  d={outline}
                   fill="none"
                   strokeWidth={3}
                   strokeLinecap="round"
