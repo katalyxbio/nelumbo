@@ -339,7 +339,7 @@ function RegionalPlot({
                 const text = `${nameOf(active)}, ${fmtP(active.p)}${active.r2 != null && active !== lead ? `, r² ${active.r2.toFixed(2)}` : ""}`
                 const w = text.length * 6.5 + 16
                 let lx = vx + 14
-                if (lx + w > width - 4) lx = vx - 14 - w
+                if (lx + w > PAD.l + iw + 4) lx = vx - 14 - w
                 return (
                   <g>
                     <circle cx={vx} cy={vy} r={8} fill="none" stroke="var(--foreground)" strokeWidth={2} />
