@@ -2417,6 +2417,38 @@
       ]
     },
     {
+      "name": "genome-tracks",
+      "type": "registry:ui",
+      "title": "Genome Tracks",
+      "description": "Browser-style tracks over one region on a shared position axis: signal as solid areas with their own or a shared scale, peaks as pills, CpG methylation as dots coloured by beta on a pale band, genes in lanes with exons and strand chevrons, and labelled highlight spans; a guide under the pointer or keyboard reads every track at that position.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/genome-tracks.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "contact-map",
+      "type": "registry:ui",
+      "title": "Contact Map",
+      "description": "A Hi-C contact matrix drawn as a rounded square or as the triangle above the diagonal, on a log, linear or observed/expected (diverging) scale, with domains outlined, loops ringed, and the contact under the pointer or keyboard named. observedOverExpected.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/contact-map.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
