@@ -398,6 +398,27 @@ const COLORS: Record<PcrStepKind, { c: string; text: string; dot: string; name: 
 const track = (c: string, on: boolean) => `color-mix(in oklab, ${c} ${on ? 22 : 11}%, transparent)`
 const SURFACE = ""
 
+/** A polyline with its corners rounded: each bend a curve starting `r` before the corner (less on a short side). */
+function roundedPath(pts: [number, number][], r: number) {
+  if (pts.length < 3) return pts.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join("")
+  const f = (n: number) => Math.round(n * 100) / 100
+  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [a, b, c] = [pts[i - 1], pts[i], pts[i + 1]]
+    const l1 = Math.hypot(b[0] - a[0], b[1] - a[1])
+    const l2 = Math.hypot(c[0] - b[0], c[1] - b[1])
+    const k = Math.min(r, l1 / 2, l2 / 2)
+    if (k < 0.5) {
+      d += `L${f(b[0])} ${f(b[1])}`
+      continue
+    }
+    d += `L${f(b[0] + ((a[0] - b[0]) / l1) * k)} ${f(b[1] + ((a[1] - b[1]) / l1) * k)}`
+    d += `Q${f(b[0])} ${f(b[1])} ${f(b[0] + ((c[0] - b[0]) / l2) * k)} ${f(b[1] + ((c[1] - b[1]) / l2) * k)}`
+  }
+  const z = pts[pts.length - 1]
+  return d + `L${f(z[0])} ${f(z[1])}`
+}
+
 function useWidth() {
   const ref = React.useRef<HTMLDivElement>(null)
   const [width, setWidth] = React.useState(0)
@@ -506,7 +527,9 @@ const HEAD = 44
 const XLABELS = 46
 const STAGE_GAP = 12
 /** How far a colored plateau stops short of its ends, so the ramps meet it softly, px. */
-const JOINT = 7
+const JOINT = 14
+/** The radius of the bends where a ramp meets a plateau, px. */
+const BEND = 12
 
 type PcrProfileProps = Omit<React.ComponentProps<"div">, "children"> & {
   program: PcrProgram
@@ -728,7 +751,7 @@ function ProgramView({ program, onProgramChange, height = 300, readout = true, s
                 <line x1={xs[0] ?? 0} x2={plotRight - 6} y1={plotBottom} y2={plotBottom} strokeWidth={1} className="stroke-outline-variant" />
                 {/* one neutral line from room temperature through every ramp and plateau; the colored plateaus are drawn shorter, so it shows at each joint */}
                 <path
-                  d={flat.map((f, i) => `${i ? "L" : "M"}${i ? px1(i - 1) : xs[i]} ${yOf(i ? flat[i - 1].s.temperature : AMBIENT)}L${px0(i)} ${yOf(f.s.temperature)}L${px1(i)} ${yOf(f.s.temperature)}`).join("")}
+                  d={roundedPath([[xs[0] ?? 0, yOf(AMBIENT)], ...flat.flatMap((f, i): [number, number][] => [[px0(i), yOf(f.s.temperature)], [px1(i), yOf(f.s.temperature)]])], BEND)}
                   fill="none"
                   strokeWidth={3}
                   strokeLinecap="round"
@@ -751,8 +774,8 @@ function ProgramView({ program, onProgramChange, height = 300, readout = true, s
                         <rect x={px0(i)} y={yOf(s.gradient[1])} width={px1(i) - px0(i)} height={yOf(s.gradient[0]) - yOf(s.gradient[1])} rx={6} style={{ fill: track(kind.c, true) }} />
                       )}
                       <line
-                        x1={px0(i) + JOINT}
-                        x2={px1(i) - JOINT}
+                        x1={px0(i) + Math.min(JOINT, (px1(i) - px0(i)) * 0.22)}
+                        x2={px1(i) - Math.min(JOINT, (px1(i) - px0(i)) * 0.22)}
                         y1={y}
                         y2={y}
                         strokeWidth={on ? 8 : 6}
