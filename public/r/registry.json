@@ -2385,6 +2385,38 @@
       ]
     },
     {
+      "name": "survival-plot",
+      "type": "registry:ui",
+      "title": "Survival Plot",
+      "description": "Kaplan–Meier curves: a step line per group in full colour with its 95% band (Greenwood, log-log) pale behind it, censored subjects as small ticks, medians marked where the curves cross half and named in the legend, the log-rank p as a tonal pill, a number-at-risk table underneath, a value axis on the right, and a time guide naming each group's survival under the pointer or keyboard. kaplanMeier, logRank, medianSurvival.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/survival-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "forest-plot",
+      "type": "registry:ui",
+      "title": "Forest Plot",
+      "description": "Effect sizes with confidence intervals, one row each: rounded squares sized by weight on rounded interval bars, arrows where an interval leaves the axis, pooled estimates as rounded diamonds, headings for subgroups, a dashed line of no effect on a log (ratio) or linear (difference) axis with what each side favours, and the estimate, interval and weight as text; rows lit under the pointer or keyboard. poolFixed, poolRandom.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/forest-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
