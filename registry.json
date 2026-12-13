@@ -2277,6 +2277,30 @@
       ]
     },
     {
+      "name": "chromatogram",
+      "type": "registry:ui",
+      "title": "Chromatogram",
+      "description": "A separation as the instrument recorded it, in the chart family's language: the detector's trace over a fading area, every peak filled to its baseline with its retention on a tonal pill, conductivity, the %B gradient, pH and pressure as thinner lines on scales of their own with their values at the right, fractions as tiles under the trace (tinted where a peak elutes), injections as dotted lines. One peak is in focus with a big readout (retention, share of the area, height, width at half height, the fractions it went into); hovered, the readout follows every signal. Drag to zoom, with a strip of the whole run to pan with. Opens real files by their bytes: ANDI/AIA netCDF (.cdf, with its peak table), Agilent ChemStation/OpenLab channels (.ch: 130, 30, 179, 181), Cytiva ÄKTA UNICORN 3-5 results (.res) and UNICORN 6/7 curve exports (.csv, .asc, UTF-16 or not), Shimadzu LabSolutions ASCII (.txt) and any delimited text. findPeaks (smoothing, SNIP baseline, prominence, drop lines, areas), ChromatogramPeakTable and ChromatogramDrop.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@nelumbo/button",
+        "@nelumbo/icon",
+        "@nelumbo/icon-button",
+        "@nelumbo/table"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/chromatogram.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/nelumbo/ui/chromatogram-formats.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chromosome-ideogram",
       "type": "registry:ui",
       "title": "Chromosome Ideogram",

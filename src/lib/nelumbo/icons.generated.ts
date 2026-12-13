@@ -98,6 +98,7 @@ export const USED_ICONS: IconName[] = [
   "extension",
   "favorite",
   "fiber_manual_record",
+  "file_open",
   "files",
   "filter",
   "fit_screen",
@@ -266,6 +267,7 @@ export const USED_ICONS: IconName[] = [
   "support",
   "support_agent",
   "switch",
+  "syringe",
   "tab_new_right",
   "table",
   "tabs",
@@ -302,5 +304,6 @@ export const USED_ICONS: IconName[] = [
   "work",
   "workspace_premium",
   "zoom_in",
-  "zoom_out"
+  "zoom_out",
+  "zoom_out_map"
 ]
