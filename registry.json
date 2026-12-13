@@ -2929,6 +2929,54 @@
       ]
     },
     {
+      "name": "structure-strip",
+      "type": "registry:ui",
+      "title": "Structure Strip",
+      "description": "A sequence with its secondary structure beneath, wrapped to the width: one letter per residue numbered every ten, helices as rounded pills, strands as arrows along the chain, loops as a line; pointing lights a residue's whole element, arrows walk residues and elements.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/structure-strip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "motion-plot",
+      "type": "registry:ui",
+      "title": "Motion Plot",
+      "description": "What moves between two structures of one protein, residue by residue: displacement as a smooth line over a soft gradient with a dotted threshold and the residues over it in color, named regions as bands, the secondary structure as a strip and a line per structure (B-factors) beneath, with one focus line through all three.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/motion-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "contact-order-plot",
+      "type": "registry:ui",
+      "title": "Contact Order Plot",
+      "description": "How far apart in the sequence the residues that touch are, for several proteins: contacts in bins of separation over length as rounded bars per row, a marker at the relative contact order, rows from lowest to highest; pointing names a bar's range and count.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/contact-order-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
