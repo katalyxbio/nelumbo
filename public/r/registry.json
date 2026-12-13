@@ -2161,6 +2161,38 @@
       ]
     },
     {
+      "name": "ma-plot",
+      "type": "registry:ui",
+      "title": "MA Plot",
+      "description": "A differential expression result as DESeq2 and edgeR draw it: each gene's log2 fold change against its mean expression on a log axis, drawn on a canvas so a whole transcriptome stays smooth; genes passing alpha and an optional fold change threshold up and down in full color with the most significant on top, the rest in the outline color; a solid zero line, dotted thresholds, a value axis on the right, genes past the axis as triangles at its edge; the most significant (or chosen) genes named in pills that never overlap, legend chips with counts, and focus on a gene by pointer or keyboard. maCall.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/ma-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gsea-plot",
+      "type": "registry:ui",
+      "title": "GSEA Plot",
+      "description": "A gene set enrichment result as it is read, three panels over one ranked list: the running enrichment score as a 3px line over a soft gradient with its peak ringed and named, the set's genes as a barcode on a pale track with the leading edge in color, and the ranking metric beneath in two colors with where it crosses zero; the set's name with NES and FDR chips, the ends of the list named, and a focus line through the panels that names the rank and gene, by pointer or keyboard. enrichmentScore (weighted Kolmogorov–Smirnov, as GSEA).",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/gsea-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
