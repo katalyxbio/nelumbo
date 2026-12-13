@@ -224,6 +224,14 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/colocalization-plot-dark.webp"><img src="docs/components/colocalization-plot-light.webp" alt="Colocalization Plot: two channels of kidney tissue" width="100%"></picture><br><sub>Colocalization Plot: two channels of kidney tissue</sub></td>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/frap-recovery-dark.webp"><img src="docs/components/frap-recovery-light.webp" alt="FRAP Recovery: a pioneer factor held on chromatin" width="100%"></picture><br><sub>FRAP Recovery: a pioneer factor held on chromatin</sub></td>
 </tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/image-viewer-dark.webp"><img src="docs/components/image-viewer-light.webp" alt="Image Viewer: nuclei and membranes" width="100%"></picture><br><sub>Image Viewer: nuclei and membranes</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/intensity-histogram-dark.webp"><img src="docs/components/intensity-histogram-light.webp" alt="Intensity Histogram: driving the viewer's contrast" width="100%"></picture><br><sub>Intensity Histogram: driving the viewer's contrast</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/segmentation-overlay-dark.webp"><img src="docs/components/segmentation-overlay-light.webp" alt="Segmentation Overlay: nuclei in one plane" width="100%"></picture><br><sub>Segmentation Overlay: nuclei in one plane</sub></td>
+<td width="50%"></td>
+</tr>
 </table>
 
 ### Interface
@@ -479,6 +487,9 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Line Profile (new, microscopy: intensity per channel along a line, with the image and its line beside it)
 - Colocalization Plot (new, microscopy: two channels' pixels, Costes thresholds, Pearson and Manders tM1/tM2)
 - FRAP Recovery (new, microscopy: mean ± SEM recovery, exponential fit, half time and mobile fraction)
+- Image Viewer (new, microscopy: multichannel image from raw values, per-channel contrast, scale bar, zoom and pan)
+- Intensity Histogram (new, microscopy: per-channel histograms with draggable display-range handles)
+- Segmentation Overlay (new, microscopy: object outlines over the image, linked to per-object measurements)
 
 ## License
 
