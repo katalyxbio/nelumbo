@@ -162,6 +162,13 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/pcoa-plot-dark.webp"><img src="docs/components/pcoa-plot-light.webp" alt="PCoA Plot: Bray–Curtis" width="100%"></picture><br><sub>PCoA Plot: Bray–Curtis</sub></td>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/lineage-sunburst-dark.webp"><img src="docs/components/lineage-sunburst-light.webp" alt="Lineage Sunburst: Global Patterns" width="100%"></picture><br><sub>Lineage Sunburst: Global Patterns</sub></td>
 </tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/screen-rank-plot-dark.webp"><img src="docs/components/screen-rank-plot-light.webp" alt="Screen Rank Plot: T cell killing screen" width="100%"></picture><br><sub>Screen Rank Plot: T cell killing screen</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/screen-scatter-dark.webp"><img src="docs/components/screen-scatter-light.webp" alt="Screen Scatter: control and T cells" width="100%"></picture><br><sub>Screen Scatter: control and T cells</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/guide-plot-dark.webp"><img src="docs/components/guide-plot-light.webp" alt="Guide Plot: four guides a gene" width="100%"></picture><br><sub>Guide Plot: four guides a gene</sub></td>
+</tr>
 </table>
 
 ### Interface
@@ -387,6 +394,9 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Diversity Plot (new, microbiome: a diversity score per sample across groups, with Kruskal–Wallis)
 - PCoA Plot (new, microbiome: samples on two axes with a blob per group and a PERMANOVA chip)
 - Lineage Sunburst (new, microbiome: a taxonomy as rings of rounded arcs)
+- Screen Rank Plot (new, CRISPR screens: every gene ranked by fold change with the hits named)
+- Screen Scatter (new, CRISPR screens: selection score in two conditions with the diagonal)
+- Guide Plot (new, CRISPR screens: the guides behind each gene on one axis)
 
 ## License
 
