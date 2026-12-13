@@ -2289,6 +2289,38 @@
       ]
     },
     {
+      "name": "pedigree",
+      "type": "registry:ui",
+      "title": "Pedigree",
+      "description": "A family drawn with the standard pedigree symbols, softly rounded: squares, circles and diamonds for sex, filled in full colour when affected and pale when not, split into slices for several traits, a dot for a carrier, a slash for a death, an arrow for the proband; couples joined, sibships hanging below, generations in roman numerals and each person numbered (II-3) unless named, with notes under them. Laid out from the parents given. Hover and keyboard focus (Up a parent, Down a child). parseFam.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/pedigree.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "haplotype-grid",
+      "type": "registry:ui",
+      "title": "Haplotype Grid",
+      "description": "The haplotypes of a block, a row each and a column per variant: rounded tiles, the alternate allele (or what differs from the commonest haplotype) in full colour with the base inside, identical haplotypes merged and sorted by frequency with pill bars for count and share and the rare ones folded into one line, or every haplotype as thin rows with each column's runs drawn as rounded bars; tilted variant names, one marked with an inverse pill, hover and keyboard focus. uniqueHaplotypes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/haplotype-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
