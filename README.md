@@ -200,6 +200,14 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/enzyme-kinetics-dark.webp"><img src="docs/components/enzyme-kinetics-light.webp" alt="Enzyme Kinetics: puromycin" width="100%"></picture><br><sub>Enzyme Kinetics: puromycin</sub></td>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/itc-plot-dark.webp"><img src="docs/components/itc-plot-light.webp" alt="ITC Plot: a repressor on its operator" width="100%"></picture><br><sub>ITC Plot: a repressor on its operator</sub></td>
 </tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/cd-spectrum-dark.webp"><img src="docs/components/cd-spectrum-light.webp" alt="CD Spectrum: helix, sheet and disorder" width="100%"></picture><br><sub>CD Spectrum: helix, sheet and disorder</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/thermal-shift-dark.webp"><img src="docs/components/thermal-shift-light.webp" alt="Thermal Shift: a ligand stabilising its target" width="100%"></picture><br><sub>Thermal Shift: a ligand stabilising its target</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/saxs-plot-dark.webp"><img src="docs/components/saxs-plot-light.webp" alt="SAXS Plot: folded and unfolded" width="100%"></picture><br><sub>SAXS Plot: folded and unfolded</sub></td>
+<td width="50%"></td>
+</tr>
 </table>
 
 ### Interface
@@ -443,6 +451,9 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Sensorgram (new, binding: SPR/BLI curves with a global 1:1 fit, ka, kd and KD)
 - Enzyme Kinetics (new, binding: Michaelis–Menten fit with Vmax and Km, or Lineweaver–Burk)
 - ITC Plot (new, binding: thermogram and integrated heats with a one-site fit)
+- CD Spectrum (new, biophysics: far-UV spectra with reference bands and secondary-structure bars)
+- Thermal Shift (new, biophysics: DSF melts, derivative and Tm by the derivative peak)
+- SAXS Plot (new, biophysics: log, Guinier and dimensionless Kratky views, automatic Rg)
 
 ## License
 
