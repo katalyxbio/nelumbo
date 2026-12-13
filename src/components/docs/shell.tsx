@@ -118,6 +118,8 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { href: "/components/dot-plot", label: "Dot Plot", isNew: true },
       { href: "/components/ma-plot", label: "MA Plot", isNew: true },
       { href: "/components/gsea-plot", label: "GSEA Plot", isNew: true },
+      { href: "/components/upset-plot", label: "Upset Plot", isNew: true },
+      { href: "/components/sample-qc", label: "Sample QC", isNew: true },
       { href: "/components/protein-domains", label: "Protein Domains", isNew: true },
       { href: "/components/plasmid-map", label: "Plasmid Map", isNew: true },
       { href: "/components/sequence-alignment", label: "Sequence Alignment", isNew: true },
