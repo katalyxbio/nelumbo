@@ -2097,6 +2097,22 @@
       ]
     },
     {
+      "name": "heatmap",
+      "type": "registry:ui",
+      "title": "Heatmap",
+      "description": "A matrix as rounded tiles on a 2px grid, as expression heatmaps are read: row z-scores on a blue to red scale through the surface (or a sequential scale up one hue), hierarchical clustering (average, complete or single linkage on correlation or Euclidean distance) with dendrograms in rounded elbows on rows and columns, clusters cut apart with gaps and colored bars, annotation bands over the columns with a key, a legend, and keyboard focus on cells with the value, the raw value and the clusters. hclust, cutTree, zScoreRows, pearson, euclidean, HeatmapLegend.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/heatmap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
