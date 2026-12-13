@@ -505,6 +505,8 @@ const AXIS = 40
 const HEAD = 44
 const XLABELS = 46
 const STAGE_GAP = 12
+/** How far a colored plateau stops short of its ends, so the ramps meet it softly, px. */
+const JOINT = 7
 
 type PcrProfileProps = Omit<React.ComponentProps<"div">, "children"> & {
   program: PcrProgram
@@ -724,20 +726,15 @@ function ProgramView({ program, onProgramChange, height = 300, readout = true, s
                 })}
                 {/* the baseline */}
                 <line x1={xs[0] ?? 0} x2={plotRight - 6} y1={plotBottom} y2={plotBottom} strokeWidth={1} className="stroke-outline-variant" />
-                {/* the ramps, one line from room temperature on */}
-                {flat.map((f, i) => (
-                  <line
-                    key={`r${i}`}
-                    x1={i ? px1(i - 1) : xs[i]}
-                    y1={yOf(i ? flat[i - 1].s.temperature : AMBIENT)}
-                    x2={px0(i)}
-                    y2={yOf(f.s.temperature)}
-                    strokeWidth={3}
-                    strokeLinecap="round"
-                    strokeDasharray={i ? undefined : "0.1 6"}
-                    className="stroke-foreground/35"
-                  />
-                ))}
+                {/* one neutral line from room temperature through every ramp and plateau; the colored plateaus are drawn shorter, so it shows at each joint */}
+                <path
+                  d={flat.map((f, i) => `${i ? "L" : "M"}${i ? px1(i - 1) : xs[i]} ${yOf(i ? flat[i - 1].s.temperature : AMBIENT)}L${px0(i)} ${yOf(f.s.temperature)}L${px1(i)} ${yOf(f.s.temperature)}`).join("")}
+                  fill="none"
+                  strokeWidth={3}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="stroke-foreground/35"
+                />
                 {/* the focus line, behind the plateaus */}
                 {cur && (
                   <line x1={(px0(focus) + px1(focus)) / 2} x2={(px0(focus) + px1(focus)) / 2} y1={yOf(cur.s.temperature)} y2={plotBottom} strokeWidth={2} strokeLinecap="round" className="stroke-foreground" />
@@ -754,8 +751,8 @@ function ProgramView({ program, onProgramChange, height = 300, readout = true, s
                         <rect x={px0(i)} y={yOf(s.gradient[1])} width={px1(i) - px0(i)} height={yOf(s.gradient[0]) - yOf(s.gradient[1])} rx={6} style={{ fill: track(kind.c, true) }} />
                       )}
                       <line
-                        x1={px0(i)}
-                        x2={px1(i)}
+                        x1={px0(i) + JOINT}
+                        x2={px1(i) - JOINT}
                         y1={y}
                         y2={y}
                         strokeWidth={on ? 8 : 6}
