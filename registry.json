@@ -2257,6 +2257,38 @@
       ]
     },
     {
+      "name": "regional-plot",
+      "type": "registry:ui",
+      "title": "Regional Plot",
+      "description": "One locus up close, as LocusZoom draws it: −log10 p along the region with each variant coloured by its LD (r²) with the lead in LocusZoom's five bins, the lead as a named diamond, the recombination rate as a soft line behind on its own scale, the genome-wide line, genes in lanes underneath with their strand, and the nearest variant ringed and named under the pointer or the keyboard.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/regional-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ld-heatmap",
+      "type": "registry:ui",
+      "title": "LD Heatmap",
+      "description": "Linkage disequilibrium between every pair of variants in a region, as Haploview draws it: a triangle of diamonds on a ramp from the surface up one hue (r² or D′), each variant tied by a connector to its true position on the region's line above, called haplotype blocks outlined, values in the diamonds where they fit, and the pair under the pointer traced along both diagonals to its two variants and named. ldFromHaplotypes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/ld-heatmap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",

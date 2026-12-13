@@ -189,6 +189,7 @@ export const USED_ICONS: IconName[] = [
   "north_east",
   "note_add",
   "notifications",
+  "numbers",
   "open_in_new",
   "overview",
   "palette",

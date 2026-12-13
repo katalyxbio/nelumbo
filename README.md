@@ -84,6 +84,10 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/qq-plot-dark.webp"><img src="docs/components/qq-plot-light.webp" alt="QQ Plot: before and after correcting for ancestry" width="100%"></picture><br><sub>QQ Plot: before and after correcting for ancestry</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/regional-plot-dark.webp"><img src="docs/components/regional-plot-light.webp" alt="Regional Plot: the TCF7L2 locus" width="100%"></picture><br><sub>Regional Plot: the TCF7L2 locus</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/ld-heatmap-dark.webp"><img src="docs/components/ld-heatmap-light.webp" alt="LD Heatmap: three haplotype blocks" width="100%"></picture><br><sub>LD Heatmap: three haplotype blocks</sub></td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -272,6 +276,8 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Sample QC (new, biology: a run's quality metrics as a sortable table of pill bars on each metric's scale, warn and fail thresholds as ticks, values past them in amber or red and said in words, and each sample marked by its worst metric)
 - Manhattan Plot (new, biology: a GWAS along the genome on a canvas, chromosomes in two tones on alternating bands sized to GRCh38, genome-wide and suggestive lines, each locus past the line named once at its lead variant, and focus on a variant)
 - QQ Plot (new, biology: observed against expected p-values thinned to what can be seen, the 95% band of the expected order statistics, the genomic inflation factor beside each series, and several series on one plot)
+- Regional Plot (new, biology: one locus as LocusZoom draws it, variants coloured by LD with the lead, recombination rate behind, genes in lanes underneath)
+- LD Heatmap (new, biology: Haploview's triangle of pairwise r² or D′, variants tied to their positions, haplotype blocks outlined, ldFromHaplotypes)
 
 ## License
 

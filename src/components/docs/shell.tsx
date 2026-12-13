@@ -122,6 +122,8 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { href: "/components/sample-qc", label: "Sample QC", isNew: true },
       { href: "/components/manhattan-plot", label: "Manhattan Plot", isNew: true },
       { href: "/components/qq-plot", label: "QQ Plot", isNew: true },
+      { href: "/components/regional-plot", label: "Regional Plot", isNew: true },
+      { href: "/components/ld-heatmap", label: "LD Heatmap", isNew: true },
       { href: "/components/protein-domains", label: "Protein Domains", isNew: true },
       { href: "/components/plasmid-map", label: "Plasmid Map", isNew: true },
       { href: "/components/sequence-alignment", label: "Sequence Alignment", isNew: true },
