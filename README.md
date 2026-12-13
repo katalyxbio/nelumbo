@@ -60,7 +60,11 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/pcr-dark.webp"><img src="docs/components/pcr-light.webp" alt="PCR: a Q5 program, to read or edit in place" width="100%"></picture><br><sub>PCR: a Q5 program, to read or edit in place</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/chromatogram-dark.webp"><img src="docs/components/chromatogram-light.webp" alt="Chromatogram: an ÄKTA ion exchange run, opened from its file" width="100%"></picture><br><sub>Chromatogram: an ÄKTA ion exchange run, opened from its file</sub></td>
+</tr>
+<tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/sashimi-plot-dark.webp"><img src="docs/components/sashimi-plot-light.webp" alt="Sashimi Plot: SMN2 exon 7 skipping across conditions" width="100%"></picture><br><sub>Sashimi Plot: SMN2 exon 7 skipping across conditions</sub></td>
+<td width="50%"></td>
 </tr>
 </table>
 
@@ -234,6 +238,7 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Sanger Trace (new, biology: a chromatogram read straight from .ab1 files, with base calls, quality bars, trimmed ends shaded, differences from a reference and mixed bases marked)
 - Variant Badge (new, biology: ACMG/AMP classifications from pathogenic to benign with a five-pip scale, ClinVar review stars, evidence chips, and a classifier that applies the 2015 combining rules)
 - Gel (new, biology: an agarose gel simulated from a restriction digest of a sequence, with ladders, the agarose percentage, and uncut plasmid forms)
+- Chromatogram (new, biology: HPLC, FPLC and GC runs opened from their files (AIA .cdf, Agilent ChemStation .ch, ÄKTA UNICORN .res and curve exports, Shimadzu LabSolutions, CSV), peaks found and integrated or taken from the file, conductivity and gradient on their own scales, fractions, drag to zoom, and a peak table)
 - Chromosome Ideogram (new, biology: banded chromosomes from UCSC cytobands with markers and a zoom region over a gene model, and a whole-genome karyotype to pick from)
 - Phylo Tree (new, biology: trees from Newick, rectangular or circular, phylogram or cladogram, with rounded elbows, shaded clades that fold, support values or dots, a scale bar or a time axis, keyboard focus through the nodes, and helpers to parse and write Newick, reroot on an outgroup and build a tree by neighbor joining)
 
