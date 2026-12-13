@@ -3314,6 +3314,54 @@
       ]
     },
     {
+      "name": "line-profile",
+      "type": "registry:ui",
+      "title": "Line Profile",
+      "description": "Intensity along a line across an image, per channel, with the image and its line beside it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/line-profile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "colocalization-plot",
+      "type": "registry:ui",
+      "title": "Colocalization Plot",
+      "description": "Two channels' pixels against each other with the regression line, Costes thresholds, Pearson's r and Manders' tM1 and tM2.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/colocalization-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "frap-recovery",
+      "type": "registry:ui",
+      "title": "FRAP Recovery",
+      "description": "Mean recovery after photobleaching with ± SEM bands, a fitted exponential, half time and mobile fraction.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/frap-recovery.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
