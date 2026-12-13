@@ -212,6 +212,14 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/fst-scan-dark.webp"><img src="docs/components/fst-scan-light.webp" alt="Fst Scan: the lactase region" width="100%"></picture><br><sub>Fst Scan: the lactase region</sub></td>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/kinship-matrix-dark.webp"><img src="docs/components/kinship-matrix-light.webp" alt="Kinship Matrix: six linked families" width="100%"></picture><br><sub>Kinship Matrix: six linked families</sub></td>
 </tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/sweep-plot-dark.webp"><img src="docs/components/sweep-plot-light.webp" alt="Sweep Plot: a current-step family" width="100%"></picture><br><sub>Sweep Plot: a current-step family</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/iv-curve-dark.webp"><img src="docs/components/iv-curve-light.webp" alt="I–V Curve: one interneuron" width="100%"></picture><br><sub>I–V Curve: one interneuron</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/spike-raster-dark.webp"><img src="docs/components/spike-raster-light.webp" alt="Spike Raster: firing as the current grows" width="100%"></picture><br><sub>Spike Raster: firing as the current grows</sub></td>
+<td width="50%"></td>
+</tr>
 </table>
 
 ### Interface
@@ -461,6 +469,9 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Admixture Plot (new, population genetics: ancestry bars per individual, several K matched row to row)
 - Fst Scan (new, population genetics: windowed Fst between populations with top-tail windows and genes)
 - Kinship Matrix (new, population genetics: pairwise kinship by degree, parent-offspring vs siblings from IBS0)
+- Sweep Plot (new, electrophysiology: patch-clamp sweeps with a hue ramp, the command beneath)
+- I–V Curve (new, electrophysiology: steady state and peak against current, input resistance and resting potential)
+- Spike Raster (new, electrophysiology: spikes per sweep, rate bars, rheobase and a PSTH)
 
 ## License
 
