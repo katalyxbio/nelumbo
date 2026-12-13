@@ -2881,6 +2881,54 @@
       ]
     },
     {
+      "name": "screen-rank-plot",
+      "type": "registry:ui",
+      "title": "Screen Rank Plot",
+      "description": "A pooled CRISPR screen as one ranked line: every gene from most depleted to most enriched against its log fold change on the right-hand axis, hits in color and the strongest named in pills, thinned screens kept at their true length (rank and total).",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/screen-rank-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "screen-scatter",
+      "type": "registry:ui",
+      "title": "Screen Scatter",
+      "description": "One screen in two conditions, gene by gene: selection score in the control against the treatment with the diagonal and a dotted delta band, genes off the diagonal in color and the strongest named in pills; arrows walk the hits.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/screen-scatter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "guide-plot",
+      "type": "registry:ui",
+      "title": "Guide Plot",
+      "description": "The guides behind each gene of a CRISPR screen: a row per gene with its guides as dots on one fold change axis, a pale pill spanning them and a bar at their mean, hits in color with their FDR; pointing names a guide's sequence.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/guide-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
