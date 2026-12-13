@@ -100,6 +100,10 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/read-pileup-dark.webp"><img src="docs/components/read-pileup-light.webp" alt="Read Pileup: BRAF V600E" width="100%"></picture><br><sub>Read Pileup: BRAF V600E</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/survival-plot-dark.webp"><img src="docs/components/survival-plot-light.webp" alt="Survival Plot: a randomised trial" width="100%"></picture><br><sub>Survival Plot: a randomised trial</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/forest-plot-dark.webp"><img src="docs/components/forest-plot-light.webp" alt="Forest Plot: a meta-analysis" width="100%"></picture><br><sub>Forest Plot: a meta-analysis</sub></td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -296,6 +300,8 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Copy Number Plot (new, biology: log2 ratio and B-allele frequency along the genome, segments coloured by call, copy-neutral LOH, copy number for a purity)
 - Circos Plot (new, biology: chromosomes around a circle, tracks as rings, structural variants as links and ribbons by kind)
 - Read Pileup (new, biology: aligned reads stacked over the reference, coverage split by base at variants, mismatches, deletions, insertions and clips, parseSam)
+- Survival Plot (new, clinical: Kaplan–Meier curves with confidence bands, censoring, medians, log-rank test and a risk table)
+- Forest Plot (new, clinical: effect sizes and intervals, pooled diamonds, subgroups, fixed and random-effects pooling)
 
 ## License
 
