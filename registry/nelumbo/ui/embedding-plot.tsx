@@ -437,31 +437,29 @@ function EmbeddingPlot({
               {axisName(1)}
             </text>
 
-            {/* group names at their centres */}
-            {showLabels &&
-              placedLabels.map(({ c, x, y, w }) => {
-                const on = active == null || active === c.group
-                const here = active === c.group
-                return (
-                  <g key={c.group} opacity={on ? 1 : 0.35}>
-                    <rect
-                      x={x - w / 2}
-                      y={y - 10}
-                      width={w}
-                      height={20}
-                      rx={10}
-                      fill={here ? "var(--foreground)" : "color-mix(in oklab, var(--background) 82%, transparent)"}
-                      stroke={here ? "none" : colorOf(c.group)}
-                      strokeWidth={1.5}
-                    />
-                    <text x={x} y={y + 4} textAnchor="middle" fill={here ? "var(--background)" : "var(--foreground)"} className="text-[0.6875rem] font-semibold">
-                      {c.group}
-                    </text>
-                  </g>
-                )
-              })}
           </svg>
         )}
+        {/* group names at their centres: frosted pills, the points behind them blurred rather than covered */}
+        {showLabels &&
+          placedLabels.map(({ c, x, y, w }) => {
+            const on = active == null || active === c.group
+            const here = active === c.group
+            return (
+              <span
+                key={c.group}
+                aria-hidden
+                className={cn(
+                  "pointer-events-none absolute flex h-5 items-center justify-center rounded-full border-[1.5px] text-[0.6875rem] font-semibold whitespace-nowrap transition-opacity",
+                  here
+                    ? "border-transparent bg-foreground text-background"
+                    : "bg-[color-mix(in_oklab,var(--background)_45%,transparent)] text-foreground backdrop-blur-[6px] backdrop-saturate-150"
+                )}
+                style={{ left: x - w / 2, top: y - 10, width: w, opacity: on ? 1 : 0.35, borderColor: here ? undefined : colorOf(c.group) }}
+              >
+                {c.group}
+              </span>
+            )
+          })}
       </div>
 
       {legend &&
