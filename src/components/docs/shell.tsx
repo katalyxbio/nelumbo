@@ -111,6 +111,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { href: "/components/nucleotide", label: "Nucleotide", isNew: true },
       { href: "/components/amino-acid", label: "Amino Acid", isNew: true },
       { href: "/components/gene-model", label: "Gene Model", isNew: true },
+      { href: "/components/sashimi-plot", label: "Sashimi Plot", isNew: true },
       { href: "/components/protein-domains", label: "Protein Domains", isNew: true },
       { href: "/components/plasmid-map", label: "Plasmid Map", isNew: true },
       { href: "/components/sequence-alignment", label: "Sequence Alignment", isNew: true },

@@ -60,7 +60,7 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/pcr-dark.webp"><img src="docs/components/pcr-light.webp" alt="PCR: a Q5 program, to read or edit in place" width="100%"></picture><br><sub>PCR: a Q5 program, to read or edit in place</sub></td>
-<td width="50%"></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/sashimi-plot-dark.webp"><img src="docs/components/sashimi-plot-light.webp" alt="Sashimi Plot: SMN2 exon 7 skipping across conditions" width="100%"></picture><br><sub>Sashimi Plot: SMN2 exon 7 skipping across conditions</sub></td>
 </tr>
 </table>
 
