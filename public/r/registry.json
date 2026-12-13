@@ -2145,6 +2145,22 @@
       ]
     },
     {
+      "name": "dot-plot",
+      "type": "registry:ui",
+      "title": "Dot Plot",
+      "description": "Marker genes across cell types, the way single-cell clusters are named: one dot per group and gene, its area the share of cells expressing and its color the mean expression on a ramp from the surface up one hue, scaled to each gene's highest group or shared; rows on pale pill tracks, gene sets named over the columns with rounded brackets, names that tilt to fit, a legend of dot sizes and the ramp; pointing at a dot lights its row and column and names the share and mean, and keyboard focus moves through the dots. dotStats.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/dot-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
