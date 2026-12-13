@@ -176,6 +176,13 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/contact-order-plot-dark.webp"><img src="docs/components/contact-order-plot-light.webp" alt="Contact Order Plot: six small proteins" width="100%"></picture><br><sub>Contact Order Plot: six small proteins</sub></td>
 </tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/dose-response-plot-dark.webp"><img src="docs/components/dose-response-plot-light.webp" alt="Dose-Response Plot: two herbicides" width="100%"></picture><br><sub>Dose-Response Plot: two herbicides</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/standard-curve-dark.webp"><img src="docs/components/standard-curve-light.webp" alt="Standard Curve: DNase ELISA" width="100%"></picture><br><sub>Standard Curve: DNase ELISA</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/plate-heatmap-dark.webp"><img src="docs/components/plate-heatmap-light.webp" alt="Plate Heatmap: killing assay" width="100%"></picture><br><sub>Plate Heatmap: killing assay</sub></td>
+</tr>
 </table>
 
 ### Interface
@@ -407,6 +414,9 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Structure Strip (new, structure: sequence with its secondary structure beneath)
 - Motion Plot (new, structure: per-residue displacement between two forms, with B-factors)
 - Contact Order Plot (new, structure: contact separation and relative contact order per protein)
+- Dose-Response Plot (new, assays: four-parameter log-logistic fits with ED50)
+- Standard Curve (new, assays: calibration with samples read off it and recovery)
+- Plate Heatmap (new, assays: a microplate's readings with its layout)
 
 ## License
 
