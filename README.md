@@ -148,7 +148,11 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/recovery-plot-dark.webp"><img src="docs/components/recovery-plot-light.webp" alt="Recovery Plot: 40 designs of p53" width="100%"></picture><br><sub>Recovery Plot: 40 designs of p53</sub></td>
-<td width="50%"></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/antibody-map-dark.webp"><img src="docs/components/antibody-map-light.webp" alt="Antibody Map: trastuzumab's CDRs" width="100%"></picture><br><sub>Antibody Map: trastuzumab's CDRs</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/interface-map-dark.webp"><img src="docs/components/interface-map-light.webp" alt="Interface Map: trastuzumab on HER2" width="100%"></picture><br><sub>Interface Map: trastuzumab on HER2</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/surface-track-dark.webp"><img src="docs/components/surface-track-light.webp" alt="Surface Track: area buried by HER2" width="100%"></picture><br><sub>Surface Track: area buried by HER2</sub></td>
 </tr>
 </table>
 
@@ -368,6 +372,9 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Distance Map (new, protein design: alpha-carbon distances, two structures or their difference, contacts kept)
 - Design Profile (new, protein design: ProteinMPNN probabilities by position against the native)
 - Recovery Plot (new, protein design: native recovery by position and burial)
+- Antibody Map (new, antibodies: CDRs, paratope contacts, sequence liabilities)
+- Interface Map (new, binders: residue contacts between a binder and its target)
+- Surface Track (new, binders: buried area per residue against CDRs or domains)
 
 ## License
 
