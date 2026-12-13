@@ -1,0 +1,5 @@
+// Real: chain A of six small single-domain proteins from RCSB (1UBQ, 2GB1, 1TEN, 1LYZ, 1MBN, 4AKE). A contact is a pair of
+// residues at least 3 apart in the sequence with any heavy atoms within 6 Å; relative contact order is the mean
+// sequence separation of the contacts divided by the chain length. Counts are in 20 bins of separation / length.
+
+export const PROTEINS: [id: string, name: string, length: number, contacts: number, rco: number, bins: number[]][] = [["1UBQ","Ubiquitin",76,279,0.291,[28,66,26,21,11,10,16,23,17,10,9,3,0,1,2,9,27,0,0,0]],["2GB1","Protein G B1 domain",56,204,0.304,[0,63,17,21,13,16,14,6,5,7,6,2,0,1,0,2,19,12,0,0]],["1TEN","Tenascin FN3 domain",89,338,0.328,[34,32,36,27,36,23,20,16,22,17,20,9,0,2,1,10,9,24,0,0]],["1LYZ","Hen lysozyme",129,590,0.204,[240,83,65,30,16,26,15,6,3,0,2,23,27,16,8,5,1,4,19,1]],["1MBN","Myoglobin",153,673,0.168,[399,37,18,14,20,21,21,40,18,16,15,6,6,6,5,14,11,6,0,0]],["4AKE","Adenylate kinase",214,891,0.167,[464,71,57,27,31,28,7,46,62,47,11,0,0,0,4,6,4,20,3,3]]]

@@ -169,6 +169,13 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/guide-plot-dark.webp"><img src="docs/components/guide-plot-light.webp" alt="Guide Plot: four guides a gene" width="100%"></picture><br><sub>Guide Plot: four guides a gene</sub></td>
 </tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/structure-strip-dark.webp"><img src="docs/components/structure-strip-light.webp" alt="Structure Strip: adenylate kinase" width="100%"></picture><br><sub>Structure Strip: adenylate kinase</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/motion-plot-dark.webp"><img src="docs/components/motion-plot-light.webp" alt="Motion Plot: adenylate kinase open and closed" width="100%"></picture><br><sub>Motion Plot: adenylate kinase open and closed</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/contact-order-plot-dark.webp"><img src="docs/components/contact-order-plot-light.webp" alt="Contact Order Plot: six small proteins" width="100%"></picture><br><sub>Contact Order Plot: six small proteins</sub></td>
+</tr>
 </table>
 
 ### Interface
@@ -397,6 +404,9 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Screen Rank Plot (new, CRISPR screens: every gene ranked by fold change with the hits named)
 - Screen Scatter (new, CRISPR screens: selection score in two conditions with the diagonal)
 - Guide Plot (new, CRISPR screens: the guides behind each gene on one axis)
+- Structure Strip (new, structure: sequence with its secondary structure beneath)
+- Motion Plot (new, structure: per-residue displacement between two forms, with B-factors)
+- Contact Order Plot (new, structure: contact separation and relative contact order per protein)
 
 ## License
 
