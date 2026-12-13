@@ -80,6 +80,10 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/sample-qc-dark.webp"><img src="docs/components/sample-qc-light.webp" alt="Sample QC: twelve RNA-seq libraries against their thresholds" width="100%"></picture><br><sub>Sample QC: twelve RNA-seq libraries against their thresholds</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/manhattan-plot-dark.webp"><img src="docs/components/manhattan-plot-light.webp" alt="Manhattan Plot: a type 2 diabetes GWAS, loci named" width="100%"></picture><br><sub>Manhattan Plot: a type 2 diabetes GWAS, loci named</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/qq-plot-dark.webp"><img src="docs/components/qq-plot-light.webp" alt="QQ Plot: before and after correcting for ancestry" width="100%"></picture><br><sub>QQ Plot: before and after correcting for ancestry</sub></td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -266,6 +270,8 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - GSEA Plot (new, biology: a gene set enrichment as three panels over one ranked list, the running score with its peak named, the set's genes as a barcode with the leading edge in color, the ranking metric beneath, a focus line through all three, and enrichmentScore to compute it)
 - Upset Plot (new, biology: how several sets overlap, a pill bar per exclusive intersection over a matrix of joined dots, set sizes growing to the left, sorting by size or degree, and focus on an intersection or a set)
 - Sample QC (new, biology: a run's quality metrics as a sortable table of pill bars on each metric's scale, warn and fail thresholds as ticks, values past them in amber or red and said in words, and each sample marked by its worst metric)
+- Manhattan Plot (new, biology: a GWAS along the genome on a canvas, chromosomes in two tones on alternating bands sized to GRCh38, genome-wide and suggestive lines, each locus past the line named once at its lead variant, and focus on a variant)
+- QQ Plot (new, biology: observed against expected p-values thinned to what can be seen, the 95% band of the expected order statistics, the genomic inflation factor beside each series, and several series on one plot)
 
 ## License
 
