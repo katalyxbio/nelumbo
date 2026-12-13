@@ -85,6 +85,7 @@ export default function SashimiPlotPage() {
             ["samples", "SashimiSample[]", "", "id, name, group, color, coverage (runs: start, end, value), junctions (intron start, end, count). 1-based, inclusive."],
             ["transcripts", "GeneModelTranscript[]", "", "The gene model under the tracks, on the same scale."],
             ["introns", '"scaled" | "compressed"', '"scaled"', "Compressed shrinks introns in the tracks and the model alike."],
+            ["intronShare", "number", "0.14", "With compressed introns, the most an intron takes, as a share of all exons' length."],
             ["minCount", "number", "1", "Junctions with fewer reads are hidden."],
             ["scale", '"shared" | "own"', '"shared"', "One depth for every track, or each its own."],
             ["trackHeight", "number", "64", "The coverage's height in px."],
