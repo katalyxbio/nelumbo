@@ -2769,6 +2769,54 @@
       ]
     },
     {
+      "name": "antibody-map",
+      "type": "registry:ui",
+      "title": "Antibody Map",
+      "description": "An antibody's variable domains along their sequence: a cell per residue as strong as its exposure, CDRs in the chain's color and named, residues that touch the target ringed, and sequence liabilities (deamidation, isomerisation, oxidation, glycosylation, unpaired cysteine) marked and named in the CDRs; residues named under the pointer or keyboard. findLiabilities, cdrLengths.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/antibody-map.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "interface-map",
+      "type": "registry:ui",
+      "title": "Interface Map",
+      "description": "The contacts between a binder and its target residue by residue: the binder's residues in groups down the side, the target's across the top, a rounded cell for each touching pair, the lit row and column showing what else each touches, and chips with counts and the busiest residues. contactPairs.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/interface-map.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "surface-track",
+      "type": "registry:ui",
+      "title": "Surface Track",
+      "description": "A per-residue value along chains with their regions beneath: rounded bars on a shared scale, bars inside the CDRs or named regions in the chain's color and the rest pale, region pills, and chips with each chain's total and share inside the regions; residues named under the pointer or keyboard.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/surface-track.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
