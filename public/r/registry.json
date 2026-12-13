@@ -2513,6 +2513,150 @@
       ]
     },
     {
+      "name": "volcano-plot",
+      "type": "registry:ui",
+      "title": "Volcano Plot",
+      "description": "A differential expression result with fold change across and −log10 p up on a canvas: genes past both thresholds up in red and down in blue, dotted threshold lines, genes past the top as edge triangles, the most significant named in non-overlapping pills; genes ringed under the pointer or keyboard. volcanoCall.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/volcano-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "oncoprint",
+      "type": "registry:ui",
+      "title": "Oncoprint",
+      "description": "Genes by samples as rounded tiles: copy-number changes fill a tile, mutations sit inside it by type, samples sorted so exclusive genes form a staircase, with frequencies, per-gene bars by type, per-sample counts and clinical tracks; rows and columns lit under the pointer or keyboard. oncoprintOrder.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/oncoprint.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "lollipop-plot",
+      "type": "registry:ui",
+      "title": "Lollipop Plot",
+      "description": "Mutations along a protein: rounded domains on a backbone, a lollipop per residue as tall as its samples and coloured by the commonest change, hotspots named in pills, and an optional mirrored second cohort; residues named under the pointer or keyboard. byResidue.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/lollipop-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "signature-plot",
+      "type": "registry:ui",
+      "title": "Signature Plot",
+      "description": "A mutational spectrum in the 96 SBS contexts: six substitution groups in their hues under pills, rounded bars, contexts written beneath when there is room, and an optional mirrored comparison with its cosine similarity; contexts and groups lit under the pointer or keyboard. SBS96, contextOf, spectrumFromCounts, cosineSimilarity.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/signature-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "trajectory-plot",
+      "type": "registry:ui",
+      "title": "Trajectory Plot",
+      "description": "Cells on an embedding coloured by pseudotime or group, lineages as smooth curves with a shared neutral trunk, arrowheads, branch rings and name pills; plus PseudotimePlot, a gene against pseudotime with a smoothed trend per lineage. smoothTrend.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/trajectory-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "composition-plot",
+      "type": "registry:ui",
+      "title": "Composition Plot",
+      "description": "Stacked pill bars of categories (cell types) per sample, grouped by condition, as shares or counts; a category lit across every sample from the pointer, the legend or the keyboard, with each group's mean share. compositionFromCells.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/composition-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gene-body-coverage",
+      "type": "registry:ui",
+      "title": "Gene Body Coverage",
+      "description": "Read coverage from the 5′ to the 3′ end of genes: a smooth line per sample and a shaded strip per sample, with each sample's 3′/5′ ratio; samples lit under the pointer or keyboard. threePrimeBias.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/gene-body-coverage.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fish-plot",
+      "type": "registry:ui",
+      "title": "Fish Plot",
+      "description": "Clonal evolution over sampling times: each clone a smooth band as tall as its cell fraction, nested inside its parent, growing from and narrowing to points; clones lit with their fractions under the pointer or keyboard. checkClones.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/fish-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "synteny-plot",
+      "type": "registry:ui",
+      "title": "Synteny Plot",
+      "description": "Two genomes through their shared blocks, as ribbons between two rows of rounded chromosomes or as a dot plot, inverted blocks in their own colour; blocks and chromosomes lit under the pointer or keyboard.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/synteny-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
