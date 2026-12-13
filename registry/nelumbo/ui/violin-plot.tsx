@@ -287,7 +287,7 @@ function rng(seed: number) {
   }
 }
 
-const AXIS_W = 44
+const AXIS_W = 48
 
 function ViolinPlot({
   groups: input,
@@ -384,15 +384,13 @@ function ViolinPlot({
   // ---- layout
   const maxCount = Math.max(...items.map((i) => i.stats.n), 1)
   const showPoints = pointsProp ?? items.every((i) => i.stats.n <= 60)
-  const iw = Math.max(1, width - AXIS_W - 4)
-  const band = iw / Math.max(1, names.length)
+  const band0 = Math.max(1, width - AXIS_W - 2) / Math.max(1, names.length)
   const slots = halves || !hasSeries ? 1 : seriesNames.length
-  const sub = band / slots
   // a name too wide for its band goes on two lines, split where the longer line is shortest;
   // tilted only when even that does not fit
   const textW = (t: string) => t.length * 6.4
   const lines = names.map((n) => {
-    if (textW(n) <= band - 8) return [n]
+    if (textW(n) <= band0 - 8) return [n]
     const words = n.split(" ")
     let best: string[] = [n]
     let bw = Infinity
@@ -407,8 +405,13 @@ function ViolinPlot({
     return best
   })
   const labelW = Math.max(...names.map(textW))
-  const tilt = lines.some((l) => Math.max(...l.map(textW)) > band - 8)
+  const tilt = lines.some((l) => Math.max(...l.map(textW)) > band0 - 8)
   const twoLines = !tilt && lines.some((l) => l.length > 1)
+  // tilted names run left from their group: the first ones get room so none is cut off
+  const X0 = 2 + (tilt ? Math.max(0, ...names.map((n, gi) => Math.min(120, textW(n) * 0.77) - (gi + 0.5) * band0 + 4)) : 0)
+  const iw = Math.max(1, width - AXIS_W - X0)
+  const band = iw / Math.max(1, names.length)
+  const sub = band / slots
   const bottom = (tilt ? Math.min(90, labelW * 0.6 + 14) : twoLines ? 38 : 22) + (counts && !tilt ? 16 : 0) + 6
 
   // brackets stack above the data, each on the lowest level free across its span
@@ -428,7 +431,7 @@ function ViolinPlot({
       .filter((c): c is NonNullable<typeof c> => c != null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [comparisons, names.join("|")])
-  const top = 12 + (placedBrackets.length ? (Math.max(...placedBrackets.map((b) => b.level)) + 1) * 26 : 0)
+  const top = (valueLabel ? 30 : 12) + (placedBrackets.length ? (Math.max(...placedBrackets.map((b) => b.level)) + 1) * 26 : 0)
   const total = top + height + bottom
 
   const y = React.useCallback((v: number) => top + height - ((v - v0) / (v1 - v0 || 1)) * height, [top, height, v0, v1])
@@ -437,7 +440,7 @@ function ViolinPlot({
   const slotOf = (it: Item) => {
     const gi = names.indexOf(it.group)
     const si = halves || !hasSeries ? 0 : seriesNames.indexOf(it.series ?? "")
-    return AXIS_W + gi * band + si * sub + sub / 2
+    return X0 + gi * band + si * sub + sub / 2
   }
   const halfMax = Math.max(4, Math.min(sub * (halves ? 0.44 : 0.4), 54))
   const dmaxAll = Math.max(...items.map((i) => Math.max(...i.density.y)), 1e-12)
@@ -481,11 +484,11 @@ function ViolinPlot({
   const at = (ev: React.PointerEvent) => {
     const b = wrap.current!.getBoundingClientRect()
     const px = ev.clientX - b.left
-    const gi = Math.floor((px - AXIS_W) / band)
+    const gi = Math.floor((px - X0) / band)
     if (gi < 0 || gi >= names.length) return null
     const name = names[gi]
     if (!hasSeries) return name
-    const series = halves ? seriesNames[px - (AXIS_W + gi * band + band / 2) < 0 ? 0 : 1] : seriesNames[Math.min(slots - 1, Math.floor((px - AXIS_W - gi * band) / sub))]
+    const series = halves ? seriesNames[px - (X0 + gi * band + band / 2) < 0 ? 0 : 1] : seriesNames[Math.min(slots - 1, Math.floor((px - X0 - gi * band) / sub))]
     const k = `${name}|${series}`
     return keys.includes(k) ? k : null
   }
@@ -562,124 +565,115 @@ function ViolinPlot({
       >
         {width > 0 && (
           <svg width={width} height={total} aria-hidden className="absolute inset-0 overflow-visible">
-            {/* value axis: dotted rules and their values */}
+            {/* value axis on the right, as the chart family has it: values only, no rules */}
             {ticks.map((t) => (
-              <g key={t}>
-                <line x1={AXIS_W} x2={width - 2} y1={y(t)} y2={y(t)} stroke="var(--outline-variant)" strokeWidth={1.5} strokeDasharray="0 5" strokeLinecap="round" />
-                <text x={AXIS_W - 10} y={y(t)} dy="0.35em" textAnchor="end" className="fill-muted-foreground text-[0.75rem] font-[520] tracking-[0.02em] tabular-nums">
-                  {format(t)}
-                </text>
-              </g>
+              <text key={t} x={width - AXIS_W + 14} y={y(t)} dy="0.35em" className="fill-muted-foreground text-[0.75rem] font-[520] tracking-[0.02em] tabular-nums">
+                {format(t)}
+              </text>
             ))}
             {valueLabel && (
-              <text x={2} y={top + height / 2} transform={`rotate(-90 2 ${top + height / 2})`} dy="0.8em" textAnchor="middle" className="fill-muted-foreground text-[0.6875rem]">
+              <text x={2} y={12} className="fill-muted-foreground text-[0.75rem] font-[520]">
                 {valueLabel}
               </text>
             )}
-
-            {/* the lit group's band, under everything */}
-            {active != null &&
-              hoverSeries == null &&
-              (() => {
-                const it = items.find((i) => i.key === active)
-                if (!it) return null
-                const cx = slotOf(it)
-                const w = halves ? band : sub
-                return <rect x={cx - w / 2 + 3} y={top - 6} width={w - 6} height={height + 12} rx={14} fill="var(--surface-container)" />
-              })()}
 
             {items.map((it) => {
               const on = isOn(it)
               const dimmed = anyFocus && !on
               const c = it.color
-              const stroke = dimmed ? `color-mix(in oklab, ${c} 30%, var(--background))` : c
-              const fill = dimmed ? `color-mix(in oklab, ${c} 10%, var(--background))` : `color-mix(in oklab, ${c} 34%, var(--background))`
+              // full color, and the tone of a pushed-back bar when another group is in focus
+              const solid = dimmed ? `color-mix(in oklab, ${c} 24%, var(--background))` : c
+              const tonal = dimmed ? `color-mix(in oklab, ${c} 12%, var(--background))` : `color-mix(in oklab, ${c} 30%, var(--background))`
               const cx = slotOf(it)
               const side = halves ? (seriesNames.indexOf(it.series!) === 0 ? -1 : 1) : 0
               const s = it.stats
               const k = widthOf(it)
               const violin = kind !== "box" && it.density.x.length > 1
-              // the outline: one side down from the top, the other back up (a half for split)
+              const pts = jitter.get(it.key)
+              // the shape is solid, as a bar is; tonal when a box or the values are drawn on it
+              const shapeFill = kind === "both" || pts ? tonal : solid
+              // split halves are parted by a surface gap, as stacked segments are
+              const gap = side === 0 ? 0 : 1.5
               let d = ""
               if (violin) {
-                const right: [number, number][] = it.density.x.map((v, i) => [cx + (side === -1 ? -1 : 1) * it.density.y[i] * k, y(v)] as [number, number]).reverse()
+                const sx = side === -1 ? -1 : 1
+                const right = it.density.x.map((v, i) => [cx + sx * (gap + it.density.y[i] * k), y(v)] as [number, number]).reverse()
                 if (side === 0) {
-                  const left: [number, number][] = [...right].reverse().map(([px, py]) => [2 * cx - px, py] as [number, number])
+                  const left = [...right].reverse().map(([px, py]) => [2 * cx - px, py] as [number, number])
                   d = smooth(right) + smooth(left, false) + "Z"
-                } else d = smooth(right) + `L${cx},${y(s.min)}L${cx},${y(s.max)}Z`
+                } else d = smooth(right) + `L${cx + sx * gap},${y(it.density.x[0])}L${cx + sx * gap},${y(it.density.x[it.density.x.length - 1])}Z`
               }
-              const boxW = kind === "box" ? Math.min(halfMax * 1.3, 44) : kind === "both" ? Math.max(8, Math.min(18, halfMax * 0.36)) : 7
-              const bx = side === 0 ? cx - boxW / 2 : side === -1 ? cx - boxW - 3 : cx + 3
+              const boxW = kind === "box" ? Math.max(12, Math.min(halfMax * 0.75, 26)) : kind === "both" ? Math.max(10, Math.min(16, halfMax * 0.34)) : 8
+              const bx = side === 0 ? cx - boxW / 2 : side === -1 ? cx - boxW - 5 : cx + 5
               const mid = bx + boxW / 2
-              const pts = jitter.get(it.key)
+              // a box is a bar's width, so its round ends read as a pill and not a disc
+              const bh = Math.max(kind === "violin" ? boxW : 8, y(s.q1) - y(s.q3))
+              const by = (y(s.q1) + y(s.q3)) / 2 - bh / 2
+              // what sits on a solid shape is in the surface color, on a tonal one in the group's
+              const onShape = shapeFill === solid && kind === "violin" ? "var(--background)" : solid
               return (
-                <g key={it.key} style={{ transition: "opacity 160ms" }}>
-                  {violin && <path d={d} fill={fill} stroke={stroke} strokeWidth={2} strokeLinejoin="round" />}
+                <g key={it.key}>
+                  {violin && <path d={d} fill={shapeFill} />}
                   {kind !== "box" && it.density.x.length < 2 && s.n > 0 && (
-                    <line x1={cx - halfMax / 2} x2={cx + halfMax / 2} y1={y(s.median)} y2={y(s.median)} stroke={stroke} strokeWidth={3} strokeLinecap="round" />
+                    <line x1={cx - halfMax / 2} x2={cx + halfMax / 2} y1={y(s.median)} y2={y(s.median)} stroke={solid} strokeWidth={4} strokeLinecap="round" />
                   )}
 
-                  {/* points, inside the shape */}
-                  {pts?.map(([r, v], i) => {
-                    const room = kind === "box" ? boxW * 0.42 : Math.max(1.5, halfAt(it, v) * 0.82 - 2)
-                    const off = side === 0 ? (r - 0.5) * 2 * room : side * (2 + r * Math.max(0, room - 2))
-                    return <circle key={i} cx={cx + off} cy={y(v)} r={s.n > 150 ? 1.6 : 2.6} fill={dimmed ? stroke : c} fillOpacity={kind === "box" ? 0.55 : 0.75} />
-                  })}
-
-                  {kind === "violin" && s.n > 0 && (
-                    <>
-                      {/* whiskers, the middle half as a slim pill, the median as a dot in it */}
-                      <line x1={mid} x2={mid} y1={y(s.lo)} y2={y(s.hi)} stroke={dimmed ? stroke : "var(--foreground)"} strokeOpacity={dimmed ? 1 : 0.55} strokeWidth={1.5} strokeLinecap="round" />
-                      <rect x={bx} y={y(s.q3)} width={boxW} height={Math.max(boxW, y(s.q1) - y(s.q3))} rx={boxW / 2} fill={dimmed ? stroke : "var(--foreground)"} fillOpacity={dimmed ? 1 : 0.8} transform={y(s.q1) - y(s.q3) < boxW ? `translate(0 ${-(boxW - (y(s.q1) - y(s.q3))) / 2})` : undefined} />
-                      <circle cx={mid} cy={y(s.median)} r={2.2} fill="var(--background)" />
-                    </>
-                  )}
-
+                  {/* box: a pill from the first to the third quartile, whiskers as round lines */}
                   {kind !== "violin" && s.n > 0 && (
                     <>
-                      <g stroke={stroke} strokeWidth={2} strokeLinecap="round">
-                        <line x1={mid} x2={mid} y1={y(s.hi)} y2={y(s.q3)} />
-                        <line x1={mid} x2={mid} y1={y(s.q1)} y2={y(s.lo)} />
-                        {kind === "box" && (
-                          <>
-                            <line x1={mid - boxW * 0.22} x2={mid + boxW * 0.22} y1={y(s.hi)} y2={y(s.hi)} />
-                            <line x1={mid - boxW * 0.22} x2={mid + boxW * 0.22} y1={y(s.lo)} y2={y(s.lo)} />
-                          </>
-                        )}
+                      <g stroke={pts && kind === "box" ? tonal : solid} strokeWidth={2.5} strokeLinecap="round">
+                        <line x1={mid} x2={mid} y1={y(s.hi)} y2={by} />
+                        <line x1={mid} x2={mid} y1={by + bh} y2={y(s.lo)} />
                       </g>
-                      <rect
-                        x={bx}
-                        y={y(s.q3)}
-                        width={boxW}
-                        height={Math.max(2, y(s.q1) - y(s.q3))}
-                        rx={Math.min(8, boxW / 2, (y(s.q1) - y(s.q3)) / 2)}
-                        fill={kind === "box" ? fill : dimmed ? stroke : `color-mix(in oklab, ${c} 55%, var(--background))`}
-                        stroke={stroke}
-                        strokeWidth={2}
+                      <rect x={bx} y={by} width={boxW} height={bh} rx={Math.min(boxW / 2, bh / 2)} fill={kind === "box" && pts ? tonal : solid} />
+                      <line
+                        x1={bx + Math.min(6, boxW / 4)}
+                        x2={bx + boxW - Math.min(6, boxW / 4)}
+                        y1={y(s.median)}
+                        y2={y(s.median)}
+                        stroke={kind === "box" && pts ? solid : "var(--background)"}
+                        strokeWidth={3}
+                        strokeLinecap="round"
                       />
-                      <line x1={bx + 3} x2={bx + boxW - 3} y1={y(s.median)} y2={y(s.median)} stroke={dimmed ? stroke : "var(--foreground)"} strokeWidth={3} strokeLinecap="round" />
-                      {/* beyond the whiskers, when the values are not drawn already */}
                       {kind === "box" &&
                         !pts &&
                         it.values
                           .filter((v) => v < s.lo || v > s.hi)
                           .slice(0, 200)
-                          .map((v, i) => <circle key={i} cx={mid} cy={y(v)} r={2.5} fill="none" stroke={stroke} strokeWidth={1.5} />)}
+                          .map((v, i) => <circle key={i} cx={mid} cy={y(v)} r={2.75} fill={tonal} />)}
+                    </>
+                  )}
+
+                  {/* the values, inside the shape */}
+                  {pts?.map(([r, v], i) => {
+                    const room = kind === "box" ? boxW * 0.6 : Math.max(1.5, halfAt(it, v) * 0.82 - 2)
+                    const off = side === 0 ? (r - 0.5) * 2 * room : side * (gap + 2 + r * Math.max(0, room - 2))
+                    return <circle key={i} cx={cx + off} cy={y(v)} r={s.n > 150 ? 1.7 : 3} fill={solid} />
+                  })}
+
+                  {kind === "violin" && s.n > 0 && (
+                    <>
+                      {/* whiskers, the middle half as a slim pill, the median as a dot in it */}
+                      <line x1={mid} x2={mid} y1={y(s.lo)} y2={y(s.hi)} stroke={onShape} strokeOpacity={onShape === solid ? 1 : 0.55} strokeWidth={2} strokeLinecap="round" />
+                      <rect x={bx} y={by} width={boxW} height={bh} rx={boxW / 2} fill={onShape} />
+                      <circle cx={mid} cy={y(s.median)} r={2.25} fill={onShape === solid ? "var(--background)" : solid} />
                     </>
                   )}
                 </g>
               )
             })}
-
             {/* brackets between groups, labels above them */}
             {placedBrackets.map((b) => {
-              const x1 = AXIS_W + b.i * band + band / 2
-              const x2 = AXIS_W + b.j * band + band / 2
-              const yy = top - 4 - b.level * 26
+              const x1 = X0 + b.i * band + band / 2
+              const x2 = X0 + b.j * band + band / 2
+              const yy = top - 10 - b.level * 26
+              const w = b.label.length * 6.2 + 14
               return (
                 <g key={`${b.from}-${b.to}`}>
-                  <path d={`M${x1},${yy + 6}V${yy}H${x2}V${yy + 6}`} fill="none" stroke="var(--muted-foreground)" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-                  <text x={(x1 + x2) / 2} y={yy - 5} textAnchor="middle" className="fill-foreground text-[0.6875rem] font-[560] tabular-nums">
+                  <path d={`M${x1},${yy + 7}V${yy + 3}Q${x1},${yy} ${x1 + 3},${yy}H${x2 - 3}Q${x2},${yy} ${x2},${yy + 3}V${yy + 7}`} fill="none" stroke="var(--outline)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+                  {/* the label as a tonal pill on the bracket */}
+                  <rect x={(x1 + x2) / 2 - w / 2} y={yy - 9} width={w} height={18} rx={9} fill="var(--surface-container-high)" />
+                  <text x={(x1 + x2) / 2} y={yy} dy="0.35em" textAnchor="middle" className="fill-foreground text-[0.6875rem] font-[600] tabular-nums">
                     {b.label}
                   </text>
                 </g>
@@ -696,10 +690,10 @@ function ViolinPlot({
                 const w = text.length * 6.4 + 16
                 const cx = slotOf(it)
                 const side = halves ? (seriesNames.indexOf(it.series!) === 0 ? -1 : 1) : 1
-                const reach = kind === "box" ? Math.min(halfMax * 1.3, 44) / 2 : halves ? halfMax : Math.max(halfAt(it, it.stats.median), 8)
+                const reach = kind === "box" ? Math.max(12, Math.min(halfMax * 0.75, 26)) / 2 + (jitter.size ? 6 : 0) : halves ? halfMax : Math.max(halfAt(it, it.stats.median), 8)
                 let x0 = side === 1 ? cx + reach + 8 : cx - reach - 8 - w
-                if (x0 + w > width - 2) x0 = cx - reach - 8 - w
-                if (x0 < AXIS_W) x0 = cx + reach + 8
+                if (x0 + w > width - AXIS_W) x0 = cx - reach - 8 - w
+                if (x0 < X0) x0 = cx + reach + 8
                 const yy = Math.max(top + 11, Math.min(top + height - 11, y(it.stats.median)))
                 return (
                   <g>
@@ -713,7 +707,7 @@ function ViolinPlot({
 
             {/* group names, and n under each */}
             {names.map((n, gi) => {
-              const x = AXIS_W + gi * band + band / 2
+              const x = X0 + gi * band + band / 2
               const lit = active == null || active === n || active.startsWith(`${n}|`)
               const its = items.filter((i) => i.group === n)
               const yy = top + height + 18

@@ -15,7 +15,7 @@ export default function ViolinPlotPage() {
     <>
       <PageHeader eyebrow="Component 93" title="Violin Plot">
         A value&apos;s distribution in each group, the way expression is compared across cell types or conditions:
-        smooth violins with the middle half and median inside, or boxes with whiskers, replicates as jittered points,
+        solid violins with the middle half and median inside, or boxes with whiskers, replicates as jittered points,
         two conditions side by side or as the halves of one violin, brackets with p-values, and focus on a group.
       </PageHeader>
 
