@@ -76,6 +76,10 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/gsea-plot-dark.webp"><img src="docs/components/gsea-plot-light.webp" alt="GSEA Plot: the hypoxia hallmark along a ranked list" width="100%"></picture><br><sub>GSEA Plot: the hypoxia hallmark along a ranked list</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/upset-plot-dark.webp"><img src="docs/components/upset-plot-light.webp" alt="Upset Plot: the genes five methods call" width="100%"></picture><br><sub>Upset Plot: the genes five methods call</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/sample-qc-dark.webp"><img src="docs/components/sample-qc-light.webp" alt="Sample QC: twelve RNA-seq libraries against their thresholds" width="100%"></picture><br><sub>Sample QC: twelve RNA-seq libraries against their thresholds</sub></td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -260,6 +264,8 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Dot Plot (new, biology: marker genes across cell types, each dot sized by the share of cells expressing and colored by mean expression, scaled per gene or shared, rows on pale tracks, gene sets named over the columns, and focus on a dot)
 - MA Plot (new, biology: a differential expression result on a canvas, fold change against mean expression on a log axis, significant genes up and down in color with the most significant on top and named in pills that never overlap, thresholds, genes past the axis as edge triangles, and focus on a gene)
 - GSEA Plot (new, biology: a gene set enrichment as three panels over one ranked list, the running score with its peak named, the set's genes as a barcode with the leading edge in color, the ranking metric beneath, a focus line through all three, and enrichmentScore to compute it)
+- Upset Plot (new, biology: how several sets overlap, a pill bar per exclusive intersection over a matrix of joined dots, set sizes growing to the left, sorting by size or degree, and focus on an intersection or a set)
+- Sample QC (new, biology: a run's quality metrics as a sortable table of pill bars on each metric's scale, warn and fail thresholds as ticks, values past them in amber or red and said in words, and each sample marked by its worst metric)
 
 ## License
 

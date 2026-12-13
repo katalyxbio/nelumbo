@@ -2193,6 +2193,38 @@
       ]
     },
     {
+      "name": "upset-plot",
+      "type": "registry:ui",
+      "title": "Upset Plot",
+      "description": "How several sets overlap, past where a Venn diagram is readable: a pill bar per exclusive intersection with its count, a matrix of dots joined by a line under each, pale dots for the sets it leaves out, set sizes as pill bars growing to the left on pale row tracks; columns sorted by size or by degree with a limit and a minimum; pointing at a column names its count and share, pointing at a set lights every column that includes it, and keyboard focus walks the columns. upsetIntersections.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/upset-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sample-qc",
+      "type": "registry:ui",
+      "title": "Sample QC",
+      "description": "Quality metrics for every sample of a sequencing run in one table: each value a pill bar on a pale track on its column's own scale beside its number, warn and fail thresholds (floors or ceilings) as ticks, values past them in amber or red and said in words, each sample marked by its worst metric with a colored group dot, a summary of counts, and headers that sort by a metric or by status; a real table for screen readers. qcStatus.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/sample-qc.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
