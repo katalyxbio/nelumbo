@@ -145,6 +145,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { href: "/components/trajectory-plot", label: "Trajectory Plot", isNew: true },
       { href: "/components/composition-plot", label: "Composition Plot", isNew: true },
       { href: "/components/gene-body-coverage", label: "Gene Body Coverage", isNew: true },
+      { href: "/components/fish-plot", label: "Fish Plot", isNew: true },
       { href: "/components/protein-domains", label: "Protein Domains", isNew: true },
       { href: "/components/plasmid-map", label: "Plasmid Map", isNew: true },
       { href: "/components/sequence-alignment", label: "Sequence Alignment", isNew: true },
