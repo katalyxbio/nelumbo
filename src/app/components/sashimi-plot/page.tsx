@@ -89,6 +89,7 @@ export default function SashimiPlotPage() {
             ["minCount", "number", "1", "Junctions with fewer reads are hidden."],
             ["scale", '"shared" | "own"', '"shared"', "One depth for every track, or each its own."],
             ["trackHeight", "number", "64", "The coverage's height in px."],
+            ["smooth", "boolean", "true", "Coverage as a curve, a few pixels of smoothing; false draws it base by base."],
             ["counts", "boolean", "true", "Read counts on pills at the top of each arc."],
             ["ruler / exonNumbers", "boolean, boolean", "false, true", "Coordinates along the top (scaled only); numbers on the gene model."],
             ["region", "{ start, end }", "the transcripts' span", "The stretch shown."],

@@ -161,6 +161,8 @@ type SashimiPlotProps = Omit<React.ComponentProps<"div">, "children"> & {
   scale?: "shared" | "own"
   /** The coverage's height in px. Default 64. */
   trackHeight?: number
+  /** Coverage drawn as a curve, a few pixels of smoothing. Default true; false draws it base by base, as steps. */
+  smooth?: boolean
   /** Counts on pills at the top of each arc. Default true. */
   counts?: boolean
   /** Genomic coordinates along the top. Only with scaled introns. */
@@ -187,6 +189,7 @@ function SashimiPlot({
   scale = "shared",
   trackHeight = 64,
   counts = true,
+  smooth = true,
   ruler = false,
   exonNumbers = true,
   selectable = false,
@@ -276,9 +279,24 @@ function SashimiPlot({
         const c1 = Math.min(col.length - 1, Math.max(c0, Math.ceil(b) - 1))
         for (let c = c0; c <= c1; c++) if (r.value > col[c]) col[c] = r.value
       }
-      return col
+      if (!smooth) return col
+      // a gaussian over a few pixels, so the coverage reads as a curve rather than as levels
+      const k = [0.05, 0.12, 0.2, 0.26, 0.2, 0.12, 0.05]
+      const out = new Float32Array(col.length)
+      for (let c = 0; c < col.length; c++) {
+        let v = 0
+        let n = 0
+        for (let i = 0; i < k.length; i++) {
+          const at = c + i - 3
+          if (at < 0 || at >= col.length) continue
+          v += col[at] * k[i]
+          n += k[i]
+        }
+        out[c] = v / n
+      }
+      return out
     })
-  }, [samples, width, inner, lo, hi, x])
+  }, [samples, width, inner, lo, hi, x, smooth])
   const depthOf = (s: SashimiSample) => Math.max(0, ...s.coverage.filter((r) => r.end >= lo && r.start <= hi).map((r) => r.value))
   const sharedMax = Math.max(1, ...samples.map(depthOf))
   const maxOf = (si: number) => (scale === "own" ? Math.max(1, depthOf(samples[si])) : sharedMax)
@@ -315,7 +333,7 @@ function SashimiPlot({
         const x1 = x(Math.max(lo, j.start))
         const x2 = x(Math.min(hi, j.end) + 1)
         const span = Math.abs(x2 - x1)
-        const w = 1.5 + (inner < 560 ? 2.5 : 4.5) * Math.sqrt(j.count / maxCount)
+        const w = 1.25 + (inner < 560 ? 1.5 : 2.5) * Math.sqrt(j.count / maxCount)
         let y1: number, y2: number, apex: number
         if (down) {
           y1 = y2 = base + 1
@@ -558,15 +576,25 @@ function SashimiPlot({
               let line = ""
               if (col) {
                 const floor = m * 0.05
+                const yAt = (k: number) => base - (Math.min(m, col[Math.min(col.length - 1, k)]) / m) * trackHeight
+                // points every 2px, joined by quadratic curves through their midpoints
+                const step = smooth ? 2 : 1
+                const pts: [number, number, boolean][] = []
+                for (let k = 0; k <= col.length; k += step) pts.push([pad + Math.min(k, inner), yAt(k), col[Math.min(col.length - 1, k)] >= floor])
+                const seg = (a: [number, number, boolean], b: [number, number, boolean]) =>
+                  smooth ? `Q${a[0]},${a[1]} ${(a[0] + b[0]) / 2},${(a[1] + b[1]) / 2}` : `L${a[0]},${a[1]}L${b[0]},${a[1]}`
+                outline = `M${pts[0][0]},${pts[0][1]}`
                 let open = false
-                for (let k = 0; k < col.length; k++) {
-                  const y = base - (Math.min(m, col[k]) / m) * trackHeight
-                  outline += `${k ? "L" : "M"}${pad + k},${y}L${pad + k + 1},${y}`
-                  if (col[k] >= floor) {
-                    line += `${open ? "L" : "M"}${pad + k},${y}L${pad + k + 1},${y}`
+                for (let i = 0; i < pts.length - 1; i++) {
+                  outline += seg(pts[i], pts[i + 1])
+                  if (pts[i][2] && pts[i + 1][2]) {
+                    if (!open) line += `M${pts[i][0]},${pts[i][1]}`
+                    line += seg(pts[i], pts[i + 1])
                     open = true
                   } else open = false
                 }
+                const last = pts[pts.length - 1]
+                outline += `L${last[0]},${last[1]}`
               }
               const area = outline ? `${outline}L${pad + inner},${base}L${pad},${base}Z` : ""
               const name = rowTop(si) + NAME_H - 8
