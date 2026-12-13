@@ -96,6 +96,10 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/copy-number-plot-dark.webp"><img src="docs/components/copy-number-plot-light.webp" alt="Copy Number Plot: a tumour genome" width="100%"></picture><br><sub>Copy Number Plot: a tumour genome</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/circos-plot-dark.webp"><img src="docs/components/circos-plot-light.webp" alt="Circos Plot: copy number, mutations and structural variants" width="100%"></picture><br><sub>Circos Plot: copy number, mutations and structural variants</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/read-pileup-dark.webp"><img src="docs/components/read-pileup-light.webp" alt="Read Pileup: BRAF V600E" width="100%"></picture><br><sub>Read Pileup: BRAF V600E</sub></td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -290,6 +294,8 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Haplotype Grid (new, biology: a block's haplotypes as rounded tiles, identical ones merged with their frequency, or every haplotype with runs as bars, uniqueHaplotypes)
 - Frequency Spectrum (new, biology: the site frequency spectrum by series, binned on a log scale, against the neutral expectation, with Tajima's D)
 - Copy Number Plot (new, biology: log2 ratio and B-allele frequency along the genome, segments coloured by call, copy-neutral LOH, copy number for a purity)
+- Circos Plot (new, biology: chromosomes around a circle, tracks as rings, structural variants as links and ribbons by kind)
+- Read Pileup (new, biology: aligned reads stacked over the reference, coverage split by base at variants, mismatches, deletions, insertions and clips, parseSam)
 
 ## License
 

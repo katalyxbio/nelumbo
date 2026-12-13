@@ -2353,6 +2353,38 @@
       ]
     },
     {
+      "name": "circos-plot",
+      "type": "registry:ui",
+      "title": "Circos Plot",
+      "description": "A genome around a circle: chromosomes as thick rounded arcs in pale tones, named outside; tracks as rings inside them (signed bars in two colours, or points by value) on pale bands; links as curves through the middle between positions, or ribbons between spans, coloured by kind (translocation, inversion, deletion, …), bending near the rim when they join a chromosome to itself; the link under the pointer lit, the rest faded, both ends named, and keyboard focus that walks the links.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/circos-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "read-pileup",
+      "type": "registry:ui",
+      "title": "Read Pileup",
+      "description": "Aligned reads over a stretch of reference, as a genome browser stacks them: the reference's bases along the top, coverage as a soft area split by base in full colour where reads disagree and marked with a dot, reads as thin rounded bars packed into rows and tinted by strand, showing only what differs (mismatches by base colour or letter, deletions as a line, insertions as purple bars, faint soft clips); a position's column lit and its base counts named, keyboard focus by base or variant to variant. parseSam, pileupColumns.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/read-pileup.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
