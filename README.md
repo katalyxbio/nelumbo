@@ -64,7 +64,7 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/sashimi-plot-dark.webp"><img src="docs/components/sashimi-plot-light.webp" alt="Sashimi Plot: SMN2 exon 7 skipping across conditions" width="100%"></picture><br><sub>Sashimi Plot: SMN2 exon 7 skipping across conditions</sub></td>
-<td width="50%"></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/heatmap-dark.webp"><img src="docs/components/heatmap-light.webp" alt="Heatmap: hypoxia, proliferation and sex-linked genes, clustered and split" width="100%"></picture><br><sub>Heatmap: hypoxia, proliferation and sex-linked genes, clustered and split</sub></td>
 </tr>
 </table>
 
