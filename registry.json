@@ -3170,6 +3170,54 @@
       ]
     },
     {
+      "name": "cd-spectrum",
+      "type": "registry:ui",
+      "title": "CD Spectrum",
+      "description": "Far-UV circular dichroism spectra overlaid, the helix, sheet and disorder bands marked, each sample's secondary structure in its chip.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/cd-spectrum.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "thermal-shift",
+      "type": "registry:ui",
+      "title": "Thermal Shift",
+      "description": "A DSF run: fluorescence against temperature per condition, its derivative beneath, and each melting temperature and shift read off the peak.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/thermal-shift.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "saxs-plot",
+      "type": "registry:ui",
+      "title": "SAXS Plot",
+      "description": "Small-angle scattering in log, Guinier and dimensionless Kratky views, with Rg and I₀ from an automatic Guinier range.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/saxs-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
