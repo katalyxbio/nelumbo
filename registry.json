@@ -3493,6 +3493,56 @@
       ]
     },
     {
+      "name": "waterfall-plot",
+      "type": "registry:ui",
+      "title": "Waterfall Plot",
+      "description": "Each patient's best change in tumour size from baseline, sorted, coloured by response, with RECIST thresholds.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/waterfall-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spider-plot",
+      "type": "registry:ui",
+      "title": "Spider Plot",
+      "description": "Every patient's change in tumour size from baseline over time, one line each, coloured by response.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@nelumbo/waterfall-plot"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/spider-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "swimmer-plot",
+      "type": "registry:ui",
+      "title": "Swimmer Plot",
+      "description": "Each patient's time on study as a lane, with the stretch responding and events such as response and progression.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@nelumbo/waterfall-plot"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/swimmer-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
