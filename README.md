@@ -246,6 +246,14 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/swimmer-plot-dark.webp"><img src="docs/components/swimmer-plot-light.webp" alt="Swimmer Plot: the 30 followed longest" width="100%"></picture><br><sub>Swimmer Plot: the 30 followed longest</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/base-quality-plot-dark.webp"><img src="docs/components/base-quality-plot-light.webp" alt="Base Quality Plot: a 2 × 301 bp MiSeq run" width="100%"></picture><br><sub>Base Quality Plot: a 2 × 301 bp MiSeq run</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/gc-content-plot-dark.webp"><img src="docs/components/gc-content-plot-light.webp" alt="GC Content Plot: against the fitted curve" width="100%"></picture><br><sub>GC Content Plot: against the fitted curve</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/duplication-plot-dark.webp"><img src="docs/components/duplication-plot-light.webp" alt="Duplication Plot: one adapter jackpot" width="100%"></picture><br><sub>Duplication Plot: one adapter jackpot</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/coverage-plot-dark.webp"><img src="docs/components/coverage-plot-light.webp" alt="Coverage Plot: a K-12 strain on MG1655" width="100%"></picture><br><sub>Coverage Plot: a K-12 strain on MG1655</sub></td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -514,6 +522,10 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Waterfall Plot (new, clinical oncology: each patient's best change in tumour size, sorted and coloured by response, with RECIST thresholds)
 - Spider Plot (new, clinical oncology: every patient's change from baseline over time, one line each)
 - Swimmer Plot (new, clinical oncology: time on study per patient, the stretch responding, and response, progression and other events)
+- Base Quality Plot (new, sequencing QC: Phred quality along the read as percentile bands, median and mean, FastQC style)
+- GC Content Plot (new, sequencing QC: reads per GC content against a fitted normal curve, with FastQC's deviation check)
+- Duplication Plot (new, sequencing QC: share of reads by duplication level and what is left after deduplication)
+- Coverage Plot (new, sequencing QC: depth along a genome with gaps marked, and the share of bases at each depth)
 
 ## License
 

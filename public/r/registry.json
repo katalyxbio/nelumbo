@@ -3543,6 +3543,70 @@
       ]
     },
     {
+      "name": "base-quality-plot",
+      "type": "registry:ui",
+      "title": "Base Quality Plot",
+      "description": "Phred quality along the read, FastQC style: percentile bands, median and mean, over good, reasonable and poor zones.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/base-quality-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gc-content-plot",
+      "type": "registry:ui",
+      "title": "GC Content Plot",
+      "description": "Reads per GC content against a fitted normal curve, with the deviation FastQC checks.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/gc-content-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "duplication-plot",
+      "type": "registry:ui",
+      "title": "Duplication Plot",
+      "description": "How often read sequences recur, by duplication level, and what would be left after deduplication.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/duplication-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "coverage-plot",
+      "type": "registry:ui",
+      "title": "Coverage Plot",
+      "description": "Read depth along a genome with gaps marked, and the share of bases covered at each depth.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/coverage-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
