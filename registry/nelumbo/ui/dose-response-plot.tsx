@@ -38,6 +38,19 @@ export function logLogistic(x: number, p: LogLogistic) {
 
 /** Least-squares fit of the four-parameter log-logistic (drc's LL.4) by Levenberg–Marquardt. */
 export function fitLogLogistic(points: [number, number][]): LogLogistic & { rss: number } {
+  const pos = points.map((p) => p[0]).filter((x) => x > 0).sort((a, b) => a - b)
+  const first = fitFrom(points, 0)
+  if (pos.length < 3 || first.rss < 1e-9) return first
+  // a flat or step-like curve can leave the first start on a plateau: try the others and keep a clearly better fit
+  let best = first
+  for (const start of [1, 2, 3]) {
+    const f = fitFrom(points, start)
+    if (f.rss < best.rss * 0.999) best = f
+  }
+  return best
+}
+
+function fitFrom(points: [number, number][], start: number): LogLogistic & { rss: number } {
   const xs = points.map((p) => p[0])
   const ys = points.map((p) => p[1])
   const pos = xs.filter((x) => x > 0).sort((a, b) => a - b)
@@ -48,7 +61,9 @@ export function fitLogLogistic(points: [number, number][]): LogLogistic & { rss:
   const last = points.filter((p) => p[0] >= (pos[pos.length - 1] ?? 0)).map((p) => p[1])
   const mean = (v: number[]) => v.reduce((s, x) => s + x, 0) / (v.length || 1)
   const falling = mean(first) >= mean(last)
-  let th = [falling ? 1 : -1, lo, hi, Math.log(pos[Math.floor(pos.length / 2)] ?? 1)]
+  const q = [0.5, 0.15, 0.85, 0.3][start] ?? 0.5
+  const b0 = [1, 4, 2, 8][start] ?? 1
+  let th = [(falling ? 1 : -1) * b0, lo, hi, Math.log(pos[Math.min(pos.length - 1, Math.floor(pos.length * q))] ?? 1)]
   const f = (t: number[], x: number) => logLogistic(x, { b: t[0], c: t[1], d: t[2], e: Math.exp(t[3]) })
   const rss = (t: number[]) => points.reduce((s, [x, y]) => s + (y - f(t, x)) ** 2, 0)
   let cur = rss(th)
