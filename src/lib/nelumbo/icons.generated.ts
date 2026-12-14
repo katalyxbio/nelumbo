@@ -296,6 +296,7 @@ export const USED_ICONS: IconName[] = [
   "trending_down",
   "trending_up",
   "tune",
+  "tv",
   "undo",
   "unfold_more",
   "upload",

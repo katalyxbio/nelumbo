@@ -3607,6 +3607,70 @@
       ]
     },
     {
+      "name": "variant-spectrum-plot",
+      "type": "registry:ui",
+      "title": "Variant Spectrum Plot",
+      "description": "Variant types, the six substitution classes with Ti/Tv and indel lengths of a call set.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/variant-spectrum-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "titv-plot",
+      "type": "registry:ui",
+      "title": "Ti/Tv Plot",
+      "description": "Transition to transversion ratio by allele frequency, over the band a clean call set stays in.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/titv-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "allele-balance-plot",
+      "type": "registry:ui",
+      "title": "Allele Balance Plot",
+      "description": "Alt-allele fraction of het and hom-alt calls over the binomial expectation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/allele-balance-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "genotype-summary-plot",
+      "type": "registry:ui",
+      "title": "Genotype Summary Plot",
+      "description": "Het against hom-alt calls per sample, coloured by group, with each group's mean ratio.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/genotype-summary-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
