@@ -230,7 +230,15 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/segmentation-overlay-dark.webp"><img src="docs/components/segmentation-overlay-light.webp" alt="Segmentation Overlay: nuclei in one plane" width="100%"></picture><br><sub>Segmentation Overlay: nuclei in one plane</sub></td>
-<td width="50%"></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/kymograph-dark.webp"><img src="docs/components/kymograph-light.webp" alt="Kymograph: spheres diffusing along a line" width="100%"></picture><br><sub>Kymograph: spheres diffusing along a line</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/track-plot-dark.webp"><img src="docs/components/track-plot-light.webp" alt="Track Plot: 114 spheres followed in water" width="100%"></picture><br><sub>Track Plot: 114 spheres followed in water</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/msd-plot-dark.webp"><img src="docs/components/msd-plot-light.webp" alt="MSD Plot: free diffusion, D 0.40 µm²/s" width="100%"></picture><br><sub>MSD Plot: free diffusion, D 0.40 µm²/s</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/orthogonal-views-dark.webp"><img src="docs/components/orthogonal-views-light.webp" alt="Orthogonal Views: through a layer of cells" width="100%"></picture><br><sub>Orthogonal Views: through a layer of cells</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/psf-plot-dark.webp"><img src="docs/components/psf-plot-light.webp" alt="PSF Plot: a widefield bead at NA 1.3" width="100%"></picture><br><sub>PSF Plot: a widefield bead at NA 1.3</sub></td>
 </tr>
 </table>
 
@@ -490,6 +498,11 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Image Viewer (new, microscopy: multichannel image from raw values, per-channel contrast, scale bar, zoom and pan)
 - Intensity Histogram (new, microscopy: per-channel histograms with draggable display-range handles)
 - Segmentation Overlay (new, microscopy: object outlines over the image, linked to per-object measurements)
+- Kymograph (new, microscopy: distance against time along a line, with tracked particles and the frame the line was drawn on)
+- Track Plot (new, microscopy: particle tracks over the image, coloured by time, each with its own diffusion coefficient)
+- MSD Plot (new, microscopy: mean squared displacement on log axes, per particle and ensemble, with a power-law fit for D and α)
+- Orthogonal Views (new, microscopy: XY, XZ and YZ planes through a z-stack at one physical scale, with a crosshair to move)
+- PSF Plot (new, microscopy: a bead's point spread function, Gaussian fits for lateral and axial FWHM, and a population of beads)
 
 ## License
 
