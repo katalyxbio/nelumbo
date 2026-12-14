@@ -254,6 +254,14 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/coverage-plot-dark.webp"><img src="docs/components/coverage-plot-light.webp" alt="Coverage Plot: a K-12 strain on MG1655" width="100%"></picture><br><sub>Coverage Plot: a K-12 strain on MG1655</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/variant-spectrum-plot-dark.webp"><img src="docs/components/variant-spectrum-plot-light.webp" alt="Variant Spectrum Plot: 1000 Genomes chr21" width="100%"></picture><br><sub>Variant Spectrum Plot: 1000 Genomes chr21</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/titv-plot-dark.webp"><img src="docs/components/titv-plot-light.webp" alt="Ti/Tv Plot: by allele frequency" width="100%"></picture><br><sub>Ti/Tv Plot: by allele frequency</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/allele-balance-plot-dark.webp"><img src="docs/components/allele-balance-plot-light.webp" alt="Allele Balance Plot: NA12878 against GIAB" width="100%"></picture><br><sub>Allele Balance Plot: NA12878 against GIAB</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/genotype-summary-plot-dark.webp"><img src="docs/components/genotype-summary-plot-light.webp" alt="Genotype Summary Plot: 3,202 samples" width="100%"></picture><br><sub>Genotype Summary Plot: 3,202 samples</sub></td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -526,6 +534,10 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - GC Content Plot (new, sequencing QC: reads per GC content against a fitted normal curve, with FastQC's deviation check)
 - Duplication Plot (new, sequencing QC: share of reads by duplication level and what is left after deduplication)
 - Coverage Plot (new, sequencing QC: depth along a genome with gaps marked, and the share of bases at each depth)
+- Variant Spectrum Plot (new, variant calling QC: variant types, the six substitution classes with Ti/Tv, and indel lengths)
+- Ti/Tv Plot (new, variant calling QC: the transition to transversion ratio by allele frequency over the band a clean call set stays in)
+- Allele Balance Plot (new, variant calling QC: alt-allele fraction of het and hom-alt calls over the binomial expectation, with calls a truth set lacks marked)
+- Genotype Summary Plot (new, variant calling QC: het against hom-alt calls per sample, by group, with each group's mean ratio)
 
 ## License
 
