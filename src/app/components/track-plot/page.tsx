@@ -32,7 +32,7 @@ export default function TrackPlotPage() {
         </Preview>
       </Section>
 
-      <Section title="Followed the whole movie" description="Real: only the tracks that last 290 frames or more, in cyan.">
+      <Section title="Followed the whole movie" description="Real: only the tracks that last 12 seconds (288 frames) or more, in cyan.">
         <Preview className="block">
           <TrackPlot image={IMAGE} tracks={TRACKS} pixelSize={100 / 285} fps={24} minLength={73} color="cyan" maxWidth={480} />
         </Preview>

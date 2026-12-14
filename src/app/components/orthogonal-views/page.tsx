@@ -30,7 +30,7 @@ export default function OrthogonalViewsPage() {
 
       <Section
         title="Through a layer of cells"
-        description="Real: scikit-image's cells3d, 30 planes of 128 × 128 (every other plane, pixels averaged in twos), 66 µm across and 17 µm deep. The side views show what one plane cannot: the cells form a single layer, the nuclei are flattened discs about 6 µm thick, and the membranes run straight up between them. Click or drag in any view; focus it and use the arrows, with Page Up and Down for the plane."
+        description="Real: scikit-image's cells3d, 30 planes of 128 × 128 (every other plane, pixels averaged in twos), 66 µm across and 17 µm deep. The side views show what one plane cannot: the cells form a single layer, the nuclei are flattened discs 6 to 8 µm thick, and the membranes run straight up between them. Click or drag in any view; focus it and use the arrows, with Page Up and Down for the plane."
       >
         <Preview className="block">
           {channels && <OrthogonalViews width={SIZE} height={SIZE} depth={DEPTH} pixelSize={PIXEL} zStep={ZSTEP} channels={channels} point={point} onPointChange={setPoint} />}
