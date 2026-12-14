@@ -3671,6 +3671,57 @@
       ]
     },
     {
+      "name": "pk-plot",
+      "type": "registry:ui",
+      "title": "PK Plot",
+      "description": "Concentration against time per subject with non-compartmental analysis: Cmax, AUC and terminal half-life on the curve.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/pk-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "synergy-plot",
+      "type": "registry:ui",
+      "title": "Synergy Plot",
+      "description": "A two-drug dose matrix as response and synergy score against Bliss or highest single agent.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@nelumbo/dose-response-plot"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/synergy-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "isobologram",
+      "type": "registry:ui",
+      "title": "Isobologram",
+      "description": "Doses of two drugs at one effect against the line of additivity, with combination indices.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@nelumbo/dose-response-plot",
+        "@nelumbo/synergy-plot"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/isobologram.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",

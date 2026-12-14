@@ -262,7 +262,11 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/genotype-summary-plot-dark.webp"><img src="docs/components/genotype-summary-plot-light.webp" alt="Genotype Summary Plot: 3,202 samples" width="100%"></picture><br><sub>Genotype Summary Plot: 3,202 samples</sub></td>
-<td width="50%"></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/pk-plot-dark.webp"><img src="docs/components/pk-plot-light.webp" alt="PK Plot: oral theophylline, 12 subjects" width="100%"></picture><br><sub>PK Plot: oral theophylline, 12 subjects</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/synergy-plot-dark.webp"><img src="docs/components/synergy-plot-light.webp" alt="Synergy Plot: ispinesib with ibrutinib" width="100%"></picture><br><sub>Synergy Plot: ispinesib with ibrutinib</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/isobologram-dark.webp"><img src="docs/components/isobologram-light.webp" alt="Isobologram: acifluorfen with diquat" width="100%"></picture><br><sub>Isobologram: acifluorfen with diquat</sub></td>
 </tr>
 </table>
 
@@ -538,6 +542,9 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Ti/Tv Plot (new, variant calling QC: the transition to transversion ratio by allele frequency over the band a clean call set stays in)
 - Allele Balance Plot (new, variant calling QC: alt-allele fraction of het and hom-alt calls over the binomial expectation, with calls a truth set lacks marked)
 - Genotype Summary Plot (new, variant calling QC: het against hom-alt calls per sample, by group, with each group's mean ratio)
+- PK Plot (new, pharmacology: concentration against time per subject with Cmax, AUC and terminal half-life of the one in focus)
+- Synergy Plot (new, pharmacology: a two-drug dose matrix as response and synergy score, against Bliss or the highest single agent)
+- Isobologram (new, pharmacology: the doses of two drugs at one effect against the line of additivity, with combination indices)
 
 ## License
 
