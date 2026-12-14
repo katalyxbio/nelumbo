@@ -240,6 +240,14 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/orthogonal-views-dark.webp"><img src="docs/components/orthogonal-views-light.webp" alt="Orthogonal Views: through a layer of cells" width="100%"></picture><br><sub>Orthogonal Views: through a layer of cells</sub></td>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/psf-plot-dark.webp"><img src="docs/components/psf-plot-light.webp" alt="PSF Plot: a widefield bead at NA 1.3" width="100%"></picture><br><sub>PSF Plot: a widefield bead at NA 1.3</sub></td>
 </tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/waterfall-plot-dark.webp"><img src="docs/components/waterfall-plot-light.webp" alt="Waterfall Plot: IMvigor210, best change per patient" width="100%"></picture><br><sub>Waterfall Plot: IMvigor210, best change per patient</sub></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/spider-plot-dark.webp"><img src="docs/components/spider-plot-light.webp" alt="Spider Plot: IMvigor210 over time" width="100%"></picture><br><sub>Spider Plot: IMvigor210 over time</sub></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/swimmer-plot-dark.webp"><img src="docs/components/swimmer-plot-light.webp" alt="Swimmer Plot: the 30 followed longest" width="100%"></picture><br><sub>Swimmer Plot: the 30 followed longest</sub></td>
+<td width="50%"></td>
+</tr>
 </table>
 
 ### Interface
@@ -503,6 +511,9 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - MSD Plot (new, microscopy: mean squared displacement on log axes, per particle and ensemble, with a power-law fit for D and α)
 - Orthogonal Views (new, microscopy: XY, XZ and YZ planes through a z-stack at one physical scale, with a crosshair to move)
 - PSF Plot (new, microscopy: a bead's point spread function, Gaussian fits for lateral and axial FWHM, and a population of beads)
+- Waterfall Plot (new, clinical oncology: each patient's best change in tumour size, sorted and coloured by response, with RECIST thresholds)
+- Spider Plot (new, clinical oncology: every patient's change from baseline over time, one line each)
+- Swimmer Plot (new, clinical oncology: time on study per patient, the stretch responding, and response, progression and other events)
 
 ## License
 

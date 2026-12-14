@@ -79,6 +79,7 @@ export const USED_ICONS: IconName[] = [
   "delete",
   "deployed_code",
   "description",
+  "diamond",
   "difference",
   "directions",
   "directions_car",
