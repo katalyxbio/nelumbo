@@ -184,6 +184,7 @@ export const USED_ICONS: IconName[] = [
   "merge",
   "mic",
   "monitoring",
+  "more",
   "more_horiz",
   "more_vert",
   "mouse",

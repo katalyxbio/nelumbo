@@ -3412,6 +3412,87 @@
       ]
     },
     {
+      "name": "kymograph",
+      "type": "registry:ui",
+      "title": "Kymograph",
+      "description": "Position along a line against time, with the frame and its line and tracked particles traced over it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/kymograph.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "track-plot",
+      "type": "registry:ui",
+      "title": "Track Plot",
+      "description": "Particle trajectories over the image, coloured by time, with each track's duration, displacement and D.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@nelumbo/msd-plot"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/track-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "msd-plot",
+      "type": "registry:ui",
+      "title": "MSD Plot",
+      "description": "Mean squared displacement against lag on log axes, per particle and ensemble, with a power-law fit, D and α.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/msd-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "orthogonal-views",
+      "type": "registry:ui",
+      "title": "Orthogonal Views",
+      "description": "XY, YZ and XZ views of a z-stack at true proportions with one shared crosshair.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/orthogonal-views.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "psf-plot",
+      "type": "registry:ui",
+      "title": "PSF Plot",
+      "description": "A bead's XY and XZ views and Gaussian-fitted x, y, z profiles with their FWHM.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/psf-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
