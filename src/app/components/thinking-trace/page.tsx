@@ -111,6 +111,19 @@ export default function ThinkingTracePage() {
         </Preview>
       </Section>
 
+      <Section
+        title="How it moves"
+        description='indicator picks what moves while the agent works. "shimmer" sweeps light across the label and the running step; "shape" puts Nelumbo&apos;s morphing loading shape in the badge; "dots" rises three dots after the label; "wave" draws a thin wavy progress line under the header. In the last three the text stays still. All of them stop with reduced motion.'
+      >
+        <Preview className="block">
+          <div className="grid gap-3" id="indicators">
+            {(["shimmer", "shape", "dots", "wave"] as const).map((k) => (
+              <ThinkingTrace key={k} indicator={k} steps={live.steps} status={live.done ? "done" : "thinking"} duration={live.done ? live.seconds : undefined} defaultOpen />
+            ))}
+          </div>
+        </Preview>
+      </Section>
+
       <Section title="A finished trace" description="Opened to show the steps. A step that failed is red, and a tool call's command and output open under it with Show details.">
         <Preview className="block">
           <ThinkingTrace steps={DONE} duration={10.1} defaultOpen />
@@ -143,6 +156,7 @@ export default function ThinkingTracePage() {
             ["open / defaultOpen", "boolean", "", "Controlled or initial; open by default while thinking."],
             ["onOpenChange", "(open) => void", "", "Called when the header is pressed or the tile folds itself."],
             ["autoCollapse", "boolean", "true", "Fold when status turns done."],
+            ["indicator", '"shimmer" | "shape" | "dots" | "wave"', '"shimmer"', "What moves while the agent works."],
             ["hidden", "boolean", "false", "The reasoning is not shown, only that it happened."],
           ]}
         />
