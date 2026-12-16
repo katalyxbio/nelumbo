@@ -3728,8 +3728,9 @@
       "description": "What an AI agent asks when it needs a decision: one or several questions with option tiles, a recommended pick, an Other field, previews and a summary once answered.",
       "dependencies": [],
       "registryDependencies": [
-        "utils",
         "@nelumbo/button",
+        "@nelumbo/checkbox",
+        "@nelumbo/radio-group",
         "@nelumbo/icon"
       ],
       "files": [
