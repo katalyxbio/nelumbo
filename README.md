@@ -268,6 +268,10 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/synergy-plot-dark.webp"><img src="docs/components/synergy-plot-light.webp" alt="Synergy Plot: ispinesib with ibrutinib" width="100%"></picture><br><sub>Synergy Plot: ispinesib with ibrutinib</sub></td>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/isobologram-dark.webp"><img src="docs/components/isobologram-light.webp" alt="Isobologram: acifluorfen with diquat" width="100%"></picture><br><sub>Isobologram: acifluorfen with diquat</sub></td>
 </tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/questions-dark.webp"><img src="docs/components/questions-light.webp" alt="Questions: an agent asks, the person chooses" width="100%"></picture><br><sub>Questions: an agent asks, the person chooses</sub></td>
+<td width="50%"></td>
+</tr>
 </table>
 
 ### Interface
@@ -545,6 +549,7 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - PK Plot (new, pharmacology: concentration against time per subject with Cmax, AUC and terminal half-life of the one in focus)
 - Synergy Plot (new, pharmacology: a two-drug dose matrix as response and synergy score, against Bliss or the highest single agent)
 - Isobologram (new, pharmacology: the doses of two drugs at one effect against the line of additivity, with combination indices)
+- Questions (new, agents: one or several questions an AI agent asks, with option tiles, a recommended pick, an Other field, previews and an answered summary)
 
 ## License
 
