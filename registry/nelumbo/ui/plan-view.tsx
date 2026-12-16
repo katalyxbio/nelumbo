@@ -34,8 +34,9 @@ import { Icon } from "@/registry/nelumbo/ui/icon"
  *   changes" are Buttons; the second opens a Textarea whose text goes to
  *   `onRequestChanges`.
  * - "approved", "running", "done": the checkboxes become status marks
- *   (waiting, a spinner while it runs, a check, an error), a Progress bar
- *   counts the steps finished, and the step that runs is tinted. Set each
+ *   (waiting, a spinner while it runs, a check, an error), a wavy Progress bar
+ *   counts the steps finished (the wave runs while the plan runs and settles
+ *   straight before it starts and once it is done), and the step that runs is tinted. Set each
  *   step's own `status` as the agent moves along.
  * - "rejected": folds to one line. The plan stays readable through `note`.
  * - A step can carry `description` (one line under the title), `estimate`
@@ -155,7 +156,7 @@ function PlanView({
         </span>
       </div>
       {summary && <p className="type-body-md mt-3 text-muted-foreground">{summary}</p>}
-      {!review && <Progress className="mt-4" value={kept.length ? (finished / kept.length) * 100 : 0} color="brand" aria-label="Steps finished" />}
+      {!review && <Progress className="mt-4" shape="wavy" waving={status === "running"} value={kept.length ? (finished / kept.length) * 100 : 0} color="brand" aria-label="Steps finished" />}
 
       <ol className="mt-4 flex flex-col gap-0.5">
         {steps.map((s, i) => {

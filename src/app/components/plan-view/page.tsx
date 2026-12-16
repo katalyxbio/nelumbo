@@ -25,6 +25,7 @@ const STEPS: PlanStep[] = [
 
 type Script = Record<string, "pending" | "running" | "done" | "error">
 const FRAMES: Script[] = [
+  {},
   { check: "running" },
   { check: "done", trim: "running" },
   { check: "done", trim: "done", align: "running" },
@@ -76,10 +77,10 @@ export default function PlanViewPage() {
         </Preview>
       </Section>
 
-      <Section title="Running" description="The checkboxes turn into status marks and a progress bar counts the steps finished. The step that runs is tinted and has a spinner.">
+      <Section title="Running" description="The checkboxes turn into status marks and a wavy progress bar counts the steps finished. The step that runs is tinted and has a spinner.">
         <Preview className="block">
           <div className="grid gap-3">
-            <PlanView title="Re-run the RNA-seq pipeline" steps={live} status={frame >= FRAMES.length - 1 ? "done" : "running"} />
+            <PlanView title="Re-run the RNA-seq pipeline" steps={live} status={frame === 0 ? "approved" : frame >= FRAMES.length - 1 ? "done" : "running"} />
             <div>
               <Button size="sm" variant="secondary" onClick={() => setRun((r) => r + 1)}>
                 Run again
