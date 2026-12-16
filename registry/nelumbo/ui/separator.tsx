@@ -48,11 +48,11 @@ type SeparatorProps = React.ComponentProps<typeof SeparatorPrimitive.Root> & {
   animated?: boolean
 }
 
-/* One period of the wave is a 16 x 6 tile, used as a mask so the line takes the theme's color. */
+/* One period of the wave is a 16 x 6 tile, used as a mask so the line takes the theme's color. The path runs a half period past each edge so the stroke is cut square at the seam and the tiles join without a gap. */
 const WAVE_H =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M0 3Q4 -1 8 3T16 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E\")"
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M-8 3Q-4 7 0 3Q4 -1 8 3T16 3T24 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E\")"
 const WAVE_V =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='16' viewBox='0 0 6 16'%3E%3Cpath d='M3 0Q-1 4 3 8T3 16' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E\")"
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='16' viewBox='0 0 6 16'%3E%3Cpath d='M3 -8Q7 -4 3 0Q-1 4 3 8T3 16T3 24' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E\")"
 
 const CSS = `
 @keyframes vlv-sep-h { to { mask-position: 16px 50%; -webkit-mask-position: 16px 50% } }
