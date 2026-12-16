@@ -3758,6 +3758,48 @@
       ]
     },
     {
+      "name": "tool-approval",
+      "type": "registry:ui",
+      "title": "Tool Approval",
+      "description": "The card an AI agent shows before it runs a command or changes a file: what it wants to do, the exact command, a risk tag, how long the answer lasts, and Allow or Deny.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nelumbo/button",
+        "@nelumbo/radio-group",
+        "@nelumbo/textarea",
+        "@nelumbo/icon"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/tool-approval.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "plan-view",
+      "type": "registry:ui",
+      "title": "Plan View",
+      "description": "The plan an AI agent proposes before it starts: steps the person can take out, pause after each, approve or ask to change, then the same list as progress.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nelumbo/button",
+        "@nelumbo/checkbox",
+        "@nelumbo/collapsible",
+        "@nelumbo/progress",
+        "@nelumbo/spinner",
+        "@nelumbo/switch",
+        "@nelumbo/textarea",
+        "@nelumbo/icon"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/plan-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
