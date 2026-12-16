@@ -3740,6 +3740,23 @@
       ]
     },
     {
+      "name": "thinking-trace",
+      "type": "registry:ui",
+      "title": "Thinking Trace",
+      "description": "What an AI agent did before it answered: one line while it works, a timeline of thoughts and tool calls when opened, and a folded 'Thought for N s' when done.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@nelumbo/icon"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/thinking-trace.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",

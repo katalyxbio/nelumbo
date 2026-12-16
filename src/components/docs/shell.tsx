@@ -214,6 +214,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { href: "/components/synergy-plot", label: "Synergy Plot", isNew: true },
       { href: "/components/isobologram", label: "Isobologram", isNew: true },
       { href: "/components/questions", label: "Questions", isNew: true },
+      { href: "/components/thinking-trace", label: "Thinking Trace", isNew: true },
       { href: "/components/protein-domains", label: "Protein Domains", isNew: true },
       { href: "/components/plasmid-map", label: "Plasmid Map", isNew: true },
       { href: "/components/sequence-alignment", label: "Sequence Alignment", isNew: true },
