@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils"
  *   <Progress value={40} aria-label="Uploading" />            // linear, determinate
  *   <Progress aria-label="Loading" />                          // no value: indeterminate
  *   <Progress shape="wavy" value={60} aria-label="Syncing" />
+ *   <Progress shape="wavy" waving={running} value={60} aria-label="Syncing" />   // straight when idle
  *   <CircularProgress value={72} aria-label="Storage used" />
  *   <CircularProgress shape="wavy" aria-label="Loading" />
  *
@@ -80,7 +81,9 @@ function percent(value: number | null | undefined, max: number) {
  * bars' keyframes); each frame this reads where the segments are and draws
  * one continuous wave through them, so both ends are rounded.
  */
-function WaveStroke({ thickness, amplitude, wavelength, determinate }: { thickness: number; amplitude: number; wavelength: number; determinate: boolean }) {
+function WaveStroke({ thickness, amplitude, wavelength, determinate, waving }: { thickness: number; amplitude: number; wavelength: number; determinate: boolean; waving: boolean }) {
+  // the wave's current height: eases toward the target so the wave settles into a straight line (and back) instead of snapping
+  const amp = React.useRef(waving ? amplitude : 0)
   const svgRef = React.useRef<SVGSVGElement>(null)
   const pathRef = React.useRef<SVGPathElement>(null)
 
@@ -91,13 +94,20 @@ function WaveStroke({ thickness, amplitude, wavelength, determinate }: { thickne
     if (!svg || !path || !host) return
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
     const mid = thickness / 2 + amplitude
+    const target = waving ? amplitude : 0
     const speed = wavelength / 1.1 // px per second: one wavelength every 1.1s
     const t0 = performance.now()
     let raf = 0
     let visible = true
 
-    const y = (x: number, phase: number) => (mid + amplitude * Math.sin(((x - phase) / wavelength) * Math.PI * 2)).toFixed(2)
+    const y = (x: number, phase: number) => (mid + amp.current * Math.sin(((x - phase) / wavelength) * Math.PI * 2)).toFixed(2)
+    let last = performance.now()
     const draw = (now: number) => {
+      const dt = Math.min(64, now - last)
+      last = now
+      if (reduce.matches) amp.current = target
+      else amp.current += (target - amp.current) * (1 - Math.exp(-dt / 110))
+      if (Math.abs(target - amp.current) < 0.02) amp.current = target
       const phase = reduce.matches ? 0 : ((now - t0) / 1000) * speed
       const w = host.clientWidth
       const segments: [number, number][] = determinate
@@ -118,7 +128,9 @@ function WaveStroke({ thickness, amplitude, wavelength, determinate }: { thickne
     }
     const loop = (now: number) => {
       draw(now)
-      raf = visible ? requestAnimationFrame(loop) : 0
+      // a straight, determinate line has nothing left to animate
+      const idle = determinate && amp.current === 0
+      raf = visible && !idle ? requestAnimationFrame(loop) : 0
     }
     // stop drawing while it's off screen
     const io = new IntersectionObserver(([e]) => {
@@ -131,7 +143,7 @@ function WaveStroke({ thickness, amplitude, wavelength, determinate }: { thickne
       cancelAnimationFrame(raf)
       io.disconnect()
     }
-  }, [thickness, amplitude, wavelength, determinate])
+  }, [thickness, amplitude, wavelength, determinate, waving])
 
   return (
     <svg ref={svgRef} aria-hidden className="absolute inset-0 size-full overflow-visible">
@@ -148,10 +160,12 @@ const LINEAR = {
 type ProgressProps = Omit<React.ComponentProps<typeof ProgressPrimitive.Root>, "color"> & {
   color?: keyof typeof TONES
   shape?: "flat" | "wavy"
+  /** With shape="wavy": false lets the wave settle into a straight line (not started, finished, paused) and true brings it back. The height stays, so nothing around it moves. Default true. */
+  waving?: boolean
   size?: keyof typeof LINEAR
 }
 
-function Progress({ className, style, value, max = 100, color = "auto", shape = "flat", size = "default", ...props }: ProgressProps) {
+function Progress({ className, style, value, max = 100, color = "auto", shape = "flat", waving = true, size = "default", ...props }: ProgressProps) {
   const p = percent(value, max)
   const wavy = shape === "wavy"
   const { t, a, wl } = LINEAR[size]
@@ -210,7 +224,7 @@ function Progress({ className, style, value, max = 100, color = "auto", shape = 
             <span data-bar className={cn(bar, "vlv-bar-short")} />
           </>
         )}
-        {wavy && <WaveStroke thickness={t} amplitude={a} wavelength={wl} determinate={determinate} />}
+        {wavy && <WaveStroke thickness={t} amplitude={a} wavelength={wl} determinate={determinate} waving={waving} />}
       </ProgressPrimitive.Indicator>
     </ProgressPrimitive.Root>
   )

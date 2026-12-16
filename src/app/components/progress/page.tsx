@@ -179,6 +179,7 @@ export default function ProgressPage() {
             ["value", "number | null", "", "Leave out or pass null for indeterminate"],
             ["max", "number", "100", ""],
             ["shape", '"flat" | "wavy"', '"flat"', "Wavy: a travelling wave on the indicator"],
+            ["waving", "boolean", "true", "With wavy: false lets the wave ease into a straight line (not started, done, paused) and true brings it back; the height stays."],
             ["color", '"auto" | "neutral" | "brand"', '"auto"', "Black (white in dark mode), or the accent"],
             ["Progress size", '"default" | "thick"', '"default"', "4px or 8px"],
             ["CircularProgress size", "number", "40", "Diameter in px"],
