@@ -101,6 +101,25 @@ export default function SeparatorPage() {
       </Section>
 
       <Section
+        title="Wavy"
+        description='variant="wavy" draws a smooth sine line in the outline colour, the same wave as the wavy progress bar. It is thicker than the hairline, so keep it for a moment that should feel alive: under a header, or closing a section. Add animated and the wave travels (off with reduced motion). It runs vertically too.'
+      >
+        <Preview className="block">
+          <div className="flex max-w-sm flex-col">
+            <p className="type-title-sm">Results</p>
+            <Separator variant="wavy" className="my-2" />
+            <p className="type-body-md">A static wave under a heading.</p>
+            <Separator variant="wavy" animated className="my-4" />
+            <div className="flex h-12 items-center gap-3">
+              <p className="type-body-md">Left</p>
+              <Separator variant="wavy" orientation="vertical" animated />
+              <p className="type-body-md">Right</p>
+            </div>
+          </div>
+        </Preview>
+      </Section>
+
+      <Section
         title="Vertical, in a toolbar"
         description="A vertical separator stretches to the height of its row. Use it to split groups of buttons in a toolbar."
       >
@@ -130,14 +149,18 @@ export default function SeparatorPage() {
 <Separator variant="inset" />
 
 // Nelumbo: spacing only, no line
-<Separator variant="space" />`}</Code>
+<Separator variant="space" />
+
+// Nelumbo: a wavy line, optionally travelling
+<Separator variant="wavy" animated />`}</Code>
       </Section>
 
       <Section title="Props">
         <PropsTable
           note="Radix's own props (orientation, decorative) work as is"
           rows={[
-            ["variant", '"line" | "inset" | "space"', '"line"', "Faint hairline, a hairline from 72px in (inset), or spacing with no line"],
+            ["variant", '"line" | "inset" | "space" | "wavy"', '"line"', "Faint hairline, a hairline from 72px in (inset), spacing with no line, or a wave"],
+            ["animated", "boolean", "false", "With wavy: the wave travels. Off with reduced motion"],
             ["orientation", '"horizontal" | "vertical"', '"horizontal"', "A vertical line stretches to the height of a flex row"],
             ["decorative", "boolean", "true", "Hidden from assistive tech. Set false when the boundary matters"],
           ]}
