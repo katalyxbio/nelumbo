@@ -4,7 +4,9 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/registry/nelumbo/ui/button"
+import { Checkbox } from "@/registry/nelumbo/ui/checkbox"
 import { Icon, type IconName } from "@/registry/nelumbo/ui/icon"
+import { RadioGroup, RadioGroupItem } from "@/registry/nelumbo/ui/radio-group"
 
 /**
  * Nelumbo Questions: what an AI agent asks when it needs the person to decide.
@@ -29,9 +31,9 @@ import { Icon, type IconName } from "@/registry/nelumbo/ui/icon"
  * One card for one or several questions, built to be answered in a few
  * seconds:
  *
- * - Each option is a tile with a label and a line of description. A question
- *   is single choice (a ring that fills) or `multiple` (a rounded square with
- *   a check); the one the agent would pick carries a "Recommended" pill and
+ * - Each option is a tile with a label and a line of description around
+ *   Nelumbo's own Radio (single choice) or Checkbox (`multiple`), so it is a
+ *   real form control; the one the agent would pick carries a "Recommended" pill and
  *   comes first.
  * - `other` adds a last tile that opens a text field, so the agent's list is
  *   never a wall. Choosing a single-choice option moves on to the next
@@ -132,17 +134,24 @@ function Questions({
 
   const ordered = [...q.options].sort((x, y) => Number(!!y.recommended) - Number(!!x.recommended))
   const otherLabel = typeof q.other === "string" ? q.other : "Other"
+  const otherOn = a?.other !== undefined
+  const advance = React.useRef(false)
 
-  const pick = (v: string) => {
+  const pick = (v: string, byPointer = false) => {
     const cur = a ?? { values: [] }
     let next: Answer
     if (q.multiple) next = { ...cur, values: cur.values.includes(v) ? cur.values.filter((x) => x !== v) : [...cur.values, v] }
     else next = { values: [v] }
     set({ ...answers, [q.id]: next })
-    if (!q.multiple && autoAdvance && !last) {
+    advance.current = false
+    if (!q.multiple && autoAdvance && !last && byPointer) {
       clearTimeout(timer.current)
       timer.current = setTimeout(() => setStep((s) => Math.min(n - 1, s + 1)), 260)
     }
+  }
+  const selectOther = () => {
+    advance.current = false
+    set({ ...answers, [q.id]: { values: [], other: a?.other ?? "" } })
   }
   const toggleOther = () => {
     const cur = a ?? { values: [] }
@@ -171,7 +180,7 @@ function Questions({
     }
     const items = [...(list.current?.querySelectorAll<HTMLElement>("[data-option]") ?? [])]
     const i = items.indexOf(document.activeElement as HTMLElement)
-    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+    if (q.multiple && (ev.key === "ArrowDown" || ev.key === "ArrowUp")) {
       ev.preventDefault()
       const j = ev.key === "ArrowDown" ? Math.min(items.length - 1, i + 1) : Math.max(0, i < 0 ? 0 : i - 1)
       items[j]?.focus()
@@ -179,7 +188,7 @@ function Questions({
       const o = ordered[Number(ev.key) - 1]
       if (o) {
         ev.preventDefault()
-        pick(o.value)
+        pick(o.value, true)
         items[Number(ev.key) - 1]?.focus()
       }
     } else if (ev.key === "Enter" && t.dataset.option === undefined) {
@@ -272,28 +281,24 @@ function Questions({
             {q.question}
           </h3>
           <p className="type-body-sm mt-0.5 text-muted-foreground">{q.multiple ? "Choose any that apply" : "Choose one"}</p>
-          <div ref={list} role={q.multiple ? "group" : "radiogroup"} aria-labelledby={`${q.id}-q`} className="mt-3 flex flex-col gap-0.5">
+          <ListBox ref={list} multiple={!!q.multiple} labelledBy={`${q.id}-q`} value={otherOn ? OTHER : (a?.values[0] ?? "")} onChange={(v) => (v === OTHER ? selectOther() : pick(v, advance.current))}>
             {ordered.map((o, i) => {
               const on = !!a?.values.includes(o.value)
               return (
-                <button
+                <label
                   key={o.value}
-                  type="button"
-                  role={q.multiple ? "checkbox" : "radio"}
-                  aria-checked={on}
-                  data-option=""
-                  onClick={() => pick(o.value)}
+                  onPointerDown={() => (advance.current = true)}
                   onPointerEnter={() => setPeek(o.value)}
                   onPointerLeave={() => setPeek(null)}
                   onFocus={() => setPeek(o.value)}
                   onBlur={() => setPeek(null)}
                   className={cn(
-                    "state-layer group/opt relative flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left outline-none transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                    "state-layer group/opt relative flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-ring",
                     "rounded-[10px] first:rounded-t-[22px] last:rounded-b-[22px]",
                     on ? "bg-brand/18 dark:bg-brand/22" : "bg-surface-container-high dark:bg-surface-container-highest",
                   )}
                 >
-                  <Mark on={on} multiple={!!q.multiple} />
+                  <Control multiple={!!q.multiple} value={o.value} checked={on} onToggle={() => pick(o.value, false)} />
                   {o.icon && <Icon name={o.icon} size={22} className="text-muted-foreground" />}
                   <span className="min-w-0 flex-1">
                     <span className="type-label-lg flex flex-wrap items-center gap-x-2 gap-y-0.5">
@@ -303,33 +308,26 @@ function Questions({
                     {o.description && <span className="type-body-sm mt-0.5 block text-muted-foreground">{o.description}</span>}
                   </span>
                   {i < 9 && <kbd className="type-label-sm hidden size-6 shrink-0 place-items-center rounded-md bg-foreground/8 text-muted-foreground tabular-nums sm:grid">{i + 1}</kbd>}
-                </button>
+                </label>
               )
             })}
             {q.other && (
               <div
                 className={cn(
                   "state-layer relative rounded-[10px] last:rounded-b-[22px] first:rounded-t-[22px] transition-colors",
-                  a?.other !== undefined ? "bg-brand/18 dark:bg-brand/22" : "bg-surface-container-high dark:bg-surface-container-highest",
+                  otherOn ? "bg-brand/18 dark:bg-brand/22" : "bg-surface-container-high dark:bg-surface-container-highest",
                 )}
               >
-                <button
-                  type="button"
-                  role={q.multiple ? "checkbox" : "radio"}
-                  aria-checked={a?.other !== undefined}
-                  data-option=""
-                  onClick={toggleOther}
-                  className="flex w-full cursor-pointer items-center gap-3 rounded-[inherit] px-4 py-3 text-left outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
-                >
-                  <Mark on={a?.other !== undefined} multiple={!!q.multiple} />
+                <label className="flex w-full cursor-pointer items-center gap-3 rounded-[inherit] px-4 py-3 text-left has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-ring">
+                  <Control multiple={!!q.multiple} value={OTHER} checked={otherOn} onToggle={toggleOther} />
                   <span className="type-label-lg flex-1">{otherLabel}</span>
                   <Icon name="edit" size={20} className="text-muted-foreground" />
-                </button>
-                {a?.other !== undefined && (
+                </label>
+                {otherOn && (
                   <div className="relative px-4 pb-3 pl-[3rem]">
                     <input
                       autoFocus
-                      value={a.other}
+                      value={a?.other ?? ""}
                       onChange={(e) => typeOther(e.target.value)}
                       aria-label={`${otherLabel}: ${q.question}`}
                       placeholder="Type your answer"
@@ -339,7 +337,7 @@ function Questions({
                 )}
               </div>
             )}
-          </div>
+          </ListBox>
         </div>
         {anyPreview && (
           <div className="hidden min-h-40 rounded-[22px] bg-surface-container-high p-4 md:block dark:bg-surface-container-highest" aria-live="polite">
@@ -377,23 +375,30 @@ function Questions({
   )
 }
 
-/** The ring that fills, or the rounded square with a check. */
-function Mark({ on, multiple }: { on: boolean; multiple: boolean }) {
-  return (
-    <span
-      aria-hidden
-      className={cn(
-        "relative grid size-5 shrink-0 place-items-center border-2 transition-[background-color,border-color] duration-200",
-        multiple ? "rounded-[6px]" : "rounded-full",
-        on ? "border-brand bg-brand text-brand-foreground" : "border-muted-foreground",
-      )}
-    >
-      {multiple ? (
-        <Icon name="check" size={14} weight={700} className={cn("transition-[scale] duration-200", on ? "scale-100" : "scale-0")} />
-      ) : (
-        <span className={cn("size-2 rounded-full bg-brand-foreground transition-[scale] duration-200", on ? "scale-100" : "scale-0")} />
-      )}
-    </span>
+const OTHER = "__other"
+
+/** A radio group for one choice, a plain group for several. */
+const ListBox = React.forwardRef<
+  HTMLDivElement,
+  { multiple: boolean; labelledBy: string; value: string; onChange: (v: string) => void; children: React.ReactNode }
+>(function ListBox({ multiple, labelledBy, value, onChange, children }, ref) {
+  return multiple ? (
+    <div ref={ref} role="group" aria-labelledby={labelledBy} className="mt-3 flex flex-col gap-0.5">
+      {children}
+    </div>
+  ) : (
+    <RadioGroup ref={ref} value={value} onValueChange={onChange} aria-labelledby={labelledBy} className="mt-3 gap-0.5">
+      {children}
+    </RadioGroup>
+  )
+})
+
+/** Nelumbo's own Radio or Checkbox, so the tile is a real form control. */
+function Control({ multiple, value, checked, onToggle }: { multiple: boolean; value: string; checked: boolean; onToggle: () => void }) {
+  return multiple ? (
+    <Checkbox data-option="" color="brand" checked={checked} onCheckedChange={onToggle} />
+  ) : (
+    <RadioGroupItem data-option="" color="brand" value={value} />
   )
 }
 
