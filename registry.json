@@ -3722,6 +3722,24 @@
       ]
     },
     {
+      "name": "questions",
+      "type": "registry:ui",
+      "title": "Questions",
+      "description": "What an AI agent asks when it needs a decision: one or several questions with option tiles, a recommended pick, an Other field, previews and a summary once answered.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "@nelumbo/button",
+        "@nelumbo/icon"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/questions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
