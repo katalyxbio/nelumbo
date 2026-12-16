@@ -270,7 +270,7 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/questions-dark.webp"><img src="docs/components/questions-light.webp" alt="Questions: an agent asks, the person chooses" width="100%"></picture><br><sub>Questions: an agent asks, the person chooses</sub></td>
-<td width="50%"></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/thinking-trace-dark.webp"><img src="docs/components/thinking-trace-light.webp" alt="Thinking Trace: what an agent did before it answered" width="100%"></picture><br><sub>Thinking Trace: what an agent did before it answered</sub></td>
 </tr>
 </table>
 
@@ -550,6 +550,7 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Synergy Plot (new, pharmacology: a two-drug dose matrix as response and synergy score, against Bliss or the highest single agent)
 - Isobologram (new, pharmacology: the doses of two drugs at one effect against the line of additivity, with combination indices)
 - Questions (new, agents: one or several questions an AI agent asks, with option tiles, a recommended pick, an Other field, previews and an answered summary)
+- Thinking Trace (new, agents: a collapsible reasoning timeline with live thinking, thoughts, tool calls with details, failed steps and a folded 'Thought for N s')
 
 ## License
 
