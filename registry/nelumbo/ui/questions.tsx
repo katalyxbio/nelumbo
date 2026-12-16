@@ -309,7 +309,7 @@ function Questions({
             {q.other && (
               <div
                 className={cn(
-                  "rounded-[10px] last:rounded-b-[22px] first:rounded-t-[22px] transition-colors",
+                  "state-layer relative rounded-[10px] last:rounded-b-[22px] first:rounded-t-[22px] transition-colors",
                   a?.other !== undefined ? "bg-brand/18 dark:bg-brand/22" : "bg-surface-container-high dark:bg-surface-container-highest",
                 )}
               >
@@ -319,14 +319,14 @@ function Questions({
                   aria-checked={a?.other !== undefined}
                   data-option=""
                   onClick={toggleOther}
-                  className="state-layer flex w-full cursor-pointer items-center gap-3 rounded-[inherit] px-4 py-3 text-left outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                  className="flex w-full cursor-pointer items-center gap-3 rounded-[inherit] px-4 py-3 text-left outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
                 >
                   <Mark on={a?.other !== undefined} multiple={!!q.multiple} />
                   <span className="type-label-lg flex-1">{otherLabel}</span>
                   <Icon name="edit" size={20} className="text-muted-foreground" />
                 </button>
                 {a?.other !== undefined && (
-                  <div className="px-4 pb-3 pl-[3.25rem]">
+                  <div className="relative px-4 pb-3 pl-[3rem]">
                     <input
                       autoFocus
                       value={a.other}
