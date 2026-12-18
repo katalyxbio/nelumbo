@@ -3800,6 +3800,26 @@
       ]
     },
     {
+      "name": "prompt-box",
+      "type": "registry:ui",
+      "title": "Prompt Box",
+      "description": "Where the person writes to an AI agent: a field that grows with the text, files by paperclip, drop or paste, a model menu, and a send button that becomes Stop while it answers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@nelumbo/icon-button",
+        "@nelumbo/button",
+        "@nelumbo/chip",
+        "@nelumbo/dropdown-menu",
+        "@nelumbo/icon"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/prompt-box.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "protein-domains",
       "type": "registry:ui",
       "title": "Protein Domains",
