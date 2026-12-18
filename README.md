@@ -276,6 +276,9 @@ Components for sequences, maps and trees, built from the same tonal tiles, conne
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/tool-approval-dark.webp"><img src="docs/components/tool-approval-light.webp" alt="Tool Approval: what an agent wants to run, and for how long" width="100%"></picture><br><sub>Tool Approval: what an agent wants to run, and for how long</sub></td>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/plan-view-dark.webp"><img src="docs/components/plan-view-light.webp" alt="Plan View: the steps an agent proposes, before it starts" width="100%"></picture><br><sub>Plan View: the steps an agent proposes, before it starts</sub></td>
 </tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/components/prompt-box-dark.webp"><img src="docs/components/prompt-box-light.webp" alt="Prompt Box: where the person writes to an agent" width="100%"></picture><br><sub>Prompt Box: where the person writes to an agent</sub></td>
+</tr>
 </table>
 
 ### Interface
@@ -557,6 +560,7 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Thinking Trace (new, agents: a collapsible reasoning timeline with live thinking, thoughts, tool calls with details, failed steps and a folded 'Thought for N s')
 - Tool Approval (new, agents: the card before a command or file change, with the exact command, a risk tag, an editable command, how long the answer lasts and Allow or Deny)
 - Plan View (new, agents: a proposed plan with steps to take out, pause after each step, approve or suggest changes, then live progress)
+- Prompt Box (new, agents: a growing prompt field with files by paperclip, drop or paste, a model menu, tools slot, suggestions, and a send button that becomes Stop)
 
 ## License
 
