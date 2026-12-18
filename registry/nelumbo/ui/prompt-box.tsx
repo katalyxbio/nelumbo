@@ -326,7 +326,7 @@ function PromptBox({
                   }}
                 >
                   {models.map((m) => (
-                    <DropdownMenuRadioItem key={m.id} value={m.id}>
+                    <DropdownMenuRadioItem key={m.id} value={m.id} className={m.description ? "h-auto min-h-10 py-2.5" : undefined}>
                       <span className="flex flex-col">
                         <span>{m.label}</span>
                         {m.description && <span className="type-body-sm text-muted-foreground">{m.description}</span>}
