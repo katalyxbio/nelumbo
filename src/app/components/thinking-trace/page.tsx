@@ -124,6 +124,17 @@ export default function ThinkingTracePage() {
         </Preview>
       </Section>
 
+      <Section title="Compact" description="compact is the smaller tile, for a chat that already has a lot going on: a 40px header, tighter steps, and a thought cut to its first line. Everything else works the same, including the indicator.">
+        <Preview className="block">
+          <div className="grid gap-3" id="compact">
+            <ThinkingTrace compact steps={live.steps} status={live.done ? "done" : "thinking"} duration={live.done ? live.seconds : undefined} defaultOpen />
+            <ThinkingTrace compact steps={DONE} duration={10.1} defaultOpen />
+            <ThinkingTrace compact steps={DONE} duration={10.1} />
+            <ThinkingTrace compact steps={[]} duration={6} hidden />
+          </div>
+        </Preview>
+      </Section>
+
       <Section title="A finished trace" description="Opened to show the steps. A step that failed is red, and a tool call's command and output open under it with Show details.">
         <Preview className="block">
           <ThinkingTrace steps={DONE} duration={10.1} defaultOpen />
@@ -157,6 +168,7 @@ export default function ThinkingTracePage() {
             ["onOpenChange", "(open) => void", "", "Called when the header is pressed or the tile folds itself."],
             ["autoCollapse", "boolean", "true", "Fold when status turns done."],
             ["indicator", '"shimmer" | "shape" | "dots" | "wave"', '"shimmer"', "What moves while the agent works."],
+            ["compact", "boolean", "false", "A smaller tile: 40px header, 16px radius, tighter steps, a thought cut to one line."],
             ["hidden", "boolean", "false", "The reasoning is not shown, only that it happened."],
           ]}
         />

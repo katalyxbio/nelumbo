@@ -29,6 +29,8 @@ import { Progress } from "@/registry/nelumbo/ui/progress"
  *   running step pulses and a failed one turns red. Tool calls and results
  *   take a `detail` (the command, the arguments, the output) that opens
  *   under the step in a monospace tile.
+ * - `compact` makes the tile smaller: a 40px header, a 16px radius (and 16px
+ *   padding), 20px marks, a tighter timeline and a thought cut to one line.
  * - `indicator` picks how it moves while working: "shimmer", "shape", "dots"
  *   or "wave" (see the prop).
  * - `hidden` is for models whose reasoning is not shown: a single line that
@@ -71,6 +73,8 @@ type ThinkingTraceProps = Omit<React.ComponentProps<"div">, "children"> & {
    * - "wave": a thin wavy Progress line under the header; the text stays still.
    */
   indicator?: "shimmer" | "shape" | "dots" | "wave"
+  /** A smaller tile: a 36px header, a 16px radius, smaller marks and a tighter timeline. A thought shows only its first line. */
+  compact?: boolean
 }
 
 const MARKS: Record<NonNullable<TraceStep["kind"]>, IconName> = { thought: "lightbulb", tool: "build", result: "check", plan: "checklist" }
@@ -102,6 +106,7 @@ function ThinkingTrace({
   autoCollapse = true,
   hidden = false,
   indicator = "shimmer",
+  compact = false,
   className,
   ...props
 }: ThinkingTraceProps) {
@@ -144,7 +149,9 @@ function ThinkingTrace({
     <div
       data-slot="thinking-trace"
       data-status={status}
-      className={cn("w-full overflow-hidden rounded-[22px] bg-surface-container-high text-foreground dark:bg-surface-container-high", className)}
+      data-compact={compact || undefined}
+      style={{ "--tt-r": compact ? "16px" : "22px", ...props.style } as React.CSSProperties}
+      className={cn("w-full overflow-hidden rounded-[var(--tt-r)] bg-surface-container-high text-foreground dark:bg-surface-container-high", className)}
       {...props}
     >
       <style>{STYLE}</style>
@@ -154,10 +161,10 @@ function ThinkingTrace({
         aria-controls={`${id}-body`}
         disabled={hidden}
         onClick={() => setOpen(!open)}
-        className="state-layer flex min-h-14 w-full cursor-pointer items-center gap-3 px-5.5 py-2.5 text-left outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:cursor-default"
+        className={cn("state-layer flex w-full cursor-pointer items-center text-left outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:cursor-default", compact ? "min-h-10 gap-2.5 px-4 py-1.5" : "min-h-14 gap-3 px-5.5 py-2.5")}
       >
-        <span className={cn("grid size-7 shrink-0 place-items-center rounded-full bg-brand/15 text-brand", thinking && shimmer && "nlb-pulse")}>
-          {thinking && indicator === "shape" ? <LoadingIndicator size={28} color="brand" aria-label="Thinking" /> : <Icon name={hidden ? "lock" : "psychology"} fill size={18} />}
+        <span className={cn("grid shrink-0 place-items-center rounded-full bg-brand/15 text-brand", compact ? "size-6" : "size-7", thinking && shimmer && "nlb-pulse")}>
+          {thinking && indicator === "shape" ? <LoadingIndicator size={compact ? 24 : 28} color="brand" aria-label="Thinking" /> : <Icon name={hidden ? "lock" : "psychology"} fill size={compact ? 15 : 18} />}
         </span>
         <span className="type-label-lg flex min-w-0 flex-1 items-baseline gap-2">
           <span className={cn("shrink-0", thinking && shimmer && "nlb-shimmer")}>
@@ -178,11 +185,11 @@ function ThinkingTrace({
           {hidden && <span className="type-body-sm min-w-0 truncate text-muted-foreground">{thinking ? "The reasoning is not shown" : "The reasoning is not shown for this model"}</span>}
         </span>
         {thinking && <span className="type-label-md shrink-0 text-muted-foreground tabular-nums">{fmtSeconds(Math.floor(seconds))}</span>}
-        {!hidden && <Icon name="keyboard_arrow_down" size={22} className={cn("shrink-0 text-muted-foreground transition-transform duration-300 ease-(--ease-standard)", open && "rotate-180")} />}
+        {!hidden && <Icon name="keyboard_arrow_down" size={compact ? 18 : 22} className={cn("shrink-0 text-muted-foreground transition-transform duration-300 ease-(--ease-standard)", open && "rotate-180")} />}
       </button>
 
       {thinking && indicator === "wave" && !hidden && (
-        <div className="px-5.5 pb-1">
+        <div className={compact ? "px-4" : "px-5.5 pb-1"}>
           <Progress shape="wavy" color="brand" aria-label="Thinking" />
         </div>
       )}
@@ -190,9 +197,9 @@ function ThinkingTrace({
       {!hidden && (
         <div id={`${id}-body`} className={cn("grid transition-[grid-template-rows] duration-300 ease-(--ease-standard) motion-reduce:transition-none", open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
           <div className="min-h-0 overflow-hidden">
-            <div ref={body} className="max-h-[28rem] overflow-y-auto px-5.5 pt-3 pb-5.5" aria-live={thinking ? "polite" : "off"} inert={!open || undefined}>
-              <ol className="relative flex flex-col gap-6">
-                <span aria-hidden className="absolute top-4 bottom-4 left-[13px] w-0.5 rounded-full bg-outline-variant" />
+            <div ref={body} className={cn("max-h-[28rem] overflow-y-auto", compact ? "px-4 pt-1.5 pb-4" : "px-5.5 pt-3 pb-5.5")} aria-live={thinking ? "polite" : "off"} inert={!open || undefined}>
+              <ol className={cn("relative flex flex-col", compact ? "gap-2.5" : "gap-6")}>
+                <span aria-hidden className={cn("absolute w-0.5 rounded-full bg-outline-variant", compact ? "top-2.5 bottom-2.5 left-[9px]" : "top-4 bottom-4 left-[13px]")} />
                 {steps.map((s, i) => {
                   const running = s.status === "running"
                   const error = s.status === "error"
@@ -200,23 +207,23 @@ function ThinkingTrace({
                   const last = i === steps.length - 1
                   const isOpen = shown.has(s.id)
                   return (
-                    <li key={s.id} className="relative flex gap-3">
+                    <li key={s.id} className={cn("relative flex", compact ? "gap-2.5" : "gap-3")}>
                       <span
                         aria-hidden
                         className={cn(
-                          "relative z-10 grid size-7 shrink-0 place-items-center rounded-full",
+                          "relative z-10 grid shrink-0 place-items-center rounded-full", compact ? "size-5" : "size-7",
                           error ? "bg-destructive/15 text-destructive" : running ? cn(shimmer && "nlb-pulse", "bg-brand/20 text-brand") : "bg-surface-container-highest text-muted-foreground",
                         )}
                       >
-                        <Icon name={error ? "error" : MARKS[kind]} fill={running || error} size={16} />
+                        <Icon name={error ? "error" : MARKS[kind]} fill={running || error} size={compact ? 12 : 16} />
                       </span>
-                      <div className="min-w-0 flex-1 pt-1">
+                      <div className={cn("min-w-0 flex-1", !compact && "pt-1")}>
                         <div className="flex items-baseline gap-2">
-                          <span className={cn("type-label-lg min-w-0 flex-1", running && shimmer && "nlb-shimmer", error && "text-destructive")}>{s.title}</span>
+                          <span className={cn(compact ? "type-label-md" : "type-label-lg", "min-w-0 flex-1", running && shimmer && "nlb-shimmer", error && "text-destructive")}>{s.title}</span>
                           {s.duration !== undefined && !running && <span className="type-label-sm shrink-0 text-muted-foreground tabular-nums">{fmtSeconds(s.duration)}</span>}
                         </div>
                         {s.text && (
-                          <p className="type-body-sm mt-1.5 whitespace-pre-wrap text-muted-foreground">
+                          <p className={cn("type-body-sm text-muted-foreground", compact ? "mt-0.5 line-clamp-1" : "mt-1.5 whitespace-pre-wrap")}>
                             {s.text}
                             {running && thinking && last && kind === "thought" && <span aria-hidden className="nlb-caret ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[0.2em] rounded-full bg-foreground" />}
                           </p>
@@ -240,7 +247,7 @@ function ThinkingTrace({
                               <Icon name="keyboard_arrow_down" size={16} className={cn("transition-transform duration-200", isOpen && "rotate-180")} />
                             </button>
                             {isOpen && (
-                              <pre className="mt-2.5 max-h-48 overflow-auto rounded-2xl bg-surface-container px-3.5 py-2.5 font-mono text-[0.75rem] leading-relaxed text-foreground">{s.detail}</pre>
+                              <pre className="mt-2.5 max-h-48 overflow-auto rounded-xl bg-surface-container px-3 py-2 font-mono text-[0.75rem] leading-relaxed text-foreground">{s.detail}</pre>
                             )}
                           </>
                         )}
