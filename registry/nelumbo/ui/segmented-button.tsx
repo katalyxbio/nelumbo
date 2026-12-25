@@ -147,7 +147,8 @@ function SegmentedButtonItem({ className, children, icon, check = true, ...props
         ) : check ? (
           // no icon: the check grows in from zero width
           <span className="-me-1.5 inline-grid grid-cols-[0fr] opacity-0 transition-[grid-template-columns,opacity,margin] duration-300 ease-[var(--ease-spring)] group-data-[state=on]/seg:me-0 group-data-[state=on]/seg:grid-cols-[1fr] group-data-[state=on]/seg:opacity-100 motion-reduce:transition-none">
-            <span className="overflow-hidden">
+            {/* flex, so the box is the icon's height: inline, it sat at the top of a taller line, above center */}
+            <span className="flex overflow-hidden">
               <Icon name="check" />
             </span>
           </span>
