@@ -61,6 +61,7 @@ export const USED_ICONS: IconName[] = [
   "cloud_upload",
   "co2",
   "code",
+  "colorize",
   "colors",
   "comment",
   "compare",

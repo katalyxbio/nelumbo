@@ -54,6 +54,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { href: "/components/radio-group", label: "Radio Group" },
       { href: "/components/toggle", label: "Toggle", isNew: true },
       { href: "/components/slider", label: "Slider" },
+      { href: "/components/color-picker", label: "Color Picker", isNew: true },
       { href: "/components/chip", label: "Chip", isNew: true },
       { href: "/components/avatar", label: "Avatar", isNew: true },
       { href: "/components/badge", label: "Badge", isNew: true },

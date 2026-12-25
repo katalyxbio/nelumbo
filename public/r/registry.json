@@ -804,6 +804,34 @@
       ]
     },
     {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "A color field with a popover picker, the picker on its own, and swatches: saturation area, hue and alpha sliders, hex, RGB, HSL and OKLCH, eyedropper.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@nelumbo/field-shell",
+        "@nelumbo/icon",
+        "@nelumbo/icon-button",
+        "@nelumbo/input",
+        "@nelumbo/popover",
+        "@nelumbo/segmented-button"
+      ],
+      "files": [
+        {
+          "path": "registry/nelumbo/ui/color-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/nelumbo/ui/color.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",

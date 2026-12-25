@@ -408,6 +408,7 @@ and `scripts/a11y.cjs` fails if a rendered icon is missing from the subset.
 - Switch
 - Checkbox, Radio Group
 - Slider
+- Color Picker (new: a color field with a popover, the picker inline, and swatches; hex, RGB, HSL, OKLCH, alpha, eyedropper)
 - Chip (new: assist, filter, input, suggestion)
 - Dialog, Sheet (drag-to-dismiss bottom sheet)
 - Popover, Dropdown Menu, Tooltip
