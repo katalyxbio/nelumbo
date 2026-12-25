@@ -72,6 +72,12 @@ export default function SliderPage() {
         </Preview>
       </Section>
 
+      <Section title="Painted track" description="Any CSS background along the whole track, for a ramp the value is read from.">
+        <Preview className="flex-col items-stretch gap-6 px-8">
+          <Slider color="neutral" aria-label="Hue" max={359} defaultValue={[220]} track="linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)" />
+        </Preview>
+      </Section>
+
       <Section title="In a form" description="Show the value next to the title so it reads at a glance, and pass formatValue so screen readers hear the same text.">
         <div className="flex flex-col gap-6 rounded-3xl bg-card p-6 shadow-e1">
           <div className="flex items-center gap-3">
@@ -113,6 +119,7 @@ export default function SliderPage() {
             ["valueLabel", "boolean", "false", "Bubble with the value while dragging or focused"],
             ["formatValue", "(value: number) => string", "String", "Used by the bubble and as aria-valuetext"],
             ["icon", "IconName", "", "lg only, single value"],
+            ["track", "string", "", "CSS background for the whole track, single value"],
           ]}
         />
       </Section>

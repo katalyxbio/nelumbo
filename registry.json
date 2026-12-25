@@ -818,7 +818,9 @@
         "@nelumbo/icon-button",
         "@nelumbo/input",
         "@nelumbo/popover",
-        "@nelumbo/segmented-button"
+        "@nelumbo/shape",
+        "@nelumbo/slider",
+        "@nelumbo/toggle-group"
       ],
       "files": [
         {

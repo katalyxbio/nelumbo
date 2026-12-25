@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { RadioGroup as RadioGroupPrimitive, Slider as SliderPrimitive } from "radix-ui"
+import { RadioGroup as RadioGroupPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { channels, formatColor, hsvToRgb, parseColor, rgbToHsv, rgbToOklch, toHex, type ColorFormat, type Hsva, type Rgba } from "@/registry/nelumbo/ui/color"
@@ -10,7 +10,9 @@ import { Icon } from "@/registry/nelumbo/ui/icon"
 import { IconButton } from "@/registry/nelumbo/ui/icon-button"
 import { Input } from "@/registry/nelumbo/ui/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/nelumbo/ui/popover"
-import { SegmentedButton, SegmentedButtonItem } from "@/registry/nelumbo/ui/segmented-button"
+import { Shape } from "@/registry/nelumbo/ui/shape"
+import { Slider } from "@/registry/nelumbo/ui/slider"
+import { ToggleGroup, ToggleGroupItem } from "@/registry/nelumbo/ui/toggle-group"
 
 /**
  * Nelumbo Color Picker
@@ -87,7 +89,7 @@ function ColorSwatches({ swatches, value, defaultValue, onValueChange, className
           >
             <RadioGroupPrimitive.Indicator asChild>
               <span className="grid animate-in zoom-in-50 duration-200">
-                <Icon name="check" size={20} className={rgb.a > 0.5 && rgbToOklch(rgb).l < 0.66 ? "text-white" : "text-black"} />
+                <Icon name="check" size={20} weight={700} className={rgb.a > 0.5 && rgbToOklch(rgb).l < 0.66 ? "text-white" : "text-black"} />
               </span>
             </RadioGroupPrimitive.Indicator>
           </RadioGroupPrimitive.Item>
@@ -135,7 +137,7 @@ function ColorArea({ hsva, onChange, disabled }: { hsva: Hsva; onChange: (next: 
         e.preventDefault()
         onChange({ ...hsva, s: Math.min(1, Math.max(0, hsva.s + d[0])), v: Math.min(1, Math.max(0, hsva.v + d[1])) })
       }}
-      className="group/area relative h-40 w-full cursor-crosshair touch-none rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="group/area relative h-44 w-full cursor-crosshair touch-none rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       style={{ background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), hsl(${hsva.h} 100% 50%)` }}
     >
       <span
@@ -147,57 +149,18 @@ function ColorArea({ hsva, onChange, disabled }: { hsva: Hsva; onChange: (next: 
   )
 }
 
-/* -------------------------------------------------- hue and alpha sliders */
-
-function ChannelSlider({
-  label,
-  value,
-  max,
-  onChange,
-  track,
-  thumb,
-  text,
-  disabled,
-}: {
-  label: string
-  value: number
-  max: number
-  onChange: (v: number) => void
-  track: string
-  thumb: string
-  text: string
-  disabled?: boolean
-}) {
-  return (
-    <SliderPrimitive.Root
-      value={[value]}
-      max={max}
-      disabled={disabled}
-      onValueChange={([v]) => onChange(v)}
-      className="relative flex h-6 w-full cursor-pointer touch-none items-center select-none data-disabled:cursor-not-allowed"
-    >
-      <SliderPrimitive.Track className="relative h-4 grow rounded-full" style={{ background: track }} />
-      <SliderPrimitive.Thumb
-        aria-label={label}
-        aria-valuetext={text}
-        className={cn(THUMB, "relative block outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring")}
-        style={{ background: thumb }}
-      />
-    </SliderPrimitive.Root>
-  )
-}
-
 /* ---------------------------------------------------------------- fields */
 
 /** A text field that applies what you type as soon as it reads as a value, and tidies itself on blur. */
-function DraftInput({ label, shown, apply, className, disabled }: { label: string; shown: string; apply: (text: string) => void; className?: string; disabled?: boolean }) {
+function DraftInput({ label, name, shown, apply, className, disabled }: { label: string; name?: string; shown: string; apply: (text: string) => void; className?: string; disabled?: boolean }) {
   const [draft, setDraft] = React.useState<string | null>(null)
   return (
     <Input
-      size="xs"
+      size="sm"
       label={label}
-      placeholder=""
-      className={className}
+      aria-label={name}
+      // narrow boxes: less padding, so four channels fit in a row
+      className={cn("[&_[data-slot=field-container]]:px-2 [&_[data-slot=field-container]]:[--label-x:0.5rem] [&_input]:type-body-md [&_input]:tabular-nums", className)}
       disabled={disabled}
       value={draft ?? shown}
       spellCheck={false}
@@ -230,7 +193,7 @@ function Values({ color, format, alpha, onColor, disabled }: { color: Rgba; form
       <DraftInput
         label="Hex"
         disabled={disabled}
-        className="[&_input]:font-mono"
+        className="[&_input]:font-mono [&_[data-slot=field-container]]:px-4 [&_[data-slot=field-container]]:[--label-x:1rem]"
         shown={toHex(color)}
         apply={(text) => {
           // wait for a whole value: "#12" on the way to "#123456" is not one yet
@@ -244,28 +207,25 @@ function Values({ color, format, alpha, onColor, disabled }: { color: Rgba; form
   const values = channels(color, format)
   const all = [...NAMES[format], ...(alpha ? ["Alpha"] : [])]
   return (
-    <div className="flex gap-1.5">
+    <div className="flex gap-1">
       {all.map((name, i) => (
-        <div key={format + name} className="flex min-w-0 flex-1 flex-col items-center gap-1">
-          <DraftInput
-            label={name}
-            disabled={disabled}
-            className="[&_input]:text-center [&_input]:tabular-nums [&_[data-slot=field-container]]:px-1"
-            shown={i === 3 ? `${Math.round(color.a * 100)}%` : String(values[i])}
-            apply={(text) => {
-              const n = Number(text.trim().replace(/%$/, ""))
-              if (!text.trim() || Number.isNaN(n)) return
-              if (i === 3) return onColor({ ...color, a: Math.min(1, Math.max(0, n / 100)) })
-              const next = values.map((v, k) => (k === i ? n : v))
-              const css = format === "hsl" ? `hsl(${next[0]} ${next[1]}% ${next[2]}%)` : `${format}(${next.join(" ")})`
-              const parsed = parseColor(css)
-              if (parsed) onColor({ ...parsed, a: color.a })
-            }}
-          />
-          <span aria-hidden className="type-label-sm text-muted-foreground">
-            {name[0]}
-          </span>
-        </div>
+        <DraftInput
+          key={format + name}
+          label={name[0]}
+          name={name}
+          disabled={disabled}
+          className="min-w-0 flex-1"
+          shown={i === 3 ? `${Math.round(color.a * 100)}%` : String(values[i])}
+          apply={(text) => {
+            const n = Number(text.trim().replace(/%$/, ""))
+            if (!text.trim() || Number.isNaN(n)) return
+            if (i === 3) return onColor({ ...color, a: Math.min(1, Math.max(0, n / 100)) })
+            const next = values.map((v, k) => (k === i ? n : v))
+            const css = format === "hsl" ? `hsl(${next[0]} ${next[1]}% ${next[2]}%)` : `${format}(${next.join(" ")})`
+            const parsed = parseColor(css)
+            if (parsed) onColor({ ...parsed, a: color.a })
+          }}
+        />
       ))}
     </div>
   )
@@ -347,42 +307,53 @@ function ColorPicker({
       <ColorArea hsva={hsva} onChange={set} disabled={disabled} />
 
       <div className="flex items-center gap-3">
-        {canPick && <IconButton variant="secondary" shape="square" icon="colorize" label="Pick from the screen" onClick={pick} disabled={disabled} />}
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <ChannelSlider
-            label="Hue"
+        <div className="flex min-w-0 flex-1 flex-col">
+          <Slider
+            aria-label="Hue"
+            color="neutral"
             max={359}
-            value={Math.round(hsva.h) % 360}
-            text={`${Math.round(hsva.h)} degrees`}
+            value={[Math.round(hsva.h) % 360]}
+            formatValue={(h) => `${h} degrees`}
+            onValueChange={([h]) => set({ ...hsva, h })}
             disabled={disabled}
-            onChange={(h) => set({ ...hsva, h })}
             track="linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)"
-            thumb={`hsl(${hsva.h} 100% 50%)`}
           />
           {alpha && (
-            <ChannelSlider
-              label="Alpha"
-              max={100}
-              value={Math.round(hsva.a * 100)}
-              text={`${Math.round(hsva.a * 100)}%`}
+            <Slider
+              aria-label="Alpha"
+              color="neutral"
+              value={[Math.round(hsva.a * 100)]}
+              formatValue={(a) => `${a}%`}
+              onValueChange={([a]) => set({ ...hsva, a: a / 100 })}
               disabled={disabled}
-              onChange={(a) => set({ ...hsva, a: a / 100 })}
               track={`linear-gradient(to right, transparent, ${solid}), ${CHECKS}`}
-              thumb={paint(hex)}
             />
           )}
         </div>
-        <span aria-hidden data-slot="color-preview" className="size-10 shrink-0 rounded-md" style={{ background: paint(hex) }} />
+        <Shape aria-hidden name="cookie-9" data-slot="color-preview" className="size-12 shrink-0" style={{ background: paint(hex) }} />
       </div>
 
-      {formats.length > 1 && (
-        <SegmentedButton type="single" size="sm" aria-label="Color format" className="w-full" value={format} onValueChange={(f) => setFormat(f as ColorFormat)} disabled={disabled}>
-          {formats.map((f) => (
-            <SegmentedButtonItem key={f} value={f} check={false} className="[--seg-px:0.25rem]">
-              {f === "hex" ? "Hex" : f.toUpperCase()}
-            </SegmentedButtonItem>
-          ))}
-        </SegmentedButton>
+      {(formats.length > 1 || canPick) && (
+        <div className="flex items-center gap-2">
+          {formats.length > 1 && (
+            <ToggleGroup
+              type="single"
+              size="sm"
+              aria-label="Color format"
+              className="min-w-0 flex-1"
+              value={format}
+              onValueChange={(f) => f && setFormat(f as ColorFormat)}
+              disabled={disabled}
+            >
+              {formats.map((f) => (
+                <ToggleGroupItem key={f} value={f} className="flex-1 px-1">
+                  {f === "hex" ? "Hex" : f.toUpperCase()}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          )}
+          {canPick && <IconButton variant="secondary" size="sm" shape="square" icon="colorize" label="Pick from the screen" onClick={pick} disabled={disabled} className="ml-auto" />}
+        </div>
       )}
 
       <Values color={color} format={format} alpha={alpha} onColor={setColor} disabled={disabled} />
@@ -452,7 +423,7 @@ function ColorField({
         )}
       </FieldShell>
       {name && <input type="hidden" name={name} value={toHex(color)} disabled={disabled} />}
-      <PopoverContent align="start" className="w-[19rem] p-5" aria-label={typeof label === "string" ? label : ariaLabel ?? "Color"}>
+      <PopoverContent align="start" className="w-[20rem] p-5" aria-label={typeof label === "string" ? label : ariaLabel ?? "Color"}>
         <ColorPicker
           value={current}
           onValueChange={(hex) => {

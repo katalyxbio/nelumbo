@@ -41,7 +41,7 @@ export default function ColorPickerPage() {
 
       <Section title="Inline" description="The picker on its own, for a side panel or a card. With alpha, a second slider sets how see-through the color is.">
         <Preview className="items-start">
-          <div className="w-[19rem] rounded-xl bg-card p-5 shadow-e1">
+          <div className="w-[20rem] rounded-xl bg-card p-5 shadow-e1">
             <ColorPicker aria-label="Fill" value={fill} onValueChange={setFill} alpha swatches={palette} />
           </div>
           <p className="type-body-md text-muted-foreground tabular-nums">{formatColor(parseColor(fill)!, "oklch")}</p>

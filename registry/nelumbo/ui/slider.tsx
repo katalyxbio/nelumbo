@@ -13,6 +13,7 @@ import { Icon, type IconName } from "@/registry/nelumbo/ui/icon"
  *   <Slider aria-label="Price" defaultValue={[20, 80]} valueLabel formatValue={(v) => `$${v}`} />
  *   <Slider aria-label="Rating" max={5} step={1} marks />
  *   <Slider aria-label="Brightness" size="lg" icon="light_mode" />
+ *   <Slider aria-label="Hue" max={359} track="linear-gradient(to right, #f00, #ff0, #0f0)" color="neutral" />
  *
  * A thick rounded track and a slim bar handle with a gap on both sides. The
  * track is drawn by Nelumbo (not Radix's Range), one segment per span between
@@ -23,6 +24,9 @@ import { Icon, type IconName } from "@/registry/nelumbo/ui/icon"
  * - `marks`: a dot for every step (keep it to coarse steps).
  * - `size`: default (16px track) or lg (40px track). lg can carry an `icon`
  *   inside the active track; it hops past the handle when there is no room.
+ * - `track`: any CSS background, painted along the whole track in place of the
+ *   active and resting colors (a hue or transparency ramp). The handle keeps
+ *   its gap. Single value.
  * - `color`: "auto" (default: black and white, the accent inside a data-color="dynamic" scope), "neutral" or "brand" to force one.
  *
  * Horizontal only.
@@ -34,6 +38,7 @@ type SliderProps = Omit<React.ComponentProps<typeof SliderPrimitive.Root>, "colo
   valueLabel?: boolean
   formatValue?: (value: number) => string
   icon?: IconName
+  track?: string
 }
 
 const SIZES = {
@@ -62,6 +67,7 @@ function Slider({
   valueLabel = false,
   formatValue = String,
   icon,
+  track,
   min = 0,
   max = 100,
   step = 1,
@@ -139,7 +145,22 @@ function Slider({
       {...props}
     >
       <SliderPrimitive.Track data-slot="slider-track" className="relative h-(--track-h) grow">
-        {spans.map((s, i) => (
+        {spans.map((s, i) => {
+          const start = s.gapStart ? `calc(${center(s.from)} + ${GAP}px)` : "0px"
+          const end = s.gapEnd ? `calc(100% - ${center(s.to)} + ${GAP}px)` : "0px"
+          const left = s.gapStart ? "var(--inner-r)" : "var(--outer-r)"
+          const right = s.gapEnd ? "var(--inner-r)" : "var(--outer-r)"
+          // a painted track is one background, cut into the spans, so it lines up across the gap
+          if (track)
+            return (
+              <span
+                key={i}
+                data-slot="slider-track-paint"
+                className="absolute inset-0 transition-[clip-path] duration-200 ease-(--ease-standard) group-data-dragging/slider:duration-75 motion-reduce:transition-none"
+                style={{ background: track, clipPath: `inset(0 ${end} 0 ${start} round ${left} ${right} ${right} ${left})` }}
+              />
+            )
+          return (
           <span
             key={i}
             data-slot={s.active ? "slider-range" : "slider-rest"}
@@ -149,10 +170,7 @@ function Slider({
               s.gapStart ? "rounded-l-(--inner-r)" : "rounded-l-(--outer-r)",
               s.gapEnd ? "rounded-r-(--inner-r)" : "rounded-r-(--outer-r)"
             )}
-            style={{
-              left: s.gapStart ? `calc(${center(s.from)} + ${GAP}px)` : 0,
-              right: s.gapEnd ? `calc(100% - ${center(s.to)} + ${GAP}px)` : 0,
-            }}
+            style={{ left: start, right: end }}
           >
             {/* lg icon: inside the active track when it fits, else just past the handle */}
             {icon && !range && i === 0 && (
@@ -171,10 +189,11 @@ function Slider({
               </>
             )}
           </span>
-        ))}
+          )
+        })}
 
         {/* step marks, or a stop dot at each end without a handle */}
-        {(marks ? marksAt : range ? [0, 100] : [100])
+        {(track ? [] : marks ? marksAt : range ? [0, 100] : [100])
           .filter((p) => !nearHandle(p))
           .map((p) => (
             <span
