@@ -22,12 +22,16 @@ import { LoadingIndicator } from "@/registry/nelumbo/ui/loading-indicator"
  *   `parsePdb(text)` reads a PDB file into residues.
  * - `representation`: "cartoon" (default), "tube", "trace",
  *   "ball-and-stick", "spacefill" or "surface".
- * - `shading`: "flat" (default) draws plain colors with no shadows and a
- *   bolder outline; "lit" adds lighting and ambient occlusion.
+ * - `shading`: "lit" (default) shades the structure and darkens it where parts
+ *   crowd together; "flat" draws plain colors with a bolder outline.
  * - `outline`: "black" (default), "background", "none", or any CSS color.
- * - `colorBy`: "structure" (helix, strand, coil), "plddt" (AlphaFold's
+ * - `colorBy`: "default" (the first protein's chains in blue and any others
+ *   muted, or an AlphaFold model by its confidence), "structure" (helix,
+ *   strand, coil), "plddt" (AlphaFold's
  *   confidence bands, in their standard colors), "rainbow" (N to C terminus)
- *   or "plain". Atom views color nitrogen, oxygen and sulfur.
+ *   or "plain". Atom views and ligands color nitrogen, oxygen and sulfur.
+ * - A browser that calls its WebGL slow (software drawing, a distrusted
+ *   graphics chip) still draws.
  * - `highlight`: residues marked with a label, side chains shown.
  * - `selected` / `onSelectedChange`: residues the user picked. Clicking a
  *   residue in 3D adds or removes it; selected residues are outlined and
@@ -54,7 +58,7 @@ type ProteinResidue = {
   atoms?: ProteinAtom[]
 }
 
-type ProteinColorBy = "structure" | "plddt" | "rainbow" | "plain"
+type ProteinColorBy = "default" | "structure" | "plddt" | "rainbow" | "plain"
 type ProteinRepresentation = "cartoon" | "tube" | "trace" | "ball-and-stick" | "spacefill" | "surface"
 type ProteinHighlight = { residue: number; label?: string }
 
@@ -279,7 +283,7 @@ type ProteinStructureProps = Omit<React.ComponentProps<"div">, "children"> & {
   colorBy?: ProteinColorBy
   /** "black" (default), "background", "none", or any CSS color. */
   outline?: "black" | "background" | "none" | (string & {})
-  /** "flat" (default): plain colors and no shadows, with a bolder outline. "lit": lighting and shadows. */
+  /** "lit" (default): shaded, darker where parts crowd. "flat": plain colors with a bolder outline. */
   shading?: "flat" | "lit"
   highlight?: ProteinHighlight[]
   /** The number of the first residue, for labels (default 1). */
@@ -306,9 +310,9 @@ function ProteinStructure({
   url,
   format = "pdb",
   representation = "cartoon",
-  colorBy = "structure",
+  colorBy = "default",
   outline = "black",
-  shading = "flat",
+  shading = "lit",
   highlight = [],
   firstResidue = 1,
   hovered: hoveredProp,
@@ -328,6 +332,8 @@ function ProteinStructure({
   const engineRef = React.useRef<MolstarEngine | null>(null)
   const [status, setStatus] = React.useState<"loading" | "ready" | "no-webgl" | "load-error">("loading")
   const [ready, setReady] = React.useState(false)
+  // another try at starting the viewer takes a new canvas: a refused one stays refused
+  const [attempt, setAttempt] = React.useState(0)
   const [innerHover, setInnerHover] = React.useState<{ residue: number; name?: string } | null>(null)
   const hovered = hoveredProp !== undefined ? hoveredProp : (innerHover?.residue ?? null)
   const [innerSelected, setInnerSelected] = React.useState<number[]>(defaultSelected)
@@ -338,6 +344,8 @@ function ProteinStructure({
   const tipRef = React.useRef<HTMLSpanElement>(null)
   const centers = React.useRef(new Map<number, [number, number, number]>())
   const hasAtoms = !!residues?.some((r) => r.atoms?.length) || !!url
+  // a predicted model's default colors are its confidence; for a file, only AlphaFold's names say it is one
+  const isModel = residues ? residues.some((r) => r.plddt != null) : /AF-[A-Z0-9]+-F\d+/i.test(url ?? "")
 
   React.useEffect(() => {
     reduced.current = matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -406,8 +414,9 @@ function ProteinStructure({
       unsub.forEach((u) => u())
       engineRef.current?.dispose()
       engineRef.current = null
+      setReady(false)
     }
-  }, [placeOverlays])
+  }, [placeOverlays, attempt])
 
   // load the structure
   const pdb = React.useMemo(() => (residues?.length ? toPdb(residues, firstResidue) : null), [residues, firstResidue])
@@ -475,10 +484,11 @@ function ProteinStructure({
       // selection darkens toward the text color, which no structure color uses
       selectColor: fg,
       sideChains: hasAtoms ? sideChains : [],
+      confidence: isModel,
       spin: spinning,
       shading,
     })
-  }, [ready, status, representation, colorBy, outline, shading, sideChains, spinning, themeTick, hasAtoms])
+  }, [ready, status, representation, colorBy, outline, shading, sideChains, spinning, themeTick, hasAtoms, isModel])
 
   // selection and outside hover light residues in 3D
   React.useEffect(() => {
@@ -530,7 +540,7 @@ function ProteinStructure({
   const pill = "pointer-events-none absolute top-0 left-0 rounded-md bg-foreground px-2 py-1 text-background will-change-transform"
   const message =
     status === "no-webgl"
-      ? "This 3D view needs WebGL, which this browser has turned off."
+      ? "The 3D view couldn't start: the browser gave it no WebGL."
       : status === "load-error"
         ? `Couldn't load ${url ? "this structure file" : "the structure"}.`
         : null
@@ -539,6 +549,7 @@ function ProteinStructure({
     <div data-slot="protein-structure" data-status={status} data-representation={representation} className={cn("flex min-w-0 flex-col gap-3", className)} {...props}>
       <div ref={frameRef} className="relative min-w-0 overflow-hidden rounded-3xl bg-surface-container-low text-foreground dark:bg-surface-container">
         <canvas
+          key={attempt}
           ref={canvasRef}
           role="application"
           aria-roledescription="3D structure viewer"
@@ -582,7 +593,23 @@ function ProteinStructure({
         <span role="status" className="sr-only">
           {tip ? [tip.title, tip.meta].filter(Boolean).join(", ") : ""}
         </span>
-        {message && <p className="absolute inset-0 grid place-items-center px-6 text-center type-body-md text-muted-foreground">{message}</p>}
+        {message && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center type-body-md text-muted-foreground">
+            <p>{message}</p>
+            {status === "no-webgl" && (
+              <Button
+                size="xs"
+                variant="secondary"
+                onClick={() => {
+                  setStatus("loading")
+                  setAttempt((n) => n + 1)
+                }}
+              >
+                Try again
+              </Button>
+            )}
+          </div>
+        )}
         {controls && status === "ready" && (
           <ViewerControls
             spinning={spinning}
@@ -592,7 +619,7 @@ function ProteinStructure({
           />
         )}
       </div>
-      {legend && <Legend items={legendFor(colorBy, representation, hasAtoms)} />}
+      {legend && <Legend items={legendFor(colorBy === "default" && isModel ? "plddt" : colorBy, representation, hasAtoms)} />}
     </div>
   )
 }

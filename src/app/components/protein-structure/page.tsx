@@ -118,9 +118,9 @@ const REPRESENTATIONS: { value: ProteinRepresentation; label: string }[] = [
 
 function Explorer() {
   const [rep, setRep] = React.useState<ProteinRepresentation>("cartoon")
-  const [mode, setMode] = React.useState<ProteinColorBy>("structure")
+  const [mode, setMode] = React.useState<ProteinColorBy>("default")
   const [outline, setOutline] = React.useState("black")
-  const [shading, setShading] = React.useState<"flat" | "lit">("flat")
+  const [shading, setShading] = React.useState<"flat" | "lit">("lit")
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <div role="group" aria-label="Representation" className="flex flex-wrap gap-2">
@@ -132,6 +132,7 @@ function Explorer() {
       </div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <SegmentedButton type="single" size="sm" value={mode} onValueChange={(v) => v && setMode(v as ProteinColorBy)} aria-label="Color by">
+          <SegmentedButtonItem value="default">Default</SegmentedButtonItem>
           <SegmentedButtonItem value="structure">Structure</SegmentedButtonItem>
           <SegmentedButtonItem value="rainbow">N to C</SegmentedButtonItem>
           <SegmentedButtonItem value="plain">Plain</SegmentedButtonItem>
@@ -142,8 +143,8 @@ function Explorer() {
           <SegmentedButtonItem value="none">None</SegmentedButtonItem>
         </SegmentedButton>
         <SegmentedButton type="single" size="sm" value={shading} onValueChange={(v) => v && setShading(v as "flat" | "lit")} aria-label="Shading">
-          <SegmentedButtonItem value="flat">Flat</SegmentedButtonItem>
           <SegmentedButtonItem value="lit">Lit</SegmentedButtonItem>
+          <SegmentedButtonItem value="flat">Flat</SegmentedButtonItem>
         </SegmentedButton>
       </div>
       <ProteinStructure
@@ -177,7 +178,7 @@ export default function ProteinStructurePage() {
 
       <Section
         title="Ubiquitin"
-        description="The cartoon view: helices as ribbons, strands as arrows, loops as tubes, with a black outline. K48 and K63, the lysines that chain ubiquitins together for degradation and for signalling, show their side chains. Drag to turn it."
+        description="The cartoon view: helices as ribbons, strands as arrows, loops as tubes, in one color, shaded and with a black outline. K48 and K63, the lysines that chain ubiquitins together for degradation and for signalling, show their side chains. Drag to turn it."
       >
         <Preview className="block">
           <ProteinStructure
@@ -194,7 +195,7 @@ export default function ProteinStructurePage() {
 
       <Section
         title="AlphaFold confidence"
-        description="colorBy plddt uses AlphaFold's four confidence bands in their standard colors, so the view matches the AlphaFold database. SUMO1's ubiquitin-like core is confident; its first twenty residues and the C-terminal tail are not, and that is where the model is least reliable."
+        description="A model with pLDDT is colored by it unless told otherwise. colorBy plddt uses AlphaFold's four confidence bands in their standard colors, so the view matches the AlphaFold database. SUMO1's ubiquitin-like core is confident; its first twenty residues and the C-terminal tail are not, and that is where the model is least reliable."
       >
         <Preview className="block">
           <ProteinStructure residues={SUMO1} colorBy="plddt" label="SUMO1, AlphaFold model AF-P63165-F1" />
@@ -203,7 +204,7 @@ export default function ProteinStructurePage() {
 
       <Section
         title="Representations and outline"
-        description="Cartoon, tube and trace follow the backbone. Ball and stick, spacefill and surface draw every atom when the data has them, with nitrogen, oxygen and sulfur in their usual colors. Shading is flat by default, plain colors with a bolder black outline and no shadows; lit adds lighting and ambient occlusion. The outline can also be a gap in the background color, none, or any CSS color."
+        description="Cartoon, tube and trace follow the backbone. Ball and stick, spacefill and surface draw every atom when the data has them, with nitrogen, oxygen and sulfur in their usual colors. Shading is lit by default, with ambient occlusion where parts crowd; flat draws plain colors with a bolder outline. The outline can also be a gap in the background color, none, or any CSS color."
       >
         <Preview className="block">
           <Explorer />
@@ -222,10 +223,10 @@ export default function ProteinStructurePage() {
 
       <Section
         title="Large structures from a file"
-        description="Pass url and format to load a PDB, mmCIF or BinaryCIF file straight into Mol*: every chain, thousands of atoms, still smooth to turn. This is human hemoglobin, PDB 4HHB, four chains around their heme groups."
+        description="Pass url and format to load a PDB, mmCIF or BinaryCIF file straight into Mol*: every chain, thousands of atoms, still smooth to turn. This is human hemoglobin, PDB 4HHB, four chains around their heme groups: the two alpha chains in blue, the beta chains muted."
       >
         <Preview className="block">
-          <ProteinStructure url="https://files.rcsb.org/download/4HHB.cif" format="mmcif" representation="cartoon" colorBy="rainbow" label="Hemoglobin, PDB 4HHB" />
+          <ProteinStructure url="https://files.rcsb.org/download/4HHB.cif" format="mmcif" representation="cartoon" label="Hemoglobin, PDB 4HHB" />
         </Preview>
         <Code>{`<ProteinStructure url="https://files.rcsb.org/download/4HHB.cif" format="mmcif" />`}</Code>
       </Section>
@@ -248,8 +249,8 @@ const text = await fetch("https://files.rcsb.org/download/1UBQ.pdb").then((r) =>
             ["format", '"pdb" | "mmcif" | "bcif"', '"pdb"', "The file format at url."],
             ["representation", '"cartoon" | "tube" | "trace" | "ball-and-stick" | "spacefill" | "surface"', '"cartoon"', "How the protein is drawn."],
             ["outline", '"black" | "background" | "none" | string', '"black"', "Outline color; background draws a gap."],
-            ["shading", '"flat" | "lit"', '"flat"', "Flat colors with a bolder outline, or lighting and shadows."],
-            ["colorBy", '"structure" | "plddt" | "rainbow" | "plain"', '"structure"', "What the color shows."],
+            ["shading", '"lit" | "flat"', '"lit"', "Lighting and ambient occlusion, or flat colors with a bolder outline."],
+            ["colorBy", '"default" | "structure" | "plddt" | "rainbow" | "plain"', '"default"', "What the color shows. Default: one blue (other chains muted), or a model's confidence."],
             ["highlight", "{ residue, label? }[]", "[]", "Residues marked with a label; with atoms, their side chains show as ball and stick."],
             ["hovered", "number | null", "—", "The residue under the pointer, when controlled."],
             ["onHoveredChange", "(residue) => void", "—", "Called as the pointer moves over residues."],

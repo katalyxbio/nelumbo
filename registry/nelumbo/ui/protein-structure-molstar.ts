@@ -7,6 +7,7 @@
  * own controls, legend, labels and tooltips on top.
  */
 import { PluginContext } from "molstar/lib/mol-plugin/context"
+import { PluginConfig } from "molstar/lib/mol-plugin/config"
 import { DefaultPluginSpec } from "molstar/lib/mol-plugin/spec"
 import { PluginBehaviors } from "molstar/lib/mol-plugin/behavior"
 import { StructureFocusRepresentation } from "molstar/lib/mol-plugin/behavior/dynamic/selection/structure-focus-representation"
@@ -25,7 +26,7 @@ import type { StateObjectSelector } from "molstar/lib/mol-state"
 
 type RGB = [number, number, number]
 type Representation = "cartoon" | "tube" | "trace" | "ball-and-stick" | "spacefill" | "surface"
-type ColorBy = "structure" | "plddt" | "rainbow" | "plain"
+type ColorBy = "default" | "structure" | "plddt" | "rainbow" | "plain"
 
 type Style = {
   representation: Representation
@@ -42,6 +43,8 @@ type Style = {
   /** residue numbers whose side chains are drawn as ball-and-stick */
   sideChains: number[]
   spin: boolean
+  /** A predicted model: colored by confidence when colorBy is "default". */
+  confidence: boolean
   /** flat: plain colors, no lights or ambient occlusion. lit: Mol*'s lighting and occlusion. */
   shading: "flat" | "lit"
 }
@@ -81,6 +84,37 @@ const PlddtBandsTheme = {
   isApplicable: () => true,
 } as unknown as ColorTheme.Provider<Record<string, never>, "nelumbo-plddt">
 
+/** The default colors: the protein's chains in this blue (a step lighter on dark), any others muted. */
+const OWN = { light: Color(0x5e86b9), dark: Color(0x688dbd) }
+const MUTED = Color(0xb4b4bc)
+
+const isDark = ([r, g, b]: RGB) => 0.2126 * r + 0.7152 * g + 0.0722 * b < 128
+
+/** The chains of the first protein, and every chain with the same sequence; and the other polymer chains. */
+function chainsOf(structure: Structure) {
+  const location = StructureElement.Location.create(structure)
+  const chains = new Map<string, string>()
+  for (const unit of structure.units) {
+    location.unit = unit
+    location.element = unit.elements[0]
+    if (StructureProperties.entity.type(location) !== "polymer") continue
+    const sequence = unit.model.sequence.byEntityKey[StructureProperties.entity.key(location)]?.sequence
+    const id = StructureProperties.chain.auth_asym_id(location)
+    let text = ""
+    if (sequence?.kind === "protein") for (let i = 0; i < sequence.length; i++) text += sequence.code.value(i)
+    if (!chains.get(id)) chains.set(id, text)
+  }
+  const first = [...chains.values()].find(Boolean)
+  const own = [...chains].filter(([, s]) => !first || s === first).map(([id]) => id)
+  return { own, rest: [...chains.keys()].filter((id) => !own.includes(id)) }
+}
+
+const chainQuery = (chains: string[]) =>
+  MS.struct.generator.atomGroups({
+    "entity-test": MS.core.rel.eq([MS.ammp("entityType"), "polymer"]),
+    "chain-test": MS.core.set.has([MS.set(...chains), MS.ammp("auth_asym_id")]),
+  })
+
 const DROP = new Set<unknown>([
   PluginBehaviors.Representation.SelectLoci,
   PluginBehaviors.Representation.FocusLoci,
@@ -103,6 +137,8 @@ export type MolstarEngine = Awaited<ReturnType<typeof createMolstarEngine>>
 export async function createMolstarEngine(canvas: HTMLCanvasElement, container: HTMLDivElement) {
   const spec = DefaultPluginSpec()
   spec.behaviors = spec.behaviors.filter((b) => !DROP.has(b.transformer))
+  // Mol* refuses a context the browser calls slow unless told otherwise. Drawn slowly beats not at all.
+  spec.config = [...(spec.config ?? []), [PluginConfig.General.AllowMajorPerformanceCaveat, true]]
   const plugin = new PluginContext(spec)
   await plugin.init()
   const ok = await plugin.initViewerAsync(canvas, container)
@@ -114,6 +150,9 @@ export async function createMolstarEngine(canvas: HTMLCanvasElement, container: 
 
   let structureRef: StateObjectSelector | null = null
   let polymerRef: StateObjectSelector | null = null
+  let ligandRef: StateObjectSelector | null = null
+  let ownRef: StateObjectSelector | null = null
+  let restRef: StateObjectSelector | null = null
   let reps: StateObjectSelector[] = []
   let style: Style | null = null
   let busy = Promise.resolve()
@@ -145,6 +184,10 @@ export async function createMolstarEngine(canvas: HTMLCanvasElement, container: 
 
   function colorTheme(s: Style) {
     switch (s.colorBy) {
+      case "default":
+        return s.confidence
+          ? { color: "nelumbo-plddt" as const, colorParams: {} }
+          : { color: "uniform" as const, colorParams: { value: isDark(s.background) ? OWN.dark : OWN.light } }
       case "plddt":
         return { color: "nelumbo-plddt" as const, colorParams: {} }
       case "rainbow":
@@ -177,12 +220,20 @@ export async function createMolstarEngine(canvas: HTMLCanvasElement, container: 
       colorParams: { carbonColor: { name: "uniform", params: { value: rgb(s.coil) } }, saturation: 0, lightness: 0 },
     }
     const r = s.representation
-    if (r === "cartoon") reps.push(await add(polymerRef, { type: "cartoon", ...theme }))
-    else if (r === "tube") reps.push(await add(polymerRef, { type: "putty", typeParams: { sizeFactor: 0.4 }, size: "uniform", sizeParams: { value: 1 }, ...theme }))
-    else if (r === "trace") reps.push(await add(polymerRef, { type: "backbone", typeParams: { sizeFactor: 0.25 }, ...theme }))
-    else if (r === "ball-and-stick") reps.push(await add(polymerRef, { type: "ball-and-stick", ...elementTheme }))
-    else if (r === "spacefill") reps.push(await add(polymerRef, { type: "spacefill", ...elementTheme }))
-    else reps.push(await add(polymerRef, { type: "molecular-surface", ...theme }))
+    const draw = async (ref: StateObjectSelector, theme: Record<string, unknown>) => {
+      if (r === "cartoon") reps.push(await add(ref, { type: "cartoon", ...theme }))
+      else if (r === "tube") reps.push(await add(ref, { type: "putty", typeParams: { sizeFactor: 0.4 }, size: "uniform", sizeParams: { value: 1 }, ...theme }))
+      else if (r === "trace") reps.push(await add(ref, { type: "backbone", typeParams: { sizeFactor: 0.25 }, ...theme }))
+      else if (r === "ball-and-stick") reps.push(await add(ref, { type: "ball-and-stick", ...elementTheme }))
+      else if (r === "spacefill") reps.push(await add(ref, { type: "spacefill", ...elementTheme }))
+      else reps.push(await add(ref, { type: "molecular-surface", ...theme }))
+    }
+    // by default the other chains are muted, so the two are drawn apart
+    if (s.colorBy === "default" && !s.confidence && ownRef && restRef) {
+      await draw(ownRef, theme)
+      await draw(restRef, { color: "uniform", colorParams: { value: MUTED } })
+    } else await draw(polymerRef, theme)
+    if (ligandRef) reps.push(await add(ligandRef, { type: "ball-and-stick", color: "element-symbol" }))
 
     if (s.sideChains.length && (r === "cartoon" || r === "tube" || r === "trace")) {
       const comp = await plugin.builders.structure.tryCreateComponentFromExpression(structureRef, residueQuery(s.sideChains, true), `nelumbo-side-chains-${s.sideChains.join("-")}`)
@@ -224,10 +275,26 @@ export async function createMolstarEngine(canvas: HTMLCanvasElement, container: 
       postprocessing: {
         ...post,
         occlusion:
-          s.shading === "lit" ? { name: "on", params: PostprocessingParams.occlusion.map("on").defaultValue as never } : { name: "off", params: {} },
+          s.shading === "lit"
+            ? {
+                name: "on",
+                params: {
+                  ...(PostprocessingParams.occlusion.map("on").defaultValue as object),
+                  samples: 24,
+                  radius: 5,
+                  bias: 0.8,
+                  blurKernelSize: 11,
+                  blurDepthBias: 0.5,
+                  resolutionScale: 1,
+                  color: Color(0x000000),
+                  transparentThreshold: 0.4,
+                  multiScale: { name: "off", params: {} },
+                } as never,
+              }
+            : { name: "off", params: {} },
         shadow: { name: "off", params: {} },
         outline: s.outline
-          ? { name: "on", params: { scale: outlineScale(s), threshold: 0.33, color: rgb(s.outline), includeTransparent: true } }
+          ? { name: "on", params: { scale: outlineScale(s), threshold: s.shading === "lit" && !isDark(s.background) ? 0.6 : 0.33, color: rgb(s.outline), includeTransparent: true } }
           : { name: "off", params: {} },
       },
       camera: {
@@ -264,6 +331,7 @@ export async function createMolstarEngine(canvas: HTMLCanvasElement, container: 
       return queue(async () => {
         await plugin.clear()
         reps = []
+        ligandRef = ownRef = restRef = null
         const data =
           "pdb" in source
             ? await plugin.builders.data.rawData({ data: source.pdb, label })
@@ -272,6 +340,15 @@ export async function createMolstarEngine(canvas: HTMLCanvasElement, container: 
         const model = await plugin.builders.structure.createModel(trajectory)
         structureRef = await plugin.builders.structure.createStructure(model)
         polymerRef = (await plugin.builders.structure.tryCreateComponentStatic(structureRef, "polymer")) ?? null
+        ligandRef = (await plugin.builders.structure.tryCreateComponentStatic(structureRef, "ligand")) ?? null
+        ownRef = restRef = null
+        const structure = structureData()
+        const { own, rest } = structure ? chainsOf(structure) : { own: [], rest: [] }
+        if (rest.length) {
+          const part = (chains: string[], key: string) => plugin.builders.structure.tryCreateComponentFromExpression(structureRef!, chainQuery(chains), key)
+          ownRef = (await part(own, "nelumbo-own")) ?? null
+          restRef = (await part(rest, "nelumbo-rest")) ?? null
+        }
         await build()
         await applySelection()
         // loading resets the canvas settings, so apply ours again
@@ -287,6 +364,8 @@ export async function createMolstarEngine(canvas: HTMLCanvasElement, container: 
       applyCanvas()
       const rebuild =
         !prev ||
+        prev.confidence !== next.confidence ||
+        isDark(prev.background) !== isDark(next.background) ||
         prev.representation !== next.representation ||
         prev.colorBy !== next.colorBy ||
         prev.sideChains.join() !== next.sideChains.join() ||
