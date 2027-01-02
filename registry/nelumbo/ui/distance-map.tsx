@@ -353,7 +353,7 @@ function DistanceMap({
                   const cx = ox + (j + 0.5) * cell
                   const cy = oy + (i + 0.5) * cell
                   const fo = focusOf(active)!
-                  const text = `${fo.a} – ${fo.b}  ${fmt(fo.distance)}${fo.compare != null ? ` · ${fmt(fo.compare)}` : ""}`
+                  const text = `${fo.a} – ${fo.b}  ${fmt(fo.distance)}${fo.compare != null ? `, ${fmt(fo.compare)}` : ""}`
                   const w = text.length * 6.5 + 18
                   let lx = cx + 12
                   if (lx + w > width - 4) lx = cx - 12 - w

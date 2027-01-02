@@ -22,7 +22,7 @@ export default function PromptBoxPage() {
     setStatus("ready")
   }
   const send = (s: PromptSubmit) => {
-    setSent(`${s.text || "(no text)"}${s.files.length ? ` + ${s.files.length} file${s.files.length > 1 ? "s" : ""}` : ""} · ${s.model}${search ? " · search" : ""}`)
+    setSent(`${s.text || "(no text)"}${s.files.length ? ` + ${s.files.length} file${s.files.length > 1 ? "s" : ""}` : ""}, ${s.model}${search ? ", search" : ""}`)
     setStatus("submitted")
     timers.current = [window.setTimeout(() => setStatus("streaming"), 900), window.setTimeout(() => setStatus("ready"), 4500)]
   }

@@ -394,7 +394,7 @@ function DiversityPlot({
               (() => {
                 const [x, y] = pos(active)
                 const fo = focusOf(active)!
-                const text = `${say(fo)}  ·  median ${fmt(fo.groupMedian)}`
+                const text = `${say(fo)}, median ${fmt(fo.groupMedian)}`
                 const w = text.length * 6.5 + 18
                 let lx = x + 14
                 if (lx + w > width - 4) lx = x - 14 - w
